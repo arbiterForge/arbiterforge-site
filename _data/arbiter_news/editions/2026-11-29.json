@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-11-29",
+  "title": "Arbiter News",
+  "intro": "Sunday briefing on agent infrastructure, cloud capacity, web security, defense sustainment and international household economics.",
+  "overview": "AI covers graph sessions, agent-assisted Airflow upgrades and SDK client configuration. Cloud examines database sizing, edge response processing and compute commitments. Security covers multipart inspection, a material threat intelligence update and expeditionary power requirements. Money covers UK household costs, Italian trade and Canadian employment. The holiday weekend required widening the research window to November 24–27 for substantive uncovered items.",
+  "history_note": "The public coverage.json endpoint could not be opened by the web reader. Its repository template and complete backing data were retrieved at main commit cb690cd459f421227cf48fe1110dff533227fa38: 319 legacy records across ten parts and 432 stories across 36 dated editions from October 23 through November 28, for 751 records. Compared event subjects and canonical source URLs across accessible records; known gaps September 23, October 6 and October 25, and some legacy records lack source URLs. Historical records are not factual verification. Opus 5.5 launch coverage excluded. The Microsoft ARTEX report is a documented material update.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "aws:neptune:graph-sessions-ga:2026-11-27",
+      "status": "new",
+      "topic": "Agent memory",
+      "title": "AWS introduces scale-to-zero graph sessions for agents",
+      "publisher": "AWS",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced a Neptune Analytics compute option intended for smaller, separate graphs serving individual agents, users or tasks. Operators select an initial capacity of four or eight session capacity units, with memory headroom up to double that starting size. AWS says idle graphs stop consuming running capacity after 15 minutes and resume within seconds when queried, while retaining their data. They are accessible using openCypher and can be created through the console, CLI or SDK.",
+      "implications": "Analysis: Separate graphs could reduce idle compute consumption and help isolate workloads, but application authorization, retention and recovery requirements remain separate design concerns. Resume latency could be important for interactive use.",
+      "takeaway": "Takeaway: Benchmark graph size, idle duration, resume latency and actual charges against a conventional shared graph before committing to this architecture.",
+      "development_summary": "Neptune announced a separate graph compute mode with automatic idle suspension and resumption.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "google:managed-airflow:agentic-upgrade-check:2026-11-26",
+      "status": "new",
+      "topic": "Agent-assisted operations",
+      "title": "Google adds read-only agentic compatibility checks to Managed Airflow",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-11-26",
+      "event_date": "2026-11-26",
+      "freshness": "New • 3 days",
+      "highlights": "Google Cloud's November 26 release notes introduce an agent-assisted upgrade assessment for Airflow workflows. The agent reviews workflow source, supporting files, custom packages and configuration against a selected target version. It reports compatibility findings, suggested repairs and dependencies it could not inspect. It runs under the requesting user's permissions and does not execute workflows or modify source files. Google's documentation warns that the conversation may be processed outside the environment's region under the applicable analytics service residency policy.",
+      "implications": "Analysis: Static AI review can supplement dependency validation, but cannot prove runtime compatibility, especially for integrations that depend on external services or dynamic behavior.",
+      "takeaway": "Takeaway: Review data-residency requirements and use the report to prioritize staging tests, not as an automatic production upgrade authorization.",
+      "development_summary": "Managed Airflow introduced an agent-assisted pre-upgrade static code assessment.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/release-notes"
+        },
+        {
+          "label": "Supporting original source",
+          "url": "https://docs.cloud.google.com/composer/docs/composer-3/upgrade-environments"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "langchain:anthropic:1.7.13-custom-http-sdk-clients:2026-11-25",
+      "status": "new",
+      "topic": "Agent SDKs",
+      "title": "LangChain's Anthropic integration accepts custom HTTP and SDK clients",
+      "publisher": "LangChain",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "New • 4 days",
+      "highlights": "LangChain released its Anthropic integration package version 1.7.13 on November 25. Its release notes identify support for caller-provided HTTP and SDK clients as the principal feature addition, together with refreshed model profiles and updated standard tests. The change concerns how developers integrate the existing Anthropic service rather than the introduction of another model or new inference capabilities. The tagged release identifies the implementation change and its associated pull request.",
+      "implications": "Analysis: Custom clients may help organizations centralize transport configuration and test doubles, or apply existing connectivity and telemetry conventions. They also introduce responsibility for compatible authentication, lifecycle management and failure handling.",
+      "takeaway": "Takeaway: Test custom clients for streaming, retries, timeouts and cleanup in representative workloads; retain the standard client where customization provides no concrete operational benefit.",
+      "development_summary": "LangChain Anthropic 1.7.13 added custom client injection.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.7.13"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:timestream:influxdb3-heterogeneous-clusters:2026-11-27",
+      "status": "new",
+      "topic": "Database operations",
+      "title": "Timestream for InfluxDB 3 supports independent node sizing",
+      "publisher": "AWS",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "AWS introduced heterogeneous sizing for InfluxDB 3 Enterprise clusters. Reader, writer and compaction roles can now use different instance sizes at creation or when adding nodes. AWS explains that readers often benefit from memory for queries, while writers and background compaction have different resource demands. Previously, increasing capacity for one role could mean increasing instance sizes across the cluster. The provider says there is no separate charge for heterogeneous sizing; standard instance prices still apply in supported Timestream regions.",
+      "implications": "Analysis: Role-specific sizing can make database capacity planning more precise. Savings and performance improvements depend on actual workload bottlenecks rather than being automatic consequences of the feature.",
+      "takeaway": "Takeaway: Measure read latency, write throughput and compaction backlog independently, then compare the cost and stability of a mixed configuration with the current deployment.",
+      "development_summary": "AWS enabled role-specific instance sizing in InfluxDB 3 Enterprise clusters.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/influxdb-heterogeneous-cluster/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "cloudflare:rules:parsed-response-cookies:2026-11-27",
+      "status": "new",
+      "topic": "Edge operations",
+      "title": "Cloudflare adds structured response cookie matching to Rules",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "Cloudflare introduced two expression fields for examining cookies returned by an origin or modified by earlier processing phases. One represents current response headers and the other preserves the initial response values. The fields organize decoded cookie names into collections of values, retaining repeated names while omitting attributes such as Path and HttpOnly. Cloudflare notes that the usual immutability rules still apply within a processing phase. This is a change to response inspection rather than a new cookie security standard.",
+      "implications": "Analysis: Structured matching can simplify edge routing or header transformation logic that previously relied on string parsing. Repeated cookie names and changes introduced in earlier phases remain potential sources of policy errors.",
+      "takeaway": "Takeaway: Test rules against multiple cookies with identical names and confirm whether original or modified headers are the appropriate input.",
+      "development_summary": "Cloudflare added named parsed response cookie fields to its Rules language.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-11-27-parsed-response-cookies/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google:compute-engine:reservation-attached-hardware-commitment-ga:2026-11-25",
+      "status": "new",
+      "topic": "Cloud capacity planning",
+      "title": "Google Cloud makes matching hardware commitments available when reserving capacity",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "New • 4 days",
+      "highlights": "Google Cloud's November 25 release notes designate a Compute Engine reservation workflow generally available. When creating an on-demand reservation in the console, users can purchase and attach a hardware resource commitment matching the resource types and quantities reserved. Eligible consumption can receive committed-use discounts once the commitment takes effect. The announcement concerns the combination of capacity reservation and a resource-based purchasing commitment, not a universal price cut or guaranteed discount for unrelated workloads.",
+      "implications": "Analysis: Combining the two operations may reduce administrative friction for predictable compute demand, but a reservation and a longer-term financial obligation solve different problems. Unused capacity can still undermine the economics of a commitment.",
+      "takeaway": "Takeaway: Forecast utilization, compare commitment terms and review resource eligibility before purchasing; do not commit speculative demand simply because capacity is available.",
+      "development_summary": "Compute Engine added a GA console workflow to attach a matching hardware commitment to a new reservation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/compute/docs/committed-use-discounts/purchase-commitments-with-reservations"
+        },
+        {
+          "label": "Supporting original source",
+          "url": "https://docs.cloud.google.com/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "cloudflare:rules:multipart-inspection-fields:2026-11-27",
+      "status": "new",
+      "topic": "Web application security",
+      "title": "Cloudflare exposes additional multipart request inspection fields",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "Cloudflare announced five fields that provide more detail about multipart HTTP request bodies, including individual part headers, original ordering, content before the first boundary and the number of skipped empty parts. The vendor states that the feature requires an Enterprise plan and remains subject to request inspection and parsing limits. The new fields expand the information available to rule authors rather than guaranteeing complete inspection of every upload or automatic prevention of malicious content.",
+      "implications": "Analysis: More structured visibility can help defenders express application-specific upload policies and investigate unexpected request formats. Differences between edge and application parsing may still produce false positives or coverage gaps.",
+      "takeaway": "Takeaway: Validate upload rules in a test environment using representative legitimate traffic and enforce application-side validation independently of the edge inspection.",
+      "development_summary": "Cloudflare added five multipart request inspection fields for Enterprise Rules.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-11-27-multipart-inspection-fields/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "microsoft:artex:multi-actor-defender-assessment:2026-11-25",
+      "status": "material-update",
+      "topic": "Threat intelligence",
+      "title": "Microsoft publishes broader defensive assessment of ARTEX abuse",
+      "publisher": "Microsoft Threat Intelligence",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "Update • 4 days",
+      "highlights": "Microsoft's November 25 research identifies multiple financially motivated and state-sponsored groups observed using ARTEX, an agentic security framework, and publishes defensive guidance based on its own telemetry. The report describes credential abuse, exposed infrastructure and application security as recurring concerns. It advises inventorying external assets, protecting workload identities, reducing excessive privileges and improving automated containment. These are Microsoft observations, not evidence that every organization using the framework is malicious or that any specific reader's systems are compromised.",
+      "implications": "Analysis: The principal operational concern is the speed at which familiar weaknesses can be chained together. Existing controls still matter, but detection and remediation delays deserve greater attention.",
+      "takeaway": "Takeaway: Exercise credential revocation and incident containment procedures, monitor anomalous sign-ins and prioritize internet-facing vulnerabilities and exposed application secrets.",
+      "development_summary": "Microsoft published multi-actor observations and a consolidated set of defensive recommendations.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+        }
+      ],
+      "updates_event_key": "aws-threat-intelligence:artex-ai-agent-campaign:madpot-log-observations-oct-nov:2026-11-13",
+      "change_summary": "On November 25 Microsoft separately reported observations of multiple named groups integrating ARTEX and supplied identity, endpoint and application defensive guidance, extending the November 13 AWS honeypot-centered assessment."
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:e2s2:universal-power-gateway-requirements-disclosure:2026-11-24",
+      "status": "new",
+      "topic": "Defense sustainment",
+      "title": "Army describes requirements for modular expeditionary power gateways",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-11-24",
+      "event_date": "2026-11-24",
+      "freshness": "New • 5 days",
+      "highlights": "An Army acquisition office reported on November 24 that leaders reviewed the status and requirements of its Universal Power Gateway family. The announcement describes rugged and mobile variants, both intended to combine power conversion and storage with different portability and compatibility priorities. The rugged design emphasizes integration with existing military power systems, while the mobile concept emphasizes lower weight and portability. The account is a discussion of development requirements and does not establish completed fielding, contract award or verified performance.",
+      "implications": "Analysis: Resilient power remains a foundational dependency for deployed computing, communications and sustainment. Common interfaces and maintainability may be as consequential as nominal energy capacity when equipment must operate away from fixed facilities.",
+      "takeaway": "Takeaway: Track published interoperability tests, environmental qualification, lifecycle support and formal acquisition milestones before assuming the capability is available.",
+      "development_summary": "Army publicly described the Universal Power Gateway variants and requirements review.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article/297072/pm_e2s2_hosts_aae_to_discuss_power_energy"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "ons:household-cost-indices:q3-2026:2026-11-27",
+      "status": "new",
+      "topic": "Household finances",
+      "title": "UK household cost inflation reaches 4.1% for lower-income households",
+      "publisher": "Office for National Statistics",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "The ONS reported that household costs for the second income decile increased 4.1% in the year through September 2026, compared with 3.7% for the ninth decile. Social and other renters recorded 4.1%, private renters and mortgagor owners 3.9%, and outright owners 3.8%. The all-household measure reached 3.9%, compared with 2.8% in June. These are household cost indices, which differ in methodology from the headline consumer price index; September CPI inflation was 3.5%.",
+      "implications": "Analysis: Different housing and expenditure patterns can result in materially different inflation experiences even when national inflation is reported as a single figure. These UK statistics should not be applied directly to other countries.",
+      "takeaway": "Takeaway: Compare actual recurring expenses with household-specific inflation measures rather than treating an aggregate index as a precise personal budget forecast.",
+      "development_summary": "ONS released September household cost inflation by income and tenure group.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/householdcostsindicesforukhouseholdgroups/julytoseptember2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "istat:italy:extra-eu-trade-october-2026:2026-11-27",
+      "status": "new",
+      "topic": "International trade",
+      "title": "Italy's non-EU goods trade surplus narrows to €2.34 billion",
+      "publisher": "Istat",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 2 days",
+      "highlights": "Italy's statistics agency released preliminary October figures for goods trade with countries outside the EU. Compared with October 2025, exports increased 3.7% and imports increased 16.5%. The non-EU trade surplus narrowed from €5.183 billion to €2.337 billion, while the surplus excluding energy increased to €9.226 billion from €8.765 billion. Seasonally adjusted exports declined 1.8% from September while imports increased 10.7%. The release covers non-EU goods flows only, and a fuller October trade report is scheduled for December 16.",
+      "implications": "Analysis: The divergence between the overall and non-energy balances illustrates how energy trade can dominate the headline result. Preliminary data can be revised and do not establish the direction of currency or equity markets.",
+      "takeaway": "Takeaway: Follow the full trade release and distinguish energy costs from underlying goods demand when assessing exposure.",
+      "development_summary": "Istat published preliminary October non-EU goods trade data.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.istat.it/en/press-release/foreign-trade-with-non-eu-countries-october-2026/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "statcan:payroll-employment-vacancies:september-2026:2026-11-26",
+      "status": "new",
+      "topic": "Employment and earnings",
+      "title": "Canadian payroll employment is nearly flat as vacancies increase",
+      "publisher": "Statistics Canada",
+      "publication_date": "2026-11-26",
+      "event_date": "2026-11-26",
+      "freshness": "New • 3 days",
+      "highlights": "Statistics Canada reported that payroll employment increased by 9,700, or 0.1%, in September 2026 after declines in July and August. Job vacancies rose 3.4% from August to 528,100, the first monthly increase since December 2025. Average weekly earnings reached about C$1,358, up 3.3% from a year earlier. Health care, construction and retail added payroll jobs, while manufacturing recorded a decline. The agency notes that average earnings reflect workforce composition and working hours as well as wage changes.",
+      "implications": "Analysis: A rise in vacancies alongside modest payroll growth suggests a mixed labor market rather than uniform acceleration. Sector-level changes are important for interpreting job opportunities and earnings expectations.",
+      "takeaway": "Takeaway: Use sector-specific employment measures and compare nominal earnings growth with inflation; do not equate average wage growth with an individual raise.",
+      "development_summary": "Statistics Canada published September payroll, earnings and vacancy measures.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126a-eng.htm"
+        }
+      ]
+    }
+  ]
+}
