@@ -169,7 +169,7 @@
       "publication_date": "2026-11-27",
       "event_date": "2026-11-27",
       "freshness": "Update • 3 days",
-      "highlights": "Canada's Cyber Centre updated its Drupal advisory to note the November 27 addition of CVE-2026-136716 to CISA's Known Exploited Vulnerabilities catalog. The underlying vulnerability and its exploitation had already been reported in the November 25 coverage. The new development is the formal catalog listing, which provides an additional basis for remediation prioritization. Fixed Drupal core releases include 10.6.23, 11.3.23 and 11.4.14. The catalog addition does not establish that every exposed Drupal installation has been compromised.",
+      "highlights": "Canada's Cyber Centre updated its Drupal advisory to note the November 27 addition of CVE-2026-136716 to CISA's Known Exploited Vulnerabilities catalog. The underlying vulnerability and its exploitation had already been reported in the November 27 edition, covering the November 25 advisory. The new development is the formal catalog listing, which provides an additional basis for remediation prioritization. Fixed Drupal core releases include 10.6.23, 11.3.23 and 11.4.14. The catalog addition does not establish that every exposed Drupal installation has been compromised.",
       "implications": "Analysis: Organizations with catalog-driven vulnerability management should now explicitly track this issue through their established remediation process. Where vulnerable deployments were exposed before patching, remediation and compromise assessment are separate tasks.",
       "takeaway": "Takeaway: Verify core versions and update status across Drupal environments, review relevant logs under incident response procedures, and record closure against the catalog entry.",
       "development_summary": "CISA added the previously reported Drupal installer vulnerability to KEV on November 27.",
@@ -180,7 +180,7 @@
         }
       ],
       "updates_event_key": "drupal:core:cve-2026-136716:installer-followup-active-exploitation:2026-11-25",
-      "change_summary": "November 27 brought formal inclusion in CISA's Known Exploited Vulnerabilities catalog; November 25 coverage described the vulnerability, patch and reported exploitation."
+      "change_summary": "November 27 brought formal inclusion in CISA's Known Exploited Vulnerabilities catalog; the November 27 edition covered the original November 25 vulnerability advisory, patch and reported exploitation, before this catalog update."
     },
     {
       "category": "security",
