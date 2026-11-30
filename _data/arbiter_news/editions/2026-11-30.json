@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-11-30",
+  "title": "Arbiter News",
+  "intro": "Agent runtime controls, cloud lifecycle changes, cybersecurity remediation and revised economic estimates lead Monday's briefing.",
+  "overview": "The post-holiday news window is unusually quiet. Today's briefing includes developments published November 24–29, extending beyond 48 hours only for substantive, previously uncovered items or explicit material updates. Release notes and official statistical or government announcements are the primary evidence. All four categories have three distinct developments.",
+  "history_note": "Reviewed the repository-backed coverage index at main 2b8f41f2: 319 imported records and 444 stories from 37 dated editions through November 29 (763 total). The public coverage endpoint could not be opened directly by the reader; its source template and all underlying data were inspected instead. Known archive gaps are September 23, October 6 and October 25; some legacy records lack canonical URLs. Compared underlying developments and available source URLs. Three explicit updates reference earlier event keys. No repeat of Opus 5.5 launch coverage.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "opencode:desktop-automation-manager:v2.4.3:2026-11-29",
+      "status": "material-update",
+      "topic": "Agent operations",
+      "title": "OpenCode adds a desktop automation manager",
+      "publisher": "OpenCode",
+      "publication_date": "2026-11-29",
+      "event_date": "2026-11-29",
+      "freshness": "Update • 1 day",
+      "highlights": "OpenCode 2.4.3 adds a desktop interface for inspecting and managing scheduled and event-driven automations across servers. Users can see the session associated with an automation, pause or resume it, and delete it. The release also addresses repeated wakeups from bursts of status events and makes changes to MCP OAuth scope handling and connection cleanup. These are release-note claims about the application, not measured reliability improvements.",
+      "implications": "Analysis: For engineering teams, the manager makes recurring agent activity more visible and easier to stop without editing configuration. However, an automation control is not itself a permission boundary. A recurring agent can still exercise whatever access its execution context permits.",
+      "takeaway": "Takeaway: Review existing recurring jobs, verify which credentials and sessions they use, and test pause, resume, and duplicate-event behavior before enabling unattended changes.",
+      "development_summary": "Desktop automation management and duplicate wakeup handling were added in 2.4.3.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3"
+        }
+      ],
+      "updates_event_key": "opencode:v2.4.2:site-scoped-fetch-and-automation-reliability:2026-11-26",
+      "change_summary": "The November 29 release adds a visible desktop automation manager and fixes repeated wakeups from bursts of status events, beyond the earlier 2.4.2 reliability and fetch changes."
+    },
+    {
+      "category": "ai",
+      "event_key": "openai:agents-python:v0.26.0:2026-11-24",
+      "status": "new",
+      "topic": "Agent execution controls",
+      "title": "OpenAI Agents SDK tightens guardrails and tool execution",
+      "publisher": "OpenAI",
+      "publication_date": "2026-11-24",
+      "event_date": "2026-11-24",
+      "freshness": "New • 6 days",
+      "highlights": "The Python Agents SDK 0.26.0 release changes how queued function tools are handled after an input guardrail rejection, and checks realtime output guardrails at the end of a turn. MCP tool calls can supply metadata that overrides discovery defaults. The release also requires application approval for local images sent through codex_tool and limits privileges for Docker storage mounts. The changes address several different trust boundaries in an agent runtime.",
+      "implications": "Analysis: Teams that rely on a guardrail to prevent a disallowed action should test whether already queued work actually stops. A turn-ending output check does not imply that earlier streamed content was filtered. Upgrading an SDK is only one part of maintaining an application-level execution policy.",
+      "takeaway": "Takeaway: Add regression tests for rejected inputs, realtime turn completion, MCP metadata precedence, and approval handling. Review compatibility before upgrading production sessions.",
+      "development_summary": "Version 0.26.0 changes guardrail enforcement, per-call MCP metadata and local execution approval behavior.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.0"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "pydantic-ai:v2.76.0:realtime-tool-revelation:2026-11-26",
+      "status": "new",
+      "topic": "Agent SDKs",
+      "title": "Pydantic AI expands runtime tool visibility and tracing",
+      "publisher": "Pydantic AI",
+      "publication_date": "2026-11-26",
+      "event_date": "2026-11-26",
+      "freshness": "New • 4 days",
+      "highlights": "Pydantic AI 2.76.0 adds runtime tool revelation for realtime models that support the capability, a stateless adapter for Google Interactions, and a root conversation identifier on spans to connect nested usage. It also introduces per-tool UI visibility controls and changes file-read offsets to start at one. This edition focuses on those capabilities, distinct from the workspace authority and context compaction changes reported in neighboring releases.",
+      "implications": "Analysis: Dynamically revealing tools can reduce the amount of information presented at once, but compatibility is provider-specific. Correlating nested spans may help teams allocate agent costs across parent and child operations. A hidden UI tool is not necessarily an unauthorized tool.",
+      "takeaway": "Takeaway: Test tool discovery and execution separately, confirm tracing across nested agents, and update offset assumptions in file-reading integrations before deployment.",
+      "development_summary": "Version 2.76.0 introduces runtime tool revelation, stateless Google Interactions and root conversation tracing.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "cloudflare:workers:fetch-redirect-error:2026-11-28",
+      "status": "new",
+      "topic": "Edge runtime compatibility",
+      "title": "Cloudflare Workers changes redirect error handling",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-11-28",
+      "event_date": "2026-11-28",
+      "freshness": "New • 2 days",
+      "highlights": "Cloudflare documents a Workers compatibility change for fetch requests using redirect error mode. A redirect response will be rejected even when it has no Location header; other non-redirect 3xx responses retain their existing behavior. The change can be enabled with a compatibility flag and becomes the default for compatibility dates on or after December 22, 2026. The default for fetch calls using URL inputs remains follow, while requests supplied as Request objects may carry their own settings.",
+      "implications": "Analysis: Applications that assume an unusual redirect response can be inspected in error mode may behave differently after a compatibility date bump. This change can help make redirect rejection more consistent, but does not establish a comprehensive outbound request or network security policy.",
+      "takeaway": "Takeaway: Exercise redirect responses with and without Location headers in staging. Pin and review compatibility dates as part of runtime upgrade procedures.",
+      "development_summary": "Workers adds opt-in compatibility behavior that rejects redirect statuses in error mode even without a Location header.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google:bigquery:storage-api-v1beta1-sunset:2026-11-25",
+      "status": "new",
+      "topic": "Data platform lifecycle",
+      "title": "Google sets retirement date for BigQuery Storage API beta",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "New • 5 days",
+      "highlights": "Google's November 25 BigQuery release notes announce that the Storage API v1beta1 will retire on August 31, 2027. Beginning November 20, 2026, access was limited to projects that used the beta API during March through August 2026. Google recommends switching to the generally available v1 endpoint, which it describes as backward compatible. Its guidance identifies connectors and client libraries for several data platforms, including Spark, Beam, Trino and ODBC/JDBC, as potential migration points.",
+      "implications": "Analysis: An API sunset can become an operational incident even when the application code does not mention the API directly. Older connector distributions, pinned containers and long-lived data jobs may retain dependencies that are invisible to application owners.",
+      "takeaway": "Takeaway: Inventory connector versions and direct gRPC calls, update them to use v1, and validate representative workloads before the August 2027 deadline.",
+      "development_summary": "Google announced restricted beta API access and an August 31, 2027 shutdown.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google:cos125:19216-801-82:2026-11-25",
+      "status": "new",
+      "topic": "Container host maintenance",
+      "title": "Google updates Container-Optimized OS milestone 125",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "New • 5 days",
+      "highlights": "Google released Container-Optimized OS build cos-125-19216-801-82 on November 25. The milestone 125 notes identify Linux kernel 6.12.118, Docker 27.5.1 and containerd 2.2.7. The update addresses an integer overflow in TCP congestion control and lists fixes across host components including OpenSSH, containerd, the guest agent and network plugins. It also refreshes the GPU installer and the Go toolchain. These are image release details, not evidence that all running instances have received the fixes.",
+      "implications": "Analysis: Containerized application patching does not remove the need to maintain host images. Network and runtime changes can affect workloads differently depending on their deployment model and hardware, so image version visibility matters alongside container inventory.",
+      "takeaway": "Takeaway: Identify nodes using milestone 125, verify their actual build, and test replacement or upgrade through normal maintenance procedures before expanding rollout.",
+      "development_summary": "Milestone 125 received a new host image with kernel, network and component security fixes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/container-optimized-os/docs/release-notes/m125"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "postgresql:psqlodbc:cve-2026-136515:2026-11-25",
+      "status": "new",
+      "topic": "Database client security",
+      "title": "PostgreSQL ODBC driver receives memory corruption fix",
+      "publisher": "PostgreSQL / Canadian Centre for Cyber Security",
+      "publication_date": "2026-11-26",
+      "event_date": "2026-11-25",
+      "freshness": "New • 4 days",
+      "highlights": "The psqlODBC project published an advisory for CVE-2026-136515, and Canada's Cyber Centre highlighted it on November 26. Versions through 18.00.0006 are affected; version 18.00.0007 contains the fix. The advisory describes memory corruption and possible application crashes. It does not establish successful arbitrary code execution. Workarounds listed by the project include read-only static cursors or forward-only cursors. This issue affects the ODBC driver rather than the PostgreSQL database server itself.",
+      "implications": "Analysis: Business intelligence applications and older integration services may load the driver independently of the database server. A server patch alone would therefore not address this client-side vulnerability. A crash could disrupt reporting or data processing even in an otherwise healthy database environment.",
+      "takeaway": "Takeaway: Inventory driver installations on clients and integration hosts, prioritize the fixed version, and use the documented cursor workarounds only where an upgrade cannot be completed immediately.",
+      "development_summary": "psqlODBC fixed a memory corruption vulnerability in 18.00.0007.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-pw7w-x92p-r3q2"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1211"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "drupal:cve-2026-136716:kev-addition:2026-11-27",
+      "status": "material-update",
+      "topic": "Exploited vulnerability",
+      "title": "Drupal installer vulnerability added to exploited catalog",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "Update • 3 days",
+      "highlights": "Canada's Cyber Centre updated its Drupal advisory to note the November 27 addition of CVE-2026-136716 to CISA's Known Exploited Vulnerabilities catalog. The underlying vulnerability and its exploitation had already been reported in the November 25 coverage. The new development is the formal catalog listing, which provides an additional basis for remediation prioritization. Fixed Drupal core releases include 10.6.23, 11.3.23 and 11.4.14. The catalog addition does not establish that every exposed Drupal installation has been compromised.",
+      "implications": "Analysis: Organizations with catalog-driven vulnerability management should now explicitly track this issue through their established remediation process. Where vulnerable deployments were exposed before patching, remediation and compromise assessment are separate tasks.",
+      "takeaway": "Takeaway: Verify core versions and update status across Drupal environments, review relevant logs under incident response procedures, and record closure against the catalog entry.",
+      "development_summary": "CISA added the previously reported Drupal installer vulnerability to KEV on November 27.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1209"
+        }
+      ],
+      "updates_event_key": "drupal:core:cve-2026-136716:installer-followup-active-exploitation:2026-11-25",
+      "change_summary": "November 27 brought formal inclusion in CISA's Known Exploited Vulnerabilities catalog; November 25 coverage described the vulnerability, patch and reported exploitation."
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:guam-defense-system:joint-planning:2026-11-26",
+      "status": "new",
+      "topic": "Defense integration",
+      "title": "Army reports joint planning for Guam Defense System",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-11-26",
+      "event_date": "2026-11-19",
+      "freshness": "New • 4 days",
+      "highlights": "The U.S. Army reported on November 26 that personnel participated in a joint planning event from November 17 through 19 concerning the Guam Defense System. The announcement describes coordination among organizations supporting the establishment of an integrated defense capability. The event was a planning activity, not an announcement that the complete system had entered operational service. It highlights the role of collaboration and shared understanding across organizations responsible for a complex defense architecture.",
+      "implications": "Analysis: Integrated defense programs depend on more than individual equipment deliveries. Interoperability, organizational responsibilities, sustainment and coordinated acceptance criteria can all affect whether separately developed capabilities function as a cohesive system. Public reporting does not establish the maturity of individual interfaces or operational readiness.",
+      "takeaway": "Takeaway: Track subsequent program milestones and formal integration or acceptance announcements rather than treating a planning event as proof of deployment.",
+      "development_summary": "Army disclosed a November 17–19 joint planning event concerning establishment of the Guam Defense System.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article-amp/297113/establishment_of_a_guam_defense_system_on_the_forefront_of_recent_u_s_military_terrain_walk"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "insee:france:cpi:november-2026-flash:2026-11-27",
+      "status": "new",
+      "topic": "Inflation",
+      "title": "France's preliminary November inflation slows to 2.9%",
+      "publisher": "INSEE",
+      "publication_date": "2026-11-27",
+      "event_date": "2026-11-27",
+      "freshness": "New • 3 days",
+      "highlights": "France's national statistics institute estimates that consumer prices rose 2.9% year over year in November, down from 3.4% in October. The preliminary monthly change was minus 0.7%. Energy prices were estimated to be 19.2% higher than a year earlier, compared with 24.1% in October; food inflation edged up to 1.3%. The harmonized measure used for European comparisons eased to 3.2% from 3.7%. INSEE schedules the final results for December 11 and cautions against using these preliminary figures for contractual revaluation.",
+      "implications": "Analysis: The slower headline rate is encouraging for inflation monitoring, but does not mean the general price level has returned to earlier levels. Energy costs remain elevated compared with last year, and household spending mixes differ considerably.",
+      "takeaway": "Takeaway: Distinguish monthly price declines from annual inflation, and wait for the final release when making decisions that require the official definitive index.",
+      "development_summary": "INSEE's November flash estimate showed lower annual headline inflation than October.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.insee.fr/en/statistiques/9162928"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bea:personal-income-outlays:october-2026:2026-11-25",
+      "status": "new",
+      "topic": "Household economics",
+      "title": "U.S. October income rises while real spending is nearly flat",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "New • 5 days",
+      "highlights": "The BEA reported that U.S. personal income rose 0.7% in October, with disposable income up 0.8% and current-dollar consumer spending up 0.3%. Adjusted for inflation, disposable income increased 0.5% while consumer spending was essentially flat at the published rounding precision. The personal saving rate was 4.1%. The PCE price index increased 3.8% from a year earlier and the index excluding food and energy rose 3.3%. A one-time Medicare rebate contributed to the income figures.",
+      "implications": "Analysis: The gap between nominal spending and inflation-adjusted activity helps explain why household budgets can feel constrained even as measured income increases. One-off payments also limit what can be inferred about recurring income growth.",
+      "takeaway": "Takeaway: Separate recurring income from temporary receipts and use real purchasing-power measures alongside nominal spending when evaluating household or consumer-sector trends.",
+      "development_summary": "BEA published October income, spending, savings and PCE inflation estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bea:gdp:q3-2026:second-estimate:2026-11-25",
+      "status": "material-update",
+      "topic": "Economic growth",
+      "title": "BEA revises third-quarter U.S. GDP growth to 4.3%",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-11-25",
+      "event_date": "2026-11-25",
+      "freshness": "Update • 5 days",
+      "highlights": "The BEA's second estimate puts third-quarter real U.S. GDP growth at a 4.3% annualized rate, compared with 3.4% in the advance estimate. Investment and consumer spending contributed to the revision. Real final sales to private domestic purchasers were revised from 4.9% to 5.8%, while growth in the gross domestic purchases price index was revised from 3.0% to 2.7%. These are revisions to third-quarter estimates, not an additional quarter of growth or a new forecast.",
+      "implications": "Analysis: The revised figures suggest stronger underlying private demand than the initial report indicated. GDP and price revisions are important for evaluating the economic backdrop, but neither guarantees future earnings, employment outcomes or changes in interest rates.",
+      "takeaway": "Takeaway: Use the second estimate in economic comparisons and clearly label the annualized measurement. Continue monitoring subsequent revisions and more current demand indicators.",
+      "development_summary": "BEA raised estimated Q3 real GDP growth by 0.9 percentage points.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+        }
+      ],
+      "updates_event_key": "bea:gdp-advance-estimate:q3-2026-3p4-saar-release-2026-10-29",
+      "change_summary": "On November 25 the second estimate raised Q3 annualized real GDP growth from the October 29 advance estimate of 3.4% to 4.3%; private final sales were revised from 4.9% to 5.8%."
+    }
+  ]
+}
