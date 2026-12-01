@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-01",
+  "title": "Arbiter News",
+  "intro": "Agent-native productivity, safer software and infrastructure releases, synthetic training architecture, and household economic indicators lead Tuesday's briefing.",
+  "overview": "Eleven developments were published November 30, with a November 28 agent-runtime security release included for its substantive trust-boundary improvements. All four categories contain three distinct stories. AWS's first-day re:Invent announcements feature prominently, alongside independent official economic releases and government security and defense reporting. Product previews and vendor claims are identified as such.",
+  "history_note": "Reviewed the complete repository-backed coverage index at main b404bdf2: 319 imported records and 456 stories from 38 dated editions through November 30 (775 total). The public coverage endpoint was unavailable to the reader, so its source template and all underlying records were inspected instead. Known gaps are September 23, October 6 and October 25; 40 legacy records lack canonical source URLs. Compared underlying events and available canonical URLs; no selected URL duplicates were found. Two material updates identify previous event keys and factual deltas. No Opus 5.5 launch repetition.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "aws:quick:docs-sheets-slides-preview-announcement:2026-11-30",
+      "status": "material-update",
+      "topic": "Agent-native productivity",
+      "title": "AWS unveils agent-native documents, spreadsheets and slides",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "Update • 1 day",
+      "highlights": "AWS announced three Quick productivity applications designed to let people and agents collaborate within the same document. The announced design includes tracked changes, comments, suggestions tied to source information, and connections to business data. The company says Quick Sheets supports more than 500 spreadsheet functions and pivot tables. The products are not yet generally available: AWS plans a December preview for Docs and January 2027 previews for Sheets and Slides.",
+      "implications": "Analysis: Connecting agents directly to business artifacts could reduce manual reconciliation of information, but also creates a need to distinguish source data, agent suggestions and approved changes. Live connections should not be treated as evidence that the underlying records are correct or authorized for every reader.",
+      "takeaway": "Takeaway: When preview access opens, test access boundaries, change attribution, review workflows and the behavior of stale or unavailable data sources before connecting sensitive workspaces.",
+      "development_summary": "AWS announced three agent-native productivity applications with planned previews in December and January.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+        }
+      ],
+      "updates_event_key": "aws:quick:web-agents-scheduled-browser-extension-m365-sync:2026-11-21",
+      "change_summary": "The November 30 announcement introduces native document, spreadsheet and presentation collaboration with agent edits and connected data, beyond the November 21 web-agent and scheduling capabilities."
+    },
+    {
+      "category": "ai",
+      "event_key": "github:copilot-jetbrains:automation-model-selection:2026-11-30",
+      "status": "material-update",
+      "topic": "Developer agents",
+      "title": "GitHub Copilot brings scheduled automation to JetBrains IDEs",
+      "publisher": "GitHub",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "Update • 1 day",
+      "highlights": "GitHub's November 30 plugin update introduces scheduled tasks in preview. Copilot agents can also use configured Microsoft Foundry and Azure OpenAI models, with selectable reasoning effort. Custom agents choose the first available model in their configured preference order. The update supports resuming a Copilot application session directly in IntelliJ IDEA, makes the JetBrains MCP integration generally available on supported IDEs, and ends support for IDE version 2025.2.",
+      "implications": "Analysis: Recurring engineering agents need a clear execution identity, predictable permissions and a way to inspect results. Model selection can also alter performance or cost. The change expands the JetBrains client rather than introducing scheduled Copilot automation across the platform for the first time.",
+      "takeaway": "Takeaway: Validate scheduled jobs in a nonproduction repository, review the selected model and permissions, and check plugin and IDE compatibility before organizational rollout.",
+      "development_summary": "JetBrains Copilot adds scheduled tasks in preview, additional model configuration and session handoffs.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/"
+        }
+      ],
+      "updates_event_key": "github:copilot-jetbrains-air:agent-client-protocol-local-cloud-launch:2026-11-03",
+      "change_summary": "The November 30 JetBrains plugin update adds scheduled automation in preview, Foundry and Azure OpenAI configuration, and direct IntelliJ session handoffs beyond the earlier local/cloud agent-client launch."
+    },
+    {
+      "category": "ai",
+      "event_key": "langchain:deepagents-code:0.2.16:approval-and-endpoint-hardening:2026-11-28",
+      "status": "new",
+      "topic": "Agent runtime trust",
+      "title": "Deep Agents coding runtime strengthens approval boundaries",
+      "publisher": "LangChain",
+      "publication_date": "2026-11-28",
+      "event_date": "2026-11-28",
+      "freshness": "New • 3 days",
+      "highlights": "The deepagents-code 0.2.16 release includes changes to MCP launch approvals, project environment configuration and URL fetching. Its release notes describe tying approvals to resolved launch values, preventing project environment files from changing provider and tracing endpoints, and improving protection against server-side request forgery. The release also updates its Deep Agents dependency to 0.7.43. These are maintainer-reported code changes, not an independent security audit.",
+      "implications": "Analysis: An agent that launches tools or reads project configuration needs safeguards beyond a generic approval dialog. If the parameters used at execution differ from those approved, the user may have consented to something else. Network restrictions and endpoint configuration should also remain enforceable when a repository contains untrusted content.",
+      "takeaway": "Takeaway: Review the release before upgrading, and add regression tests that confirm approved parameters remain unchanged and project-controlled configuration cannot redirect sensitive traffic.",
+      "development_summary": "Deep Agents coding runtime 0.2.16 adds approval binding and strengthens network and environment configuration protections.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code==0.2.16"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ebs:multi-az-volumes:2026-11-30",
+      "status": "new",
+      "topic": "Storage resilience",
+      "title": "Amazon EBS introduces synchronous multi-zone volumes",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced multi-Availability Zone EBS volumes for gp3 and io2. A customer selects a standby zone and the service replicates writes synchronously to it. AWS describes a customer-initiated failover API and claims a zero recovery point objective for this replication arrangement. The feature is available in most AWS Regions according to the announcement. This is a storage-level capability rather than a complete application failover service.",
+      "implications": "Analysis: Synchronous storage replication could simplify recovery designs for stateful services, but recovery time still depends on compute, network, application and orchestration readiness. Regional failures and logical data corruption require separate protection. AWS's durability figures are service claims and not measured outcomes for an individual workload.",
+      "takeaway": "Takeaway: Compare the regional availability and pricing, test failover and failback, and confirm application consistency and independent backup recovery before replacing existing replication designs.",
+      "development_summary": "EBS adds synchronous replication to a standby availability zone for gp3 and io2.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:cloudformation-cdk:88-proactive-controls:2026-11-30",
+      "status": "new",
+      "topic": "Infrastructure governance",
+      "title": "AWS adds 88 proactive deployment controls to CloudFormation and CDK",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "AWS expanded managed deployment checks for business continuity and data protection. Checks that use recent activity to determine whether resources remain in use start in warning mode by default. Administrators can configure controls to reject changes instead of merely reporting a finding. AWS gives the example of a deployment removing a DynamoDB table that is still receiving traffic. Controls apply to operations through CloudFormation, including those initiated by CDK and SAM.",
+      "implications": "Analysis: Predeployment checks can catch dangerous infrastructure modifications before production resources are changed. However, warnings do not stop a deployment, and the controls do not cover every way to change cloud resources. Organizations still need independent access restrictions, backup policies and change review for operations outside the supported deployment path.",
+      "takeaway": "Takeaway: Review enabled controls, set suitable high-impact checks to fail mode after staging tests, and define ownership for exceptions and unexpected deployment blocks.",
+      "development_summary": "CloudFormation and CDK add 88 managed proactive checks with configurable warning and rejection behavior.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:interconnect-last-mile:att-ga:2026-11-30",
+      "status": "new",
+      "topic": "Hybrid networking",
+      "title": "AWS Interconnect last mile becomes generally available through AT&T",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced general availability of its managed private last-mile connection service through AT&T following a gated preview. Initial service is through Northern Virginia, with San Jose planned by the end of December. AWS says connections are provisioned with four redundant links across two diverse locations, and bandwidth can be adjusted from 1 to 100 Gbps. The advertised 99.99% availability commitment extends to the Direct Connect port, not necessarily the entire application path.",
+      "implications": "Analysis: This provides an additional carrier option for connecting facilities to AWS. It may reduce the operational burden of arranging individual cross-connects, but customers must still assess the local access path, routing design, failure domains and service commitments. The announcement is distinct from earlier Megaport and Equinix preview coverage.",
+      "takeaway": "Takeaway: Confirm serviceability and contract scope at each site, model failure scenarios and measure end-to-end availability before replacing existing diverse WAN circuits.",
+      "development_summary": "AT&T moves from gated preview to general availability as an AWS Interconnect last-mile partner.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "npm:staged-publishing-plans:batch-2fa:2026-11-30",
+      "status": "new",
+      "topic": "Software supply chain",
+      "title": "npm adds grouped approval for staged package releases",
+      "publisher": "GitHub",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "npm introduced Staged Publishing Plans for maintainers to approve multiple staged package versions together. Each batch can contain one version of each package, and a single two-factor authentication approval is tied to the particular package and version list. Previously, staged approvals were handled individually, which could leave dependent packages temporarily out of sync. GitHub describes the change as a way to improve coordinated monorepo releases and expand the practicality of staged publishing.",
+      "implications": "Analysis: A grouped approval can reduce repetitive authentication and the chance of accidentally releasing only part of a related package set. It also makes accurate presentation of the approval scope important. The new workflow does not replace dependency validation, provenance, or independent checks for compromised publisher credentials.",
+      "takeaway": "Takeaway: Test the workflow against a small group of related packages first. Verify the exact batch contents, artifact provenance and release recovery procedures before requiring staged approval across a larger repository.",
+      "development_summary": "npm adds grouped staged package publishing with one scope-bound two-factor approval.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "canada-cyber-centre:dell:av26-1213:2026-11-30",
+      "status": "new",
+      "topic": "Network infrastructure security",
+      "title": "Canada's Cyber Centre flags Dell SONiC and gateway vulnerabilities",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "The Canadian Centre for Cyber Security issued AV26-1213 covering vulnerabilities in Dell Enterprise SONiC Distribution and Secure Connect Gateway products. The notice identifies SONiC releases before 4.6.1 and gateway releases before 5.36.00.16 as affected, including the virtual gateway edition. It directs administrators to three Dell security advisories for product-specific remediation. The government notice does not establish that the vulnerabilities have been exploited in the wild.",
+      "implications": "Analysis: Network operating systems and support gateways are often maintained by different teams from application servers. Centralized inventory and maintenance coordination are therefore important for a complete remediation effort. The gateway and switch software should be evaluated separately against their applicable vendor notices, rather than assuming one upgrade resolves both.",
+      "takeaway": "Takeaway: Identify deployed versions, read the linked Dell advisories for precise applicability, and plan tested upgrades through normal network maintenance and incident response procedures.",
+      "development_summary": "Canadian Cyber Centre publishes a consolidated Dell SONiC and Secure Connect Gateway advisory.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1213"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:iitsec:all-domain-training-priorities:2026-11-30",
+      "status": "new",
+      "topic": "Defense training architecture",
+      "title": "Army outlines interoperable synthetic training priorities at I/ITSEC",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "The Army's November 30 conference report describes five modernization priorities for its training environment, including immersive rehearsals, interoperability across services and allies, representative threats, measurement of readiness, and a faster path for commercial innovation. The Army emphasizes open interfaces and secure architecture for connecting live, virtual and constructive training systems. It also discusses collecting performance data through simulators and improving logistics modeling. These are stated program objectives, not a declaration that all capabilities are operational.",
+      "implications": "Analysis: Common simulation infrastructure could help organizations reuse scenarios and integrate training products across suppliers. Achieving that objective requires agreed interfaces, repeatable measurement, security controls and support for partners with different technical environments. A conference presentation cannot establish that those requirements have been met.",
+      "takeaway": "Takeaway: Track follow-on requirements and acquisition announcements for measurable interoperability and readiness evaluation criteria, rather than treating the stated priorities as completed deployments.",
+      "development_summary": "Army publicly outlines five synthetic training modernization priorities at I/ITSEC.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article-amp/297149/army_to_highlight_all_domain_training_transformation_at_iitsec_2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "statcan:gdp-expenditure:q3-2026:2026-11-30",
+      "status": "new",
+      "topic": "Economic growth",
+      "title": "Canada's economy grows 0.5% in the third quarter",
+      "publisher": "Statistics Canada",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "Canada's official third-quarter expenditure-based GDP release shows real output rising 0.5% from the previous quarter. Second-quarter growth was revised to 1.0% from 0.8%. Residential investment rose 2.5%, while exports declined 0.6%. Household spending increased in volume terms, but nominal expenditure growth exceeded growth in disposable income. The aggregate household saving rate declined from 3.5% to 3.0%. The release also incorporates revisions to earlier years.",
+      "implications": "Analysis: The data indicate that domestic activity supported growth even while exports and inventories weighed on the result. The saving-rate change provides a separate signal about household finances, but the aggregate figure masks differences across income groups. Quarterly growth is not directly comparable with annualized growth figures without conversion.",
+      "takeaway": "Takeaway: Use the revised official quarterly series when comparing growth, and monitor spending, savings and trade separately rather than reading a single GDP number as a household financial outlook.",
+      "development_summary": "Statistics Canada reports 0.5% quarterly real GDP growth and a lower aggregate household saving rate.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "destatis:germany:cpi:november-2026-flash:2026-11-30",
+      "status": "new",
+      "topic": "Inflation",
+      "title": "Germany estimates November inflation at 2.6%",
+      "publisher": "Destatis",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "Germany's Federal Statistical Office estimates annual consumer inflation at 2.6% in November, versus 2.8% in October. Prices fell an estimated 0.5% from October. Core inflation is estimated at 2.2%, compared with 2.1% the previous month. Energy prices were still 9.6% higher than a year earlier, although the annual increase slowed. The harmonized consumer price index rose an estimated 2.7% annually. All November values are preliminary.",
+      "implications": "Analysis: A falling headline rate can coexist with somewhat firmer underlying inflation. Energy price movements can shift the overall index without reflecting the cost experience of every household. The difference between a monthly decline and an annual increase is also important when interpreting whether prices have actually returned to earlier levels.",
+      "takeaway": "Takeaway: Keep the provisional label attached to these figures and use the final release for definitive comparisons. Compare household expense categories with headline inflation when evaluating purchasing power.",
+      "development_summary": "Destatis issues provisional November inflation estimates showing a lower headline rate and slightly higher core inflation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.destatis.de/EN/Press/2026/11/PE26_417_611.html"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bank-of-england:money-credit:october-2026:2026-11-30",
+      "status": "new",
+      "topic": "Household borrowing",
+      "title": "UK mortgage borrowing edges higher as new mortgage rates rise",
+      "publisher": "Bank of England",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "The Bank of England's October lending release reports net mortgage borrowing of £4.0 billion, up from a revised £3.8 billion in September. Net approvals for home purchases rose to 54,400, while remortgage approvals declined to 36,800. The average effective interest rate paid on newly drawn mortgages increased to 4.70%. Net consumer credit borrowing remained £1.9 billion. These are UK aggregate banking statistics rather than advertised offers to individual borrowers.",
+      "implications": "Analysis: Approvals are a forward-looking indicator of borrowing, not completed property transactions. The increase in effective rates on new mortgages illustrates why financing costs and demand should be monitored together. Existing fixed-rate borrowers may experience different costs until refinancing, so national averages cannot predict an individual payment.",
+      "takeaway": "Takeaway: Separate new-loan rates from rates on existing debt, and compare actual loan terms and total borrowing costs rather than assuming changes in aggregate lending imply easier financing.",
+      "development_summary": "Bank of England publishes October mortgage, consumer credit and effective borrowing rate data.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026"
+        }
+      ]
+    }
+  ]
+}
