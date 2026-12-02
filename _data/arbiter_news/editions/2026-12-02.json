@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-02",
+  "title": "Arbiter News",
+  "intro": "New agent controls and models, competing inference infrastructure, software supply chain protection and economic indicators lead Wednesday’s briefing.",
+  "overview": "AWS re:Invent’s second day supplies several distinct infrastructure and AI developments, alongside Anthropic and GitHub engineering updates, a Netherlands defense communications order and three economic releases. Eleven stories are dated December 1; GitHub’s OAuth deprecation announcement is dated November 30. Vendor performance claims and preview status are identified; economic estimates are not forecasts.",
+  "history_note": "Reviewed the complete repository-backed coverage index at main 29d7016f: 319 imported records and 468 stories across 39 dated editions through December 1 (787 total). The public coverage endpoint was unavailable to the reader, so its source template and all underlying coverage records were inspected. Known gaps are September 23, October 6 and October 25; 40 legacy records lack canonical source URLs. Compared underlying developments and available canonical URLs; no selected URL duplicates were found. The Continuum expansion is linked to its earlier code vulnerability release with an explicit delta. No Opus 5.5 launch repetition.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "amazon:ergo:open-weights-agentic-model-announcement:2026-12-01",
+      "status": "new",
+      "topic": "Agentic models",
+      "title": "Amazon introduces Ergo, an open-weights reasoning model for engineering",
+      "publisher": "Amazon Frontier Model Research",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "Amazon introduced Ergo as a reasoning model designed for software engineering and enterprise agent workloads, with an open-weights release. Amazon lists standard Bedrock pricing of $1 per million input tokens and $3 per million output tokens and reports more than 400 output tokens per second on Trainium3. Its own evaluations show competitive coding results, but do not establish superiority across every task or deployment.",
+      "implications": "Analysis: An additional open-weights choice could give teams more flexibility over hosting and customization. Model speed alone is not a measure of task success: retries, tool execution time, context costs and review effort can dominate total cost. Vendor evaluations should be replicated on representative tasks.",
+      "takeaway": "Takeaway: Compare quality, total task cost, latency and license terms before adopting Ergo in engineering workflows. Keep production permissions and human review independent of model selection.",
+      "development_summary": "Amazon announces the Ergo reasoning model and standard Bedrock pricing.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:greenlight:automated-reasoning-agent-policy-preview:2026-12-01",
+      "status": "new",
+      "topic": "Agent governance",
+      "title": "AWS previews Greenlight for deterministic agent policy enforcement",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced Greenlight in preview. The service derives candidate rules from business procedures, data and prior agent behavior, and translates approved rules into a form that automated reasoning can evaluate. Developers can access Greenlight through Kiro and plugins for Claude Code and Codex. AWS says the service can propose revised rules as new situations arise, with changes subject to team approval.",
+      "implications": "Analysis: Formal reasoning can establish properties of a defined policy, but only within the modeled system and enforcement boundary. A proof cannot establish that a business policy is complete, that source data is trustworthy or that every consequential action is intercepted. Governance still needs independent access controls and explicit ownership.",
+      "takeaway": "Takeaway: Test whether all relevant actions pass through enforcement, verify exceptions and escalation behavior, and require review before changing approved rules.",
+      "development_summary": "AWS introduces Greenlight in preview for automated reasoning over agent policies.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "anthropic:claude-code:v2.1.334:review-config-worktree-fixes:2026-12-01",
+      "status": "new",
+      "topic": "Developer tooling",
+      "title": "Claude Code adds folder-level review guidance and gateway configuration checks",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "Claude Code version 2.1.334 introduces support for folder-level REVIEW.md guidance during local code review. The gateway can validate a configuration file without starting, and the release also adds explicit cache-write pricing fields. The maintainers describe fixes for worktree branch selection, preservation of unpushed commits during resume, and plugin startup in resumed or background sessions. These are release-note claims rather than independently measured reliability improvements.",
+      "implications": "Analysis: Repository-specific review guidance can make a common tool more useful across a large codebase. Incorrect branch selection or lost local work can have serious consequences for unattended coding agents. Configuration validation is also valuable before a gateway rollout, although it cannot replace an integration test.",
+      "takeaway": "Takeaway: Pin the new version in a test environment and exercise nested review rules, worktree resume, gateway policy validation and plugin startup before updating shared engineering tooling.",
+      "development_summary": "Claude Code 2.1.334 adds local review and gateway validation capabilities and fixes worktree and plugin behavior.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:trainium3sr:split-prefill-decode-limited-preview:2026-12-01",
+      "status": "new",
+      "topic": "Inference infrastructure",
+      "title": "AWS previews specialized Trainium3SR inference hardware",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "Amazon announced Trainium3SR in limited preview. The design pairs existing Trainium3 compute with a specialized SRAM-based component for token generation, separating prompt processing from decoding within an integrated serving stack. Amazon also revised its Trainium4 performance targets upward, saying the future chip is on track for ten times Trainium3 compute and five times its memory bandwidth. Trainium4 remains planned for the second half of 2027.",
+      "implications": "Analysis: Separating inference phases is an architectural way to address different compute and memory requirements. Real deployment economics depend on model compatibility, traffic patterns, batching, idle capacity and service pricing. The future-chip figures are targets, not generally available capacity or independent benchmark results.",
+      "takeaway": "Takeaway: Evaluate time to first token, sustained decoding throughput, concurrency and cost per completed request when preview access and pricing allow a controlled comparison.",
+      "development_summary": "AWS announces a limited-preview SRAM-based inference accelerator and revised Trainium4 design targets.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:nvidia:ec2-p7-rubin-ultraservers-ga:2026-12-01",
+      "status": "new",
+      "topic": "Accelerated computing",
+      "title": "NVIDIA announces Rubin-powered EC2 P7 capacity is generally available",
+      "publisher": "NVIDIA",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "NVIDIA announced general availability of AWS EC2 P7-VeraRubin UltraServers and P7-Rubin instances. The company reports 2.3 times the GPU compute of P6e-GB300 UltraServers and 2.6 times the GPU compute of P6-B300 instances respectively. It describes applications spanning large-model training, post-training and inference. The announcement also discusses work to bring Vera CPU-based infrastructure to AWS, which is a separate future effort.",
+      "implications": "Analysis: New accelerator generations can expand the range of models that fit a deployment and improve throughput, but GPU compute ratios do not translate directly into application speed or total cost. Memory, interconnect behavior, software maturity and available regional capacity remain important.",
+      "takeaway": "Takeaway: Confirm regional availability, capacity terms, software compatibility and measured throughput on representative workloads before changing an accelerator fleet or making a long-term commitment.",
+      "development_summary": "NVIDIA announces general availability of Rubin-powered Amazon EC2 P7 UltraServers and instances.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:athena:duckdb-engine-distributed-scales-preview:2026-12-01",
+      "status": "new",
+      "topic": "Cloud analytics",
+      "title": "AWS previews a DuckDB-powered Athena analytics engine",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced a preview of Athena powered by DuckDB, allowing SQL analysis of data in S3 without a separately managed database. DuckDB Scales, also in preview, distributes larger queries across servers. AWS claims up to twice the speed of Athena engine version 3 and up to 50 percent lower cost for queries of at least 100 GB. AWS plans to open source Scales alongside Athena general availability in 2027 and bring DuckDB to additional analytics services.",
+      "implications": "Analysis: A shared SQL dialect could reduce query rewrites between local development and managed analytics. Compatibility, governance and predictable query costs still require testing, particularly for automated systems issuing many queries concurrently. Preview benchmarks are workload-dependent.",
+      "takeaway": "Takeaway: Test query correctness, permission boundaries, concurrency and actual billed cost against the existing Athena engine before migrating production workloads.",
+      "development_summary": "Athena previews a DuckDB-based engine and distributed DuckDB Scales capability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "aws:continuum:supply-chain-threat-agent-previews:2026-12-01",
+      "status": "material-update",
+      "topic": "Continuous security",
+      "title": "AWS expands Continuum into software supply chains and runtime agent security",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "Update • 1 day",
+      "highlights": "AWS announced three preview capabilities for Continuum: software supply chain protection, threat detection and response, and agent discovery. The supply chain capability evaluates open-source packages, skills and MCP servers. The agent capability inventories deployments across AWS, Azure and Google Cloud and identifies associated permissions and frameworks. AWS describes shared context across these capabilities and its existing vulnerability and penetration-testing functions.",
+      "implications": "Analysis: Combining inventory with software and runtime findings could improve prioritization, but discovery coverage and false positives matter. Automatically blocking dependencies or responding to threats may interrupt legitimate operations if policies and rollback paths are not tested. The announcement is not evidence of complete multicloud coverage.",
+      "takeaway": "Takeaway: Assess discovery permissions, coverage, alert quality and exception handling in a limited environment. Validate recovery procedures before allowing automated production actions.",
+      "development_summary": "Continuum adds three preview capabilities beyond its previously covered code vulnerability service.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents"
+        }
+      ],
+      "updates_event_key": "aws:continuum-code-vulnerabilities:general-availability:2026-10-22",
+      "change_summary": "The December 1 announcement adds supply chain screening, runtime threat response and multicloud agent discovery in preview beyond October 22 general availability of code vulnerability remediation."
+    },
+    {
+      "category": "security",
+      "event_key": "github:oauth-apps:redirect-uri-fragment-deprecation-announcement:2026-11-30",
+      "status": "new",
+      "topic": "Identity security",
+      "title": "GitHub announces OAuth redirect fragment rejection beginning February 2027",
+      "publisher": "GitHub",
+      "publication_date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "freshness": "New • 2 days",
+      "highlights": "GitHub announced that from February 1, 2027, it will reject authorization requests that include a URL fragment in the redirect URI. The change applies to OAuth and GitHub apps on github.com, including Enterprise Cloud, but not GitHub Enterprise Server. Until enforcement, affected developers and users will receive warnings. GitHub identifies the change as alignment with OAuth 2.0 and a mitigation against interception of authorization credentials.",
+      "implications": "Analysis: Applications that rely on fragment-based routing for callbacks may stop working when the rule is enforced. An apparently small configuration change can affect multiple environments and integration partners. Teams should not attempt to bypass the restriction by weakening callback validation or accepting arbitrary return destinations.",
+      "takeaway": "Takeaway: Inventory registered callback URLs and remove fragments through a controlled application change. Verify authorization, state validation and logout behavior in staging before the deadline.",
+      "development_summary": "GitHub announces future enforcement against OAuth redirect URI fragments.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "l3harris:netherlands-foxtrot:fms-communications-order:2026-12-01",
+      "status": "new",
+      "topic": "Defense communications",
+      "title": "L3Harris reports Netherlands tactical communications order worth up to $462 million",
+      "publisher": "L3Harris",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "L3Harris reported receiving an order from the U.S. Army under Foreign Military Sales for the Netherlands' FOXTROT modernization program. The order is valued at up to $462 million and includes Falcon IV communications systems and associated equipment under a 2025 long-term agreement. The company also reports a regional engineering center and local maintenance support. The stated value is an order ceiling, not realized revenue or proof of fielded systems.",
+      "implications": "Analysis: Coalition communications modernization depends on integration, lifecycle support and interoperability across national forces, not simply the purchase of radios. Common operational requirements and sustainment arrangements can be important determinants of whether a modernization program delivers lasting value. The public announcement does not provide a delivery schedule.",
+      "takeaway": "Takeaway: Track subsequent delivery and integration milestones and distinguish contract value from accepted equipment and operational readiness.",
+      "development_summary": "L3Harris announces a Netherlands FOXTROT communications order under an earlier agreement.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.l3harris.com/newsroom/press-release/2026/12/l3harris-receives-462m-netherlands-communications-systems-order"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "ism:us-manufacturing-pmi:november-2026-release-55p4:2026-12-01",
+      "status": "new",
+      "topic": "US manufacturing",
+      "title": "ISM manufacturing survey shows continued expansion in November",
+      "publisher": "Institute for Supply Management",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "ISM's December 1 commentary on its November manufacturing survey reports a headline PMI of 55.4, marking eleven consecutive months of expansion. New orders reached 56.9 and employment 54.2, while production declined to 54.8. The supplier deliveries index rose to 60.2, consistent with slower deliveries. The PMI measures survey responses, rather than the percentage change in manufacturing output.",
+      "implications": "Analysis: Orders and employment indicators suggest demand remained resilient, while slower deliveries and elevated prices could limit production or raise costs. The survey does not establish how much any single company produced, nor does it determine the next interest-rate decision. Other activity and inflation measures may tell a different story.",
+      "takeaway": "Takeaway: Watch whether supply delays ease and production catches up with orders in subsequent releases; compare survey measures with official industrial production and employment data.",
+      "development_summary": "ISM publishes November 2026 manufacturing PMI results of 55.4.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ismworld.org/supply-management-news-and-reports/news-publications/inside-supply-management-magazine/blog/2026/2026-12/ism-pmi-reports-roundup-november-2026-manufacturing/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "eurostat:euro-area-hicp:november-2026-flash-release:2026-12-01",
+      "status": "new",
+      "topic": "European inflation",
+      "title": "Eurostat estimates euro-area inflation eased to 3.7 percent",
+      "publisher": "Eurostat",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "Eurostat's December 1 flash estimate puts November 2026 euro-area annual inflation at 3.7 percent, down from 4.0 percent in October. Energy inflation slowed from 21.0 to 18.1 percent; services inflation declined from 3.3 to 3.1 percent. Inflation excluding energy, food, alcohol and tobacco was estimated at 2.4 percent, compared with 2.6 percent in October. The figures remain provisional pending the final release.",
+      "implications": "Analysis: Slower price increases may ease pressure on household budgets, but lower inflation does not mean prices generally return to earlier levels. Energy remains a significant contributor to inflation and consumers' individual spending patterns differ. One flash estimate cannot determine future European Central Bank policy.",
+      "takeaway": "Takeaway: Track the final November estimate and whether declining energy inflation is accompanied by sustained easing in services and core prices.",
+      "development_summary": "Eurostat publishes its November 2026 flash HICP estimate of 3.7 percent.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "nationwide:uk-house-price-index:november-2026-zero-annual-growth:2026-12-01",
+      "status": "new",
+      "topic": "Housing affordability",
+      "title": "Nationwide reports UK house price growth stalled in November",
+      "publisher": "Nationwide Building Society",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 1 day",
+      "highlights": "Nationwide's November 2026 house price index reports unchanged prices compared with a year earlier, following annual growth of 0.5 percent in October. Its seasonally adjusted monthly measure declined 0.2 percent, while the unadjusted average price was £273,104. Nationwide's chief economist attributes weaker momentum in part to economic uncertainty, energy prices and higher market interest-rate expectations. The index is a lender's measure rather than a complete census of property transactions.",
+      "implications": "Analysis: Flat national house price growth does not necessarily improve affordability if financing costs rise. Buyers in individual regions and property segments may see different price behavior, and the cost of owning a home also depends on maintenance, taxes and insurance. This is separate from the Bank of England's October credit release.",
+      "takeaway": "Takeaway: Compare local prices and actual financing costs rather than treating national annual price growth as a measure of the monthly cost of purchasing a home.",
+      "development_summary": "Nationwide reports flat annual UK house price growth in November 2026.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.nationwide.co.uk/media/hpi/reports/annual-house-price-growth-stalls-in-november"
+        }
+      ]
+    }
+  ]
+}
