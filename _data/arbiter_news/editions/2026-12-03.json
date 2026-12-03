@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-03",
+  "title": "Arbiter News",
+  "intro": "Agent governance, local inference, cryptographic modernization and fresh labor and housing indicators lead Thursday's briefing.",
+  "overview": "7 stories are dated December 2 and 5 December 1. The edition distinguishes product previews from general availability, research awards from deployed capabilities, and survey results from forecasts. AWS announcements cover separate services; a public safety evaluation, Google Cloud release, government and vendor security guidance, and economic data broaden the coverage.",
+  "history_note": "Reviewed all 319 legacy records and 480 stories in 40 editions through December 2 (799 records) at main e30c670b. The live coverage endpoint was inaccessible to the reader, so its template and underlying repository records were inspected. Known gaps: September 23, October 6 and October 25; 40 legacy records lack canonical URLs. Compared event keys, developments and available source URLs. The Bedrock managed-agent preview is linked to earlier self-hosted control-plane coverage with its distinct change. No Opus 5.5 launch repetition.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "aws:claude-managed-agents:bedrock-preview:2026-12-01",
+      "status": "material-update",
+      "topic": "Agent runtime",
+      "title": "AWS previews Claude Managed Agents inside customer AWS environments",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "Update • 2 days",
+      "highlights": "AWS opened a preview of Claude Managed Agents on Bedrock across 14 regions. The managed runtime supports extended tasks involving code and external tools. AWS says execution of agent code and tools takes place in the customer's AWS account, with IAM governing access to individual agents and sessions. CloudTrail and CloudWatch provide auditing and tracing. AWS lists no separate runtime fee beyond model and resource consumption.",
+      "implications": "Analysis: This offers a distinct deployment option from Anthropic's earlier customer-hosted control plane beta. A managed runtime can reduce operational work, but does not eliminate excessive permissions, risky tool calls or uncontrolled spending. Teams still need clear boundaries for credentials and production changes.",
+      "takeaway": "Takeaway: Trial a narrowly scoped workflow and inspect audit records, session isolation, cancellation behavior and total cost before granting agents production access.",
+      "development_summary": "AWS makes Claude Managed Agents available in preview on Bedrock.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+        }
+      ],
+      "updates_event_key": "anthropic:claude-managed-agents:self-hosted-control-plane-private-beta:2026-11-12",
+      "change_summary": "On December 1 AWS announced its operated Bedrock runtime in preview in 14 regions, with customer-account tool execution and AWS IAM controls, distinct from the November 12 private beta for customer-hosted control planes."
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:context:shared-business-graph-general-availability:2026-12-01",
+      "status": "new",
+      "topic": "Agent context",
+      "title": "AWS launches Context to share business definitions across agents",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 2 days",
+      "highlights": "AWS Context is generally available in three regions. The service creates a graph of business terminology, metrics and rules from connected enterprise sources, and offers MCP-based access to agents. AWS describes human-reviewed curation policies, evaluation tests, source attribution and user-specific access controls. Ontologies, learning from agent feedback and some additional data connectors remain in preview rather than generally available.",
+      "implications": "Analysis: A common semantic layer may reduce conflicting answers across applications that currently define metrics independently. However, shared context amplifies both good definitions and errors; source access does not necessarily establish whether an inferred relationship is appropriate. Governance of updates matters as much as retrieval quality.",
+      "takeaway": "Takeaway: Pilot with a few well-defined business metrics. Measure agreement against authoritative queries and verify that users cannot retrieve data outside their original permissions.",
+      "development_summary": "AWS Context reaches general availability with a shared context graph and MCP access.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "gray-swan:frontier-hazard-tracker:public-launch:2026-12-01",
+      "status": "new",
+      "topic": "AI evaluation",
+      "title": "Gray Swan opens a public frontier-model safety tracker",
+      "publisher": "Gray Swan",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 2 days",
+      "highlights": "Gray Swan launched its Frontier Hazard Tracker on December 1, publishing model safety evaluations and individual model reports. The organization says it developed 12 additional benchmarks with NVIDIA, bringing the total to 17. Measures span risks including reward hacking, indirect prompt injection and excessive token consumption. The tracker provides methodological documentation and a changelog, and publishes its own charts and data under a Creative Commons attribution license.",
+      "implications": "Analysis: Comparative safety measurements can complement capability benchmarks when selecting models. A result remains specific to the evaluated tasks, prompts, tools and harness; it cannot certify a model for arbitrary production workloads. Missing results also should not be interpreted as zero risk.",
+      "takeaway": "Takeaway: Use the tracker to identify relevant failure classes, then reproduce evaluations with the exact deployment harness, permissions and tools used in production.",
+      "development_summary": "Gray Swan launches its public Frontier Hazard Tracker with 17 benchmarks.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.grayswan.ai/news/launches-fht-to-advance-ai-safety-measurement"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://grayswan.ai/hazards/changelog"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://grayswan.ai/hazards/methodology"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ai-factories:anthropic-openai-on-premises-inference:2026-12-02",
+      "status": "new",
+      "topic": "Sovereign infrastructure",
+      "title": "AWS AI Factories adds on-premises Claude and OpenAI inference",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced that AI Factories now support Anthropic and OpenAI models through Bedrock, with inference performed in customer data centers. The offering packages dedicated managed compute, accelerators, networking and storage with AWS services. AWS says Nitro restricts operator access to customer data for both Trainium and NVIDIA accelerators. Available models depend on geography, and the announcement does not establish that every Bedrock feature is available in every installation.",
+      "implications": "Analysis: Local inference can help address data-residency and latency requirements, but managed on-premises infrastructure is not automatically disconnected or independently operated. Customers need evidence about the management plane, support access, telemetry and behavior during network outages.",
+      "takeaway": "Takeaway: Request model and region availability, deployment dependencies, minimum capacity, cost and security documentation before assuming the service satisfies an isolated or regulated workload.",
+      "development_summary": "AWS AI Factories adds Anthropic and OpenAI model inference in customer data centers.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:aurora-postgresql:database-branching-preview:2026-12-02",
+      "status": "new",
+      "topic": "Database engineering",
+      "title": "Aurora PostgreSQL previews isolated database branches for testing",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 1 day",
+      "highlights": "AWS introduced database branching in preview for Aurora PostgreSQL 17 and later in Ohio, Frankfurt and Mumbai. Branches use copy-on-write storage and independent serverless compute that can scale to zero. They inherit parent encryption, access controls and dynamic masking policies, and AWS removes branches when their configured lifetime expires. Billing covers compute consumption and modified data rather than a separate branching fee.",
+      "implications": "Analysis: Disposable database environments could allow concurrent schema changes and integration testing without serializing work through one staging database. Copies of production data remain sensitive even when isolated, and masking, database grants and branch creation permissions require particular scrutiny. Preview limitations may affect recovery procedures.",
+      "takeaway": "Takeaway: Test branch access, lifecycle cleanup, migration compatibility and the full cost of parallel CI workloads before incorporating branching into release pipelines.",
+      "development_summary": "Aurora PostgreSQL 17 and later previews database branching in three regions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:apigee-hybrid:1.17.6-patch-release:2026-12-02",
+      "status": "new",
+      "topic": "API infrastructure",
+      "title": "Apigee hybrid 1.17.6 fixes deployment reporting and TLS verification",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 1 day",
+      "highlights": "Google released Apigee hybrid 1.17.6 on December 2. The patch corrects a runtime initialization container that disregarded configured image locations and a watcher reporting problem that could cause deployment status errors in larger environments. It also enforces TLS certificate and hostname checks and includes numerous vulnerability fixes for bundled connectivity and logging components. Google distributes the updated container images through the hybrid Helm charts.",
+      "implications": "Analysis: The image-location fix matters to organizations using controlled registries, while improved status reporting may reduce false deployment failures in larger installations. Stronger certificate validation could expose previously unnoticed trust configuration problems. A successful chart upgrade alone does not establish that downstream traffic works.",
+      "takeaway": "Takeaway: Exercise the chart upgrade in staging, check image provenance, verify API connectivity and validate deployment status and certificates before rolling through production clusters.",
+      "development_summary": "Google publishes Apigee hybrid 1.17.6 with operational and security fixes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/release-notes?hl=en"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "nsa:nss:accelerated-post-quantum-transition-advisory:2026-12-02",
+      "status": "new",
+      "topic": "Cryptographic modernization",
+      "title": "NSA urges immediate acceleration of post-quantum migration",
+      "publisher": "National Security Agency",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 1 day",
+      "highlights": "NSA advised National Security Systems operators and vendors to accelerate adoption of CNSA 2.0 and inventory vulnerable cryptographic dependencies, including firmware signatures and hardware trust anchors. It cited recent cryptographic discoveries disclosed to government by frontier AI companies as well as longstanding quantum concerns. A separate joint statement from NSA, CISA and ONCD says recent AI advances are not assessed to pose an immediate widespread threat to existing cryptography.",
+      "implications": "Analysis: The emphasis on embedded trust mechanisms matters because equipment can outlive its original cryptographic algorithms and may be expensive to replace. This guidance is not evidence that all encryption has been broken. Migration requires compatibility testing, supplier assurance and risk-based prioritization rather than indiscriminate algorithm replacement.",
+      "takeaway": "Takeaway: Identify cryptographic dependencies, prioritize difficult-to-upgrade components and coordinate transition plans with security and procurement authorities.",
+      "development_summary": "NSA calls for faster post-quantum migration for NSS; joint statement qualifies the current threat.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "hpe:central-on-premises:hpesbnw05189-patch:2026-12-01",
+      "status": "new",
+      "topic": "Network security",
+      "title": "HPE patches critical weaknesses in Central On-Premises",
+      "publisher": "HPE Networking",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 2 days",
+      "highlights": "HPE issued security bulletin HPESBNW05189 covering multiple vulnerabilities in Central On-Premises 2.5.8.12 and earlier. Two credential-related vulnerabilities, CVE-2026-137285 and CVE-2026-137286, carry vendor-assigned CVSS 3.1 scores of 10.0. HPE recommends version 2.5.8.13 or later for the issues in this bulletin and limiting access to management interfaces. It said it was unaware of public discussion or exploit code targeting the internally discovered flaws at release.",
+      "implications": "Analysis: A centralized network management appliance can have a large administrative blast radius. Restricting management reachability reduces exposure but does not resolve the underlying flaws. An absence of known public exploitation is not assurance that a particular installation has not been compromised.",
+      "takeaway": "Takeaway: Inventory affected appliances, arrange a controlled upgrade, restrict management access and review relevant activity logs. Check other current vendor advisories independently before declaring remediation complete.",
+      "development_summary": "HPE releases patches for multiple vulnerabilities in Central On-Premises under HPESBNW05189.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://csaf.arubanetworking.hpe.com/2026/hpe_networking_-_hpesbnw05189.txt"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "onr:integer-fsu:trident-shipboard-power-cyber-research:2026-12-01",
+      "status": "new",
+      "topic": "Defense infrastructure",
+      "title": "Navy funds shipboard power-system cyber resilience research",
+      "publisher": "Florida State University",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "New • 2 days",
+      "highlights": "Florida State University announced that Integer Technologies received a $23.1 million Office of Naval Research contract for the TRIDENT program, with roughly $10.1 million funded for the base period. The university's Center for Advanced Power Systems will participate in research on threat-informed zero trust approaches to naval electrical infrastructure. The work addresses constraints of integrated power systems, legacy equipment and low-latency operation. This is a research award, not confirmation of operational fleet deployment.",
+      "implications": "Analysis: Cybersecurity in operational technology must preserve availability and timing requirements, not merely protect information. Research that couples security controls with realistic electrical-system simulation could identify operational tradeoffs before deployment. The announcement does not establish that any specific design has already met fleet requirements.",
+      "takeaway": "Takeaway: Track publicly reported validation results, especially reliability, legacy interoperability and performance under degraded conditions, rather than treating the contract value as evidence of proven capability.",
+      "development_summary": "FSU announces Integer's ONR TRIDENT research award for naval power-system cyber resilience.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://news.fsu.edu/news/university-news/2026/12/01/integer-technologies-to-partner-with-florida-state-university-on-23-1-million-u-s-navy-program-to-advance-cyber-resilience-of-shipboard-power-systems/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "adp:private-employment-november-2026:76k-release:2026-12-02",
+      "status": "new",
+      "topic": "Labor market",
+      "title": "ADP estimates 76,000 private-sector jobs added in November",
+      "publisher": "ADP Research",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-11-30",
+      "freshness": "New • 1 day",
+      "highlights": "ADP's December 2 report estimates that US private employers added 76,000 jobs in November. Median annual base-pay growth was 3.3 percent, while gross-pay growth was 4.8 percent. Base pay grew 3.0 percent for workers who stayed in their jobs and 4.8 percent for those changing jobs. ADP also revised October's estimated gain from 86,000 to 67,000. Its report uses private payroll data and is distinct from the federal employment report.",
+      "implications": "Analysis: The revision illustrates why single-month estimates are imperfect measures of the labor market. Pay growth is not the same as purchasing-power growth, and the aggregate does not describe every industry or household. A private payroll estimate should not be treated as a prediction of the official payroll release.",
+      "takeaway": "Takeaway: Compare ADP with subsequent BLS data and inflation measures, and use sector-specific information when evaluating hiring conditions.",
+      "development_summary": "ADP releases November private payroll and pay estimates, including an October revision.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bls:metro-employment-october-2026:release-2026-12-02",
+      "status": "new",
+      "topic": "Regional employment",
+      "title": "BLS reports uneven October employment growth across metro areas",
+      "publisher": "US Bureau of Labor Statistics",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-10-31",
+      "freshness": "New • 1 day",
+      "highlights": "The December 2 metropolitan employment report shows October unemployment below the unadjusted national rate of 3.9 percent in 228 of 387 areas. Payroll employment increased from a year earlier in 16 metro areas and was essentially unchanged in the other 371. Cleveland recorded 1.6 percent unemployment, while El Centro registered 19.5 percent. Dallas-Fort Worth-Arlington posted the largest annual payroll gain in absolute terms, at 68,900 jobs.",
+      "implications": "Analysis: Local labor-market conditions can differ substantially from national averages, affecting job searches, relocation decisions and housing demand. Unadjusted unemployment figures can reflect seasonal employment patterns. Metro payroll and unemployment estimates also come from different statistical programs and should not be conflated.",
+      "takeaway": "Takeaway: Compare local labor-market trends across multiple periods and consult the statistical definitions before drawing conclusions about regional economic strength.",
+      "development_summary": "BLS publishes October metropolitan employment and unemployment figures.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bls.gov/news.release/archives/metro_12022026.htm"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "mba:mortgage-applications:week-ended-2026-11-27:release-2026-12-02",
+      "status": "new",
+      "topic": "Housing finance",
+      "title": "US mortgage applications fall despite a decline in surveyed rates",
+      "publisher": "Mortgage Bankers Association",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-11-27",
+      "freshness": "New • 1 day",
+      "highlights": "MBA reported a seasonally adjusted 3.6 percent weekly drop in mortgage applications for the week ending November 27, with a Thanksgiving adjustment. Refinancing applications fell 13 percent from the prior week, while adjusted purchase applications rose 2 percent. The surveyed conforming 30-year fixed contract rate declined from 7.38 to 7.28 percent, with 0.78 points at an 80 percent loan-to-value ratio. These are survey averages, not individual loan offers.",
+      "implications": "Analysis: The differing trends in purchase and refinancing activity suggest that a modest weekly decrease in rates may not have the same impact across borrower groups. Holiday adjustments introduce additional uncertainty. Application counts are not equivalent to closed sales or approved loans.",
+      "takeaway": "Takeaway: Compare rates, points and closing costs together when assessing borrowing costs; follow several weeks of survey results rather than extrapolating a holiday-period movement.",
+      "development_summary": "MBA releases mortgage application and contract-rate data for the week ending November 27.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.mba.org/news-and-research/newsroom/news/2026/12/02/mortgage-applications-decrease-in-latest-mba-weekly-survey"
+        }
+      ]
+    }
+  ]
+}
