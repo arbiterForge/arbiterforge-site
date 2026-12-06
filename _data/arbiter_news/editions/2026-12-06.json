@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-06",
+  "title": "Arbiter News",
+  "intro": "A weekend briefing on agent development, cloud operations, infrastructure resilience and new evidence on jobs and household sentiment.",
+  "overview": "Twelve stories across four categories, with releases and reports published December 1–4. The briefing distinguishes research results and previews from production releases, public reporting from incident dates, and preliminary surveys from measured economic activity.",
+  "history_note": "Checked the public coverage index and repository baseline 0b04279: 319 legacy records and 492 stories across 41 published editions (811 records). Compared underlying developments, event identifiers and available canonical URLs. Known gaps include September 23, October 6, October 25 and the unpublished December 4–5 editions. Forty legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "anthropic:terraform-provider:public-beta:2026-12-03",
+      "status": "new",
+      "topic": "Configuration management",
+      "title": "Anthropic puts Claude Platform configuration under Terraform",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-03",
+      "event_date": "2026-12-03",
+      "freshness": "New • 3 days",
+      "highlights": "Anthropic released an official Terraform provider in beta on December 3. It covers organization settings such as workspaces, service accounts and workload identity federation, as well as managed-agent resources including environments, skills and vaults. Teams can review a proposed change in a plan before applying it. Anthropic says resource types and arguments may change during beta.",
+      "implications": "Analysis: A reviewable change history is useful when an agent’s identity and tools are part of its security boundary. A clean plan does not tell you whether the approved identity has too much access, or whether state and plan files are being handled appropriately. Treat the provider’s beta status as a reason to test migrations before relying on it for recovery.",
+      "takeaway": "Takeaway: Start in a test workspace, pin the provider version, and verify plan output and recovery before bringing existing production resources under management.",
+      "development_summary": "Anthropic introduces an official beta provider for Claude Platform and Managed Agents configuration.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://claude.com/changelog/manage-claude-platform-with-terraform"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "google-labs:pillowfort:game-creation-experiment:2026-12-03",
+      "status": "new",
+      "topic": "Creative development",
+      "title": "Google Labs opens Pillowfort for prototyping playable games",
+      "publisher": "Google",
+      "publication_date": "2026-12-03",
+      "event_date": "2026-12-03",
+      "freshness": "New • 3 days",
+      "highlights": "Pillowfort is a browser-based experimental canvas for creating and exporting 2D and 3D games. Google says the editor uses the Gemini 4 family and accepts an idea or uploaded sketch as a starting point. Creators can also remix a game. Initial rollout is for adults in seven countries including the United States, with a waitlist elsewhere.",
+      "implications": "Analysis: The useful comparison is not how fast a prompt produces the first scene. It is how easily a creator can revise a mechanic, preserve a desired visual style and maintain the result after export. Teams that need repository ownership should inspect what the exported project actually contains before committing to the editor.",
+      "takeaway": "Takeaway: Try a small scene with one mechanic, then measure how much work it takes to revise and maintain outside the browser.",
+      "development_summary": "Google Labs begins rolling out its experimental Pillowfort game creation and export canvas.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "freehand:agent-harness:preprint:2026-12-01",
+      "status": "new",
+      "topic": "Agent harnesses",
+      "title": "Freehand research tests how much structure a coding harness needs",
+      "publisher": "Freehand research team",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "freshness": "This week • 5 days",
+      "highlights": "The Freehand team posted a preprint describing a minimal agent harness with a short prompt, a shell tool, an editable context and metering for time, context and cost. Its authors report higher average scores and lower cost than the first-party harnesses they tested across 11 benchmark settings. These are the researchers’ measurements for the tested configurations, not independent production results.",
+      "implications": "Analysis: The result is a reason to test what the harness adds, not a reason to remove production safeguards. A benchmark that rewards task completion does not necessarily measure how well an agent preserves operator intent, isolates credentials, or leaves an audit trail people can use.",
+      "takeaway": "Takeaway: Compare a minimal and a more structured harness on the same internal tasks. Include review effort and policy adherence alongside time, cost and completion.",
+      "development_summary": "Freehand researchers publish a preprint comparing a minimal harness with selected coding-agent harnesses.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://arxiv.org/abs/2612.02442v1"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:apigee-hybrid:v1-15-12:2026-12-04",
+      "status": "new",
+      "topic": "API runtime",
+      "title": "Apigee hybrid patch fixes runtime restart and readiness behavior",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 2 days",
+      "highlights": "Google released Apigee hybrid v1.15.12 on December 4. The patch makes message processors exit on JVM out-of-memory errors so Kubernetes restarts the pods, and fixes a Valkey readiness container that ignored a configured image. The version retains the existing Valkey migration and keeps the Redis resources in place for rollback. This is the hybrid runtime, not the separate hosted Apigee X release.",
+      "implications": "Analysis: Operators coming from a version before v1.15.11 must still account for the Valkey cutover. Google warns that rate-limit counters reset and that old and new pods can count separately during restart. A patch upgrade can therefore have an externally visible effect even when deployment health looks normal.",
+      "takeaway": "Takeaway: Check the exact starting version and test rollback and quota behavior before choosing an upgrade window.",
+      "development_summary": "Apigee hybrid v1.15.12 fixes message-processor restarts and image overrides without changing the existing Valkey transition.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/apigee/docs/hybrid/v1.15/upgrade"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:dataform:bigquery-job-labels-ga:2026-12-04",
+      "status": "new",
+      "topic": "Cloud cost attribution",
+      "title": "Dataform adds generally available BigQuery job labels",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 2 days",
+      "highlights": "Dataform can now attach custom BigQuery job labels to queries it runs. Google listed the feature as generally available on December 4 for Dataform core 3.1.3 or later. The labels describe individual execution jobs. This announcement is about attributing work Dataform sends to BigQuery, not about changing how BigQuery executes or prices the queries.",
+      "implications": "Analysis: Teams with several pipelines in one project can use consistent labels to make workload ownership easier to inspect. A label is only as reliable as the process that assigns it. Avoid treating a missing label as proof that nobody owns the work or assuming a label establishes an enforceable spending limit.",
+      "takeaway": "Takeaway: Roll out a small naming convention, verify labels on actual runs, and check how your cost reports handle unlabeled work before expanding it.",
+      "development_summary": "Google makes custom labels on Dataform BigQuery query jobs generally available.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/dataform/docs/label-bigquery-jobs"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:codedeploy:macos-agent-support:2026-12-02",
+      "status": "new",
+      "topic": "Deployment automation",
+      "title": "AWS CodeDeploy extends its agent to macOS",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 4 days",
+      "highlights": "AWS announced macOS support for CodeDeploy agent 2.1.2 and later. The company says teams can bring Mac build servers, development machines and test systems into deployment workflows they already use for Windows and Linux. The launch concerns the deployment agent and its supported targets, rather than a new managed macOS build or testing service.",
+      "implications": "Analysis: A common deployment service can reduce separate orchestration work, but platform-specific runners still behave differently. Validate filesystem ownership, launch behavior and what rollback actually restores, rather than assuming the lifecycle scripts already used for Linux have equivalent effects on a Mac.",
+      "takeaway": "Takeaway: Use a nonproduction Mac to rehearse an ordinary rollout and rollback, then compare failure reporting with the existing Windows and Linux pipeline.",
+      "development_summary": "AWS adds macOS support beginning with CodeDeploy agent 2.1.2.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-codedeploy-agent-now-supports-macos/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "canada-gac:nexcol-breach:scope-update:2026-12-02",
+      "status": "new",
+      "topic": "Incident disclosure",
+      "title": "Canada reports the scope identified so far in export portal breach",
+      "publisher": "Global Affairs Canada",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 4 days",
+      "highlights": "Global Affairs Canada reported that officials had identified approximately 4,600 affected individuals or organizations and about 125,000 affected documents in its New Export Controls Online system. The department said it directly notified affected parties and continues working with the Canadian Centre for Cyber Security. It framed the figures as what investigators had identified at that point.",
+      "implications": "Analysis: The number of documents and the number of affected parties measure different things. Neither by itself tells a particular organization which of its records were involved or what it must do. A centralized portal also makes the government’s ability to notify downstream organizations an important part of the response.",
+      "takeaway": "Takeaway: Use official notifications to determine organization-specific scope and prioritize coordination among the affected portal users, records owners and security teams.",
+      "development_summary": "Global Affairs Canada publishes affected-party and document estimates for the NEXCOL incident.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:defense-critical-infrastructure:community-guide:2026-11-19",
+      "status": "new",
+      "topic": "Defense resilience",
+      "title": "Army and civilian partners publish a coordination guide for critical infrastructure",
+      "publisher": "U.S. Army via DVIDS",
+      "publication_date": "2026-12-01",
+      "event_date": "2026-11-19",
+      "freshness": "This week • 5 days",
+      "highlights": "The Army reported on December 1 that it and six federal partners had released a Defense Critical Infrastructure Community Coordination Guide on November 19. The guide gives installation leaders and civilian partners a repeatable framework for joint coordination. The agencies span emergency management, transportation, energy, environmental protection, law enforcement and cybersecurity.",
+      "implications": "Analysis: An installation’s ability to continue operating may depend on utilities and transportation networks that it neither owns nor controls. A coordination guide is useful when it produces agreements people can apply outside a briefing. Its publication does not show that any particular installation has implemented the process or tested it.",
+      "takeaway": "Takeaway: Use the guide to review point-of-contact ownership and escalation paths, then exercise one disruption with both the installation and its civilian partners.",
+      "development_summary": "The Army publicly reports the November release of the interagency defense infrastructure coordination guide.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dvidshub.net/news/580515/army-and-six-federal-agencies-release-defense-critical-infrastructure-guide-jblm-summit"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "nist:ir-8546:semiconductor-profile-second-draft:2026-12-02",
+      "status": "new",
+      "topic": "Manufacturing security",
+      "title": "NIST releases a second draft of its semiconductor security profile",
+      "publisher": "NIST",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 4 days",
+      "highlights": "NIST published the second public draft of IR 8546, a Semiconductor Manufacturing Profile for the Cybersecurity Framework 2.0. It was developed with the manufacturing community as a common reference for applying the framework in semiconductor manufacturing environments. The new document supersedes the initial public draft and remains a draft rather than a binding requirement.",
+      "implications": "Analysis: A shared reference can help suppliers and operators describe the same security outcomes, especially where manufacturing continuity and safety complicate ordinary IT practices. It also lets a team separate the framework outcome it wants from the specific evidence it will accept. That distinction matters when plants use different equipment and have different shutdown windows.",
+      "takeaway": "Takeaway: Pick one manufacturing process and compare its existing controls and evidence to the profile. Bring concrete disagreements or missing examples into the draft review.",
+      "development_summary": "NIST issues the second public draft of the CSF 2.0 semiconductor manufacturing profile.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://csrc.nist.gov/pubs/ir/8546/2pd"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-bls:employment-situation:2026-11:release-2026-12-04",
+      "status": "new",
+      "topic": "Labor market",
+      "title": "November payrolls changed little as unemployment stood at 4.0%",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "publication_date": "2026-12-04",
+      "event_date": null,
+      "freshness": "New • 2 days",
+      "highlights": "The December 4 employment report put the November change in U.S. nonfarm payrolls at minus 6,000, which the BLS described as essentially unchanged. The unemployment rate changed little at 4.0%. September and October payroll growth was revised down by a combined 78,000. The establishment and household surveys measure different populations and produce the payroll and unemployment figures separately.",
+      "implications": "Analysis: A small movement in one month is not as informative as the pattern across revisions and subsequent releases. A current rate can coexist with slower or faster hiring because it also reflects movements into and out of the labor force. These are national estimates, not a job outlook in every region or occupation.",
+      "takeaway": "Takeaway: Track the next releases alongside your region and industry. Avoid treating a single payroll estimate as a forecast for hiring or interest rates.",
+      "development_summary": "BLS publishes the November 2026 employment situation, including revisions to September and October.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "university-michigan:consumer-sentiment:december-2026-preliminary:2026-12-04",
+      "status": "new",
+      "topic": "Household sentiment",
+      "title": "Early December sentiment rises, but views of current finances soften",
+      "publisher": "University of Michigan Surveys of Consumers",
+      "publication_date": "2026-12-04",
+      "event_date": null,
+      "freshness": "New • 2 days",
+      "highlights": "The University of Michigan’s preliminary December consumer sentiment index reached 55.7, up from 51.5 in November. Interviews ran from November 17 through December 1. The survey director noted that expectations improved in several areas while assessments of current personal finances slipped. The final December reading is scheduled for December 18.",
+      "implications": "Analysis: Survey responses capture how households view conditions, not what they actually purchased. The improvement in expectations is compatible with persistent pressure from living costs. This is a preliminary estimate, and a month-to-month increase need not establish a sustained trend.",
+      "takeaway": "Takeaway: Read the change alongside spending and income releases and hold off on strong conclusions until the final survey is available.",
+      "development_summary": "Michigan publishes its preliminary December sentiment reading of 55.7.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://data.sca.isr.umich.edu/get-special-chart.php?f=pdf&k=c73f3766e9dc6ab96ef1047cefe4d585a6a3de1d8f0f9a06703df792b06f16af&n=82708"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.sca.isr.umich.edu/?j=165916&jb=309&l=18_HTML&mid=100023879&sfmc_sub=26208797"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-bea:county-gdp-personal-income:2025-release:2026-12-02",
+      "status": "new",
+      "topic": "Regional economy",
+      "title": "BEA’s county data show how uneven 2025 growth was",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-12-02",
+      "event_date": null,
+      "freshness": "New • 4 days",
+      "highlights": "The BEA reported real GDP rose in 2,131 counties, declined in 947 and was unchanged in 37 in 2025. Personal income in current dollars rose in 3,087 counties and declined in 28. The release also revises historical estimates using newer source data. The statistics are annual and describe the local economy rather than activity in the current quarter.",
+      "implications": "Analysis: A county’s output and its residents’ income measure different things. Strong production in one local industry does not ensure that a typical household received the same gain, and nominal income increases do not establish an increase in purchasing power. Smaller economies can also show large percentage swings from a low base.",
+      "takeaway": "Takeaway: Compare adjacent counties and the industries behind the changes, not just a growth ranking. Treat 2025 estimates as a baseline rather than a current forecast.",
+      "development_summary": "BEA publishes 2025 GDP and personal income estimates by county, with revisions to earlier years.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025"
+        }
+      ]
+    }
+  ]
+}
