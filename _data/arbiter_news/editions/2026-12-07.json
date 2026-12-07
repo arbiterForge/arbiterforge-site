@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-07",
+  "title": "Arbiter News",
+  "intro": "Monday’s briefing covers agent controls, infrastructure, cyber and defense resilience, and consumer and services activity.",
+  "overview": "Developments reported December 2–7, including two material availability updates.",
+  "history_note": "Compared all 823 records from the complete coverage index rendered by the current main 6ca3d79 Pages build. Direct public index retrieval unavailable. Known gaps: September 23, October 6, October 25, December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "google:gemini-interactions:mid-conversation-instructions:2026-12-03",
+      "status": "new",
+      "topic": "Agent state",
+      "title": "Gemini API adds mid-session instruction changes",
+      "publisher": "Google",
+      "publication_date": "2026-12-03",
+      "event_date": "2026-12-03",
+      "freshness": "New • 4 days",
+      "highlights": "Google announced a system_input step for the Interactions API to change instructions or tools mid-conversation while retaining the earlier cached turns.",
+      "implications": "Analysis: Changing authority mid-session may reduce repeated processing but requires tracking which permissions applied to each action.",
+      "takeaway": "Takeaway: Test restricted tool sets across stages and inspect cache usage and authorization boundaries.",
+      "development_summary": "Gemini API adds mid-session instruction changes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "mistral:content-authenticity:marking-detection:2026-12-02",
+      "status": "new",
+      "topic": "Provenance",
+      "title": "Mistral introduces output marking and verification",
+      "publisher": "Mistral AI",
+      "publication_date": "2026-12-02",
+      "event_date": "2026-12-02",
+      "freshness": "New • 5 days",
+      "highlights": "Mistral combines embedded watermarks with signed C2PA metadata. Vibe marking is enabled except for OCR and speech transcription models; API and Studio can opt in. Detection API and public verification interface are available.",
+      "implications": "Analysis: Provenance is not proof of accuracy. Transformations can alter detectable signals.",
+      "takeaway": "Takeaway: Evaluate representative exports and document the limits of verification.",
+      "development_summary": "Mistral introduces output marking and verification.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mistral.ai/news/content-authenticity/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "github:copilot-sdk:server-to-server-org-auth-ga:2026-12-03",
+      "status": "material-update",
+      "topic": "Agent identities",
+      "title": "Copilot SDK organization authentication reaches GA",
+      "publisher": "GitHub",
+      "publication_date": "2026-12-03",
+      "event_date": "2026-12-03",
+      "freshness": "New • 4 days",
+      "highlights": "Copilot SDK agents can use short-lived app installation tokens without depending on an individual signed-in user. Usage is attributed and billed to the installing organization, whose spending policies apply.",
+      "implications": "Analysis: Service identity and billing attribution are distinct from appropriate repository access.",
+      "takeaway": "Takeaway: Pilot narrow permissions and test revocation.",
+      "development_summary": "Copilot SDK organization authentication reaches GA.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+        }
+      ],
+      "updates_event_key": "github:copilot-sdk:github-app-server-to-server-org-auth-preview:2026-10-27",
+      "change_summary": "December 3 general availability supersedes October public preview."
+    },
+    {
+      "category": "cloud",
+      "event_key": "github:code-quality:repository-coverage-view-preview:2026-12-04",
+      "status": "new",
+      "topic": "Quality engineering",
+      "title": "GitHub previews repository coverage trends",
+      "publisher": "GitHub",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 3 days",
+      "highlights": "The public preview displays reported line coverage, changes over time and comparison with a target within GitHub Code Quality.",
+      "implications": "Analysis: Coverage can change with report scope and is not a guarantee of meaningful assertions.",
+      "takeaway": "Takeaway: Check reporting scope and use trends to investigate untested behavior.",
+      "development_summary": "GitHub previews repository coverage trends.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "github:git:sha256-repositories-public-preview:2026-12-03",
+      "status": "new",
+      "topic": "Source infrastructure",
+      "title": "GitHub previews SHA-256 Git repositories",
+      "publisher": "GitHub",
+      "publication_date": "2026-12-03",
+      "event_date": "2026-12-03",
+      "freshness": "New • 4 days",
+      "highlights": "New repositories using SHA-256 object identifiers are in public preview on GitHub.com and Enterprise Cloud with data residency.",
+      "implications": "Analysis: Tools that assume SHA-1 object formats or identifier lengths may require changes.",
+      "takeaway": "Takeaway: Test clones, CI and release integrations in a disposable repository.",
+      "development_summary": "GitHub previews SHA-256 Git repositories.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:interconnect-last-mile:megaport-ga:2026-12-04",
+      "status": "material-update",
+      "topic": "Connectivity",
+      "title": "Megaport last-mile AWS connectivity reaches GA",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 3 days",
+      "highlights": "AWS announces general availability of the Megaport integration, citing more than 1,200 enabled data centers across 31 countries.",
+      "implications": "Analysis: Partner footprint does not guarantee serviceability or diverse paths at a given site.",
+      "takeaway": "Takeaway: Check actual locations and shared dependencies.",
+      "development_summary": "Megaport last-mile AWS connectivity reaches GA.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/"
+        }
+      ],
+      "updates_event_key": "aws:interconnect-last-mile-megaport-preview:2026-10-22",
+      "change_summary": "December 4 general availability replaces October preview."
+    },
+    {
+      "category": "security",
+      "event_key": "github:apps:mandatory-expiring-user-tokens-announcement:2026-12-04",
+      "status": "new",
+      "topic": "Application identity",
+      "title": "GitHub sets deadline for expiring tokens in new apps",
+      "publisher": "GitHub",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 3 days",
+      "highlights": "Apps newly registered from January 5, 2027 will require expiring user tokens. Tokens expire after eight hours; previously issued tokens are unaffected.",
+      "implications": "Analysis: Refresh tokens still need protection; renewal failures and revocation must be handled.",
+      "takeaway": "Takeaway: Test refresh and expiry before registering new integrations.",
+      "development_summary": "GitHub sets deadline for expiring tokens in new apps.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "canada-cyber-centre:teamcity:cve-2026-136858-exploitation-report:2026-12-04",
+      "status": "new",
+      "topic": "CI security",
+      "title": "Canadian Cyber Centre flags reported TeamCity exploitation",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 3 days",
+      "highlights": "A December 4 advisory update notes open-source reports of exploitation of CVE-2026-136858. The advisory lists affected versions before 2026.3, 2026.2.3 and 2026.1.7 in their respective release lines.",
+      "implications": "Analysis: Build systems are sensitive because they can access code and credentials. Reported exploitation does not establish compromise of any particular installation.",
+      "takeaway": "Takeaway: Inventory deployments, review vendor updates and examine telemetry.",
+      "development_summary": "Canadian Cyber Centre flags reported TeamCity exploitation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:21st-tsc:millrinder-manufacturing-results:2026-12-04",
+      "status": "new",
+      "topic": "Defense sustainment",
+      "title": "Army reports theater manufacturing results",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-04",
+      "freshness": "New • 3 days",
+      "highlights": "At LANDEURO the 21st Theater Sustainment Command reported that its Millrinder center produced hundreds of equipment replacement parts since opening in March.",
+      "implications": "Analysis: Distributed manufacturing may reduce delays but requires configuration control, traceability and approved components.",
+      "takeaway": "Takeaway: Evaluate quality processes alongside turnaround and inventory availability.",
+      "development_summary": "Army reports theater manufacturing results.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article/297243/21st_tsc_demonstrates_battlefield_endurance_through_sustainment_innovation_at_landeuro_2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "eurostat:retail-trade:october-2026-release:2026-12-04",
+      "status": "new",
+      "topic": "Household spending",
+      "title": "Euro-area retail volumes recover in October",
+      "publisher": "Eurostat",
+      "publication_date": "2026-12-04",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "October retail volume rose 0.4% in the euro area from September and 0.3% in the EU. Euro-area volume had fallen 0.7% in September. October volume rose 0.1% year over year.",
+      "implications": "Analysis: Volume measures help distinguish activity from price effects. A monthly recovery does not establish sustained growth.",
+      "takeaway": "Takeaway: Watch subsequent releases alongside real income and inflation.",
+      "development_summary": "Euro-area retail volumes recover in October.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-04122026-ap"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "statcan:retail-commodity-survey:september-2026:2026-12-07",
+      "status": "new",
+      "topic": "Consumer demand",
+      "title": "Canada reports C$75.3 billion in September retail sales",
+      "publisher": "Statistics Canada",
+      "publication_date": "2026-12-07",
+      "event_date": null,
+      "freshness": "Today",
+      "highlights": "September retail commodity sales reached C$75.3 billion, up 8.3% year over year. Seventeen of eighteen commodity classes saw increases.",
+      "implications": "Analysis: Nominal sales reflect price, volume and mix; these figures do not quantify current December activity or household purchasing power.",
+      "takeaway": "Takeaway: Pair commodity sales with price and volume data.",
+      "development_summary": "Canada reports C$75.3 billion in September retail sales.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261207/dq261207a-eng.htm"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "eurostat:services-production:september-2026-release:2026-12-07",
+      "status": "new",
+      "topic": "Services economy",
+      "title": "Euro-area services output grows modestly in September",
+      "publisher": "Eurostat",
+      "publication_date": "2026-12-07",
+      "event_date": null,
+      "freshness": "Today",
+      "highlights": "September output grew 0.2% monthly in both the euro area and EU. Euro-area output rose 2.0% year over year; monthly transportation and storage rose 0.7% while information and communication fell 0.6%.",
+      "implications": "Analysis: Output volume is not profitability or hiring; financial and public services are excluded.",
+      "takeaway": "Takeaway: Compare sector trends with separate employment and income measures.",
+      "development_summary": "Euro-area services output grows modestly in September.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-07122026-bp"
+        }
+      ]
+    }
+  ]
+}
