@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-08",
+  "title": "Arbiter News",
+  "intro": "Today's briefing covers managed agent tooling, private cloud connectivity, GitOps convergence, cybersecurity disclosures and household economic indicators.",
+  "overview": "Twelve developments across four categories. Most sources were published December 7; the defense interoperability report was published December 5. The briefing separates disclosure dates from patch dates and new economic detail from previously reported headline estimates.",
+  "history_note": "Compared the underlying events and canonical source URLs against all 835 records in the complete site-preview coverage index for current main 3acd0e1, including the December 7 edition (319 legacy records and 516 edition records across 43 editions). Direct public index retrieval was unavailable. Known gaps: September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "aws:bedrock-web-search:runtime-endpoint-ga:2026-12-07",
+      "status": "material-update",
+      "topic": "Agent grounding",
+      "title": "Bedrock adds web search to its runtime endpoint",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "AWS extended its managed web search on December 7 to the bedrock-runtime endpoint for supported OpenAI frontier models. Previously the tool worked through bedrock-mantle. The new integration supports US and global cross-region inference profiles; AWS says tool execution, authorization and CloudTrail logging remain in the source region while model inference can use a destination allowed by the selected profile.",
+      "implications": "Analysis: Existing applications may be able to adopt grounding without changing their primary inference endpoint. The distinction between the region handling the search and the region handling inference is important for residency assessments. Search snippets are still external information, and citations do not establish that a claim is correct or that the retrieved content should be trusted as instructions.",
+      "takeaway": "Takeaway: Validate citations, permitted domains, regional routing and the cost of tool calls using representative queries before enabling search in production.",
+      "development_summary": "Bedrock extends managed web search to bedrock-runtime for supported OpenAI models.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/"
+        }
+      ],
+      "updates_event_key": "aws:bedrock-web-search:allowed-blocked-domains-location-controls:2026-10-23",
+      "change_summary": "On December 7 AWS extended the previously covered managed search capability to bedrock-runtime; the October coverage concerned per-request domain and location controls."
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:quick:usage-datasets:2026-12-07",
+      "status": "new",
+      "topic": "Agent governance",
+      "title": "AWS Quick exposes organization-wide usage datasets",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "AWS introduced usage datasets for Quick Enterprise and Professional subscriptions on December 7. A setup script sends usage records into an S3 bucket belonging to the customer and establishes datasets covering conversations, agent hours, feedback and index usage. AWS also offers optional dashboard setup and extensions to incorporate Kiro usage and organizational attributes from IAM Identity Center.",
+      "implications": "Analysis: This helps move AI adoption discussions beyond seat counts, particularly where teams need to attribute agent consumption to business units. The records can themselves be sensitive, and usage is not the same as productivity. Administrators should design retention, access and aggregation rules before sharing the resulting reports. Supporting cloud services incur their own charges.",
+      "takeaway": "Takeaway: Start with a restricted dataset owner, confirm who can see per-user records, and compare usage against task outcomes before using these figures to allocate costs.",
+      "development_summary": "AWS Quick adds usage datasets for organizational observability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "google-cloud:agent-registry:skill-cmek-ga:2026-12-07",
+      "status": "new",
+      "topic": "Agent skills",
+      "title": "Google Agent Registry supports customer-managed skill encryption",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "Google announced general availability of customer-managed encryption for standalone agent skill payloads in its US and EU locations on December 7. Administrators can configure a Cloud KMS key for the appropriate location and use organization policy to require this protection. The registration documentation says the encryption specification must be configured before registering skills in that location.",
+      "implications": "Analysis: An agent skill can bundle internal procedures and executable resources, making its storage governance relevant even when the underlying model is hosted elsewhere. A customer-managed key gives an organization more control over the encryption lifecycle, but does not validate the contents of a skill or replace permissions, review and provenance checks. Losing access to the key can also disrupt dependent operations.",
+      "takeaway": "Takeaway: Test the key configuration, service-agent permissions and recovery process in a new location before migrating a catalog of reusable skills.",
+      "development_summary": "Google makes customer-managed encryption for standalone Agent Registry skills generally available.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/agent-registry/register-skills#configure_cmek_for_skills"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://docs.cloud.google.com/release-notes#December_07_2026"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:direct-connect:edged-columbus:2026-12-07",
+      "status": "new",
+      "topic": "Private connectivity",
+      "title": "AWS opens a second Direct Connect location in Ohio",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced a Direct Connect location at the Edged data center near Columbus on December 7. It offers dedicated connections at 10 and 100 Gbps with optional MACsec. AWS says the location provides private access to its public regions outside China, US GovCloud regions and Local Zones. It is the second Direct Connect site in Ohio.",
+      "implications": "Analysis: An additional connection location creates another option for organizations designing private access to AWS. It does not automatically provide independent paths: carriers, physical routes, facilities and customer routing equipment can still introduce shared dependencies. The advertised port speed also does not establish end-to-end application throughput or availability.",
+      "takeaway": "Takeaway: Compare available carrier paths, cross-connect lead times, encryption requirements and failure domains before treating the new site as a redundancy solution. Exercise routing failover against the actual application traffic.",
+      "development_summary": "AWS announces a Direct Connect location at Edged near Columbus, Ohio.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:elasticache:valkey-durability-european-sovereign-cloud:2026-12-07",
+      "status": "material-update",
+      "topic": "Database resilience",
+      "title": "Valkey durability reaches AWS European Sovereign Cloud",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "AWS extended ElastiCache durability for Valkey 9.0 and later to its European Sovereign Cloud region in Germany on December 7. The capability uses a transactional log distributed across availability zones. AWS describes synchronous writes as persisting across at least two zones before acknowledgement; asynchronous writes may lose up to ten seconds of uncommitted data in a rare failure.",
+      "implications": "Analysis: Durable memory is particularly relevant to workloads that store workflow state rather than disposable cache entries. The write mode is an explicit latency-versus-recovery decision. A regional durability capability does not automatically satisfy an application's disaster recovery objectives or regulatory requirements. Those depend on the broader design and the treatment of dependent services.",
+      "takeaway": "Takeaway: Select a write mode based on the application's loss tolerance, then test restart and failover behavior and validate the region's compliance scope.",
+      "development_summary": "ElastiCache Valkey durability becomes available in the European Sovereign Cloud.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/elasticache-durability-european-sovereign-cloud/"
+        }
+      ],
+      "updates_event_key": "aws:elasticache-valkey9:existing-cluster-synchronous-asynchronous-durability-switch:2026-10-27",
+      "change_summary": "October coverage described changing durability modes in existing clusters; December 7 extends the durability capability to the European Sovereign Cloud in Germany."
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:config-sync:1-26-0:2026-12-07",
+      "status": "new",
+      "topic": "GitOps reliability",
+      "title": "Config Sync 1.26 adds a wait-for-convergence option",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "Config Sync 1.26.0 adds a polling option to its nomos status command. The synced target waits for synchronization objects to report success without errors; the current target also waits for reported managed resources to reach their current state. The December 7 release updates the bundled Kustomize version from 5.4.2 to 5.8.2 and addresses vulnerabilities through dependency upgrades.",
+      "implications": "Analysis: GitOps pipelines benefit from distinguishing the submission of a desired state from the observed convergence of managed resources. The new polling option offers a more direct way to implement that distinction than an arbitrary sleep. It still cannot establish that an application is serving useful traffic or meeting its service objectives, so separate health checks remain necessary.",
+      "takeaway": "Takeaway: Add bounded convergence waits to test deployments and retain application-level smoke tests. Review rendering changes from the Kustomize upgrade before advancing production clusters.",
+      "development_summary": "Config Sync 1.26.0 adds status polling and dependency updates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/release-notes#December_07_2026"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "microsoft:exchange-server:cve-2026-145693:kev:2026-12-07",
+      "status": "new",
+      "topic": "Exploited vulnerabilities",
+      "title": "Canadian Cyber Centre flags exploited Exchange Server vulnerability",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "New • 1 day",
+      "highlights": "The Canadian Cyber Centre issued advisory AV26-1236 on December 7 concerning CVE-2026-145693 in Microsoft Exchange Server Subscription Edition RTM. The advisory identifies the issue as a spoofing vulnerability and says CISA added it to its Known Exploited Vulnerabilities catalog on the same day. The agency recommends reviewing vendor guidance and applying necessary updates as available.",
+      "implications": "Analysis: Catalog inclusion is a reason to prioritize verification rather than treating the vulnerability as an ordinary backlog item. The advisory alone does not establish that every Exchange deployment is exposed or compromised. Organizations should identify the installed edition and patch status, distinguish supported versions from unsupported ones, and coordinate remediation with the owners of messaging infrastructure.",
+      "takeaway": "Takeaway: Consult the linked Microsoft guidance for the affected configuration and current fixes, and record remediation evidence or a time-bound exception for systems that cannot yet be updated.",
+      "development_summary": "Canadian Cyber Centre reports KEV inclusion of Exchange Server CVE-2026-145693.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1236"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-cloud:bigquery-colab-dataform:cve-2026-110740:disclosure:2026-12-07",
+      "status": "new",
+      "topic": "Cloud tenant isolation",
+      "title": "Google discloses previously patched Git isolation vulnerability",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-10-01",
+      "freshness": "New • 1 day",
+      "highlights": "Google published security bulletin GCP-2026-092 on December 7 for CVE-2026-110740, affecting Git integration in BigQuery Studio, Colab Enterprise and Dataform. The bulletin describes an authenticated cross-tenant repository integrity risk and rates the issue high severity. Google says the vulnerability was patched on October 1 and that customers do not need to take action. The December date is the disclosure, not the patch date.",
+      "implications": "Analysis: Managed services can remove the need for customers to install a fix, but timely disclosure remains useful for assurance and incident review. Organizations relying on a hosted repository integration should retain independent source history and understand the boundaries of vendor-managed remediation. A published vulnerability does not itself establish that customer data was affected.",
+      "takeaway": "Takeaway: Record the bulletin and vendor remediation date in the risk register, and review repository recovery processes without treating the disclosure as an active unpatched issue.",
+      "development_summary": "Google discloses CVE-2026-110740, patched October 1, in Git branch handling.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/bigquery/docs/security-bulletins#gcp-2026-092"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:maine-national-guard:nato-comsec-training-hungary:2026-11-13",
+      "status": "new",
+      "topic": "Defense interoperability",
+      "title": "Maine Guard reports joint communications-security assistance in Hungary",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-12-05",
+      "event_date": "2026-11-13",
+      "freshness": "New • 3 days",
+      "highlights": "The Army reported on December 5 that Maine Air and Army National Guard specialists supported NATO Strategic Airlift Capability personnel in Hungary during a November 8–13 engagement. The team provided technical training and reviewed communication-security processes associated with the multinational C-17 fleet. The public account emphasizes cooperation across network, cyber and communications specialties and the importance of adapting technical responsibilities to the partner organization.",
+      "implications": "Analysis: Interoperability is as much a governance and support problem as a hardware or software problem. Partner organizations may assign ownership and maintenance duties differently even when they operate similar platforms. Joint training can expose gaps in documentation and accountability that a laboratory compatibility test would not necessarily uncover. The article describes an engagement rather than independently measured changes in mission readiness.",
+      "takeaway": "Takeaway: Include cross-organization ownership, support escalation and communications-security responsibilities in interoperability assessments and training plans.",
+      "development_summary": "Army reports November communications-security training with NATO Strategic Airlift Capability personnel.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article-amp/297289/maine_national_guard_cyber_and_communications_experts_strengthen_nato_security_in_hungary"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "federal-reserve:g19:october-2026:2026-12-07",
+      "status": "new",
+      "topic": "Household borrowing",
+      "title": "October consumer credit growth slows as revolving balances fall",
+      "publisher": "Federal Reserve",
+      "publication_date": "2026-12-07",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The Federal Reserve's December 7 G.19 release shows October consumer credit increasing at a 1.4% annualized, seasonally adjusted pace. Revolving credit contracted at a 2.6% annualized rate, while nonrevolving credit expanded at 2.8%. October outstanding balances totaled approximately $5.224 trillion. The release revised September's overall annualized growth to 6.0% and treats the October observations as preliminary.",
+      "implications": "Analysis: The difference between revolving and installment borrowing matters because an aggregate total can mask opposing movements. These figures are annualized rates rather than the percentage change households experienced during a single month. They also cover consumer credit rather than the entire household debt stock, and cannot indicate whether any particular borrower's financial situation improved.",
+      "takeaway": "Takeaway: Compare the next release and subsequent revisions with income, repayment and delinquency measures before drawing conclusions about household financial resilience.",
+      "development_summary": "Federal Reserve reports preliminary October consumer credit growth and a contraction in revolving credit.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.federalreserve.gov/releases/g19/20261207/g19.pdf"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "nyfed:survey-consumer-expectations:november-2026:2026-12-07",
+      "status": "new",
+      "topic": "Inflation expectations",
+      "title": "New York Fed survey shows lower near-term inflation expectations",
+      "publisher": "Federal Reserve Bank of New York",
+      "publication_date": "2026-12-07",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The New York Fed released its November Survey of Consumer Expectations on December 7. Median expected inflation fell to 3.5% over one year and 3.2% over three years, while the five-year reading stayed at 3.0%. Respondents reported weaker perceptions of credit availability. Median expected income growth remained 3.0%, and expected spending growth rose to 5.4%. Interviews took place throughout November.",
+      "implications": "Analysis: Expectations and realized inflation are different measures. The survey also illustrates how households can anticipate less inflation while still feeling pressure around borrowing and household finances. Survey medians for income and spending cannot be subtracted to establish a representative household budget gap, since they summarize separate distributions of responses.",
+      "takeaway": "Takeaway: Use the survey as a sentiment indicator alongside actual prices, wages and credit conditions. Avoid interpreting it as a prediction of the next monetary policy decision.",
+      "development_summary": "New York Fed publishes November household expectations survey.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.newyorkfed.org/newsevents/news/research/2026/20261207"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "eurostat:euro-area-eu:q3-2026:gdp-components-employment:2026-12-07",
+      "status": "material-update",
+      "topic": "Economic composition",
+      "title": "Eurostat details the composition of third-quarter growth",
+      "publisher": "Eurostat",
+      "publication_date": "2026-12-07",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "Eurostat's December 7 detailed estimate retained third-quarter growth of 0.4% in the euro area and 0.5% across the EU compared with the preceding quarter. It added a breakdown of the contributions: euro-area inventories contributed 0.4 percentage points, household and government consumption each contributed 0.1 point, fixed investment was negligible, and net exports subtracted 0.2 points. Euro-area employment was stable quarter over quarter.",
+      "implications": "Analysis: The new composition helps explain the unchanged headline growth estimate. An expansion driven partly by inventory accumulation can have different implications from growth led by final demand or investment. The contribution figures are rounded, and the estimates remain subject to revision. They do not establish that inventories will continue to build in later quarters.",
+      "takeaway": "Takeaway: Track final demand, employment and subsequent inventory changes rather than assuming that the headline quarterly GDP pace will persist.",
+      "development_summary": "Eurostat releases Q3 GDP expenditure components and employment estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-07122026-ap"
+        }
+      ],
+      "updates_event_key": "eurostat:euro-area-eu:2026-q3-preliminary-flash-gdp:released-2026-10-30",
+      "change_summary": "December 7 retains the October flash GDP rates but adds expenditure contributions and employment estimates, showing inventory accumulation contributed 0.4 percentage points in the euro area."
+    }
+  ]
+}
