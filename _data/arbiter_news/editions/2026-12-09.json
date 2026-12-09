@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-09",
+  "title": "Arbiter News",
+  "intro": "A midweek briefing on agent governance, cloud operations, enterprise security, defense integration and economic indicators.",
+  "overview": "Twelve developments across four categories. Most primary announcements date to December 8, with selected uncovered releases from December 3–6. The edition distinguishes prototypes and database previews from production availability and revised statistics from new reporting periods.",
+  "history_note": "Compared underlying events and canonical source URLs against all 847 records in the complete site-preview coverage index for current main f1d6bd5, including December 8 (319 legacy records and 528 edition records across 44 editions). Direct public index retrieval was unavailable. Known gaps: September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "anthropic:claude-code:2.1.340-managed-policy-enforcement:2026-12-08",
+      "status": "material-update",
+      "topic": "Agent administration",
+      "title": "Claude Code adds stronger managed-policy enforcement",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "Claude Code 2.1.340 introduces an organization-controlled effort setting and a gateway option that rejects requests when the client has not loaded managed configuration. The release also adds sign-in information to gateway audit events and fixes several reliability problems, including stalled Git operations and MCP tools remaining unavailable after a slow remote response.",
+      "implications": "Analysis: These changes help distinguish policy distribution from policy enforcement. A configuration that exists centrally is not necessarily present on a running endpoint. The new gateway setting offers a way to detect that gap, but operators still need to account for disconnected clients and deployment mistakes. An effort setting is not an authorization boundary.",
+      "takeaway": "Takeaway: Stage the update with managed and unmanaged test clients, confirm expected rejection behavior, and test the organization's recovery path before broad rollout.",
+      "development_summary": "Claude Code 2.1.340 adds managed effort locking and gateway enforcement of loaded settings.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        }
+      ],
+      "updates_event_key": "anthropic:claude-code:v2.1.316-subagent-effort-and-restricted-file-safety:2026-10-31",
+      "change_summary": "The October release introduced per-subagent effort and layered gateway policy; version 2.1.340 adds organization-wide effort locking and rejection of clients that have not loaded managed settings on December 8."
+    },
+    {
+      "category": "ai",
+      "event_key": "google:gemini-cli:0.73.0-policy-consent-fixes:2026-12-08",
+      "status": "new",
+      "topic": "Coding agent reliability",
+      "title": "Gemini CLI updates extension consent and MCP authentication",
+      "publisher": "Google",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "The December 8 Gemini CLI 0.73.0 release expands the scope of extension installation and update consent, improves shell policy inspection, and adds consistency checks to the MCP OAuth flow. Other changes address Windows command quoting, cloud project configuration and session closure in the Agent Client Protocol integration.",
+      "implications": "Analysis: The release addresses several boundaries at which a coding assistant interacts with external software. Improvements to consent and authentication are valuable only if the operator can understand what is being approved. The release notes describe changes to the implementation, not a comprehensive assessment of whether every extension or server is safe.",
+      "takeaway": "Takeaway: Exercise extension upgrades and OAuth login with test accounts, and include Windows command execution in regression testing rather than assuming Unix and Windows behave identically.",
+      "development_summary": "Gemini CLI 0.73.0 changes extension consent, MCP OAuth and shell policy handling.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "openai:java-sdk:5.0.0-breaking-release:2026-12-06",
+      "status": "new",
+      "topic": "SDK migration",
+      "title": "OpenAI Java SDK 5.0 changes client contracts",
+      "publisher": "OpenAI",
+      "publication_date": "2026-12-06",
+      "event_date": "2026-12-06",
+      "freshness": "New • 3 days",
+      "highlights": "OpenAI released Java SDK 5.0 on December 6. The major version changes generated getter behavior, removes bindings for retired APIs and offers a separate Responses API package. Kotlin consumers need Kotlin 2.3 or later. The release notes also call out changes to delegation types, handling of unrecognized enumeration values and transport dependencies.",
+      "implications": "Analysis: This is a compatibility migration rather than a routine patch. Code that compiles against the earlier major version may need changes even if the application calls the same underlying API. Teams using generated response types should test both missing fields and unfamiliar enumeration values to avoid brittle assumptions about server responses.",
+      "takeaway": "Takeaway: Pin the existing version while building a migration branch. Recompile downstream consumers and exercise API error paths before changing the shared dependency version.",
+      "development_summary": "OpenAI Java SDK 5.0 introduces breaking type and dependency changes and a standalone Responses package.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:s3-tables:replication-cloudwatch-metrics:2026-12-08",
+      "status": "new",
+      "topic": "Replication observability",
+      "title": "S3 Tables gains replication monitoring in CloudWatch",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "AWS added CloudWatch metrics for S3 Tables replication on December 8. The measurements update once a minute and expose lag, outstanding table changes and replication success. Operators can inspect individual tables or aggregate measurements at namespace or table-bucket level. Collection is configured by replication destination and standard CloudWatch pricing applies.",
+      "implications": "Analysis: These measurements provide evidence about replication health, rather than relying solely on the presence of a configured replica. Aggregation can conceal an individual table whose changes are delayed, while a successful replication operation does not by itself establish that a downstream consumer is working correctly. Useful alert thresholds should follow the data's recovery requirements.",
+      "takeaway": "Takeaway: Enable metrics for a representative destination, test lag alarms under load, and compare the measured replication delay with the recovery objectives for each important dataset.",
+      "development_summary": "AWS exposes S3 Tables replication telemetry through CloudWatch.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:aurora-postgresql:19-database-preview:2026-12-08",
+      "status": "new",
+      "topic": "Database evaluation",
+      "title": "Aurora opens a PostgreSQL 19 preview environment",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "AWS made PostgreSQL 19 available in the Aurora database preview environment on December 8. It highlights text-ranking support via pg_textsearch and tenant data groups with separate encryption and recovery options. PostgreSQL 19 also includes changes to maintenance and planner tooling. Preview clusters and their backups are deleted after at most 60 days, and preview snapshots cannot be transferred into production.",
+      "implications": "Analysis: The environment gives database teams an opportunity to examine future compatibility and compare maintenance behavior. The preview retention and snapshot constraints mean it is not suitable for a production migration rehearsal that depends on keeping durable backup images. Vendor-described improvements should be tested against representative workloads.",
+      "takeaway": "Takeaway: Use synthetic data, measure search and maintenance performance, and verify logical export before the preview expires. Keep production upgrade decisions separate from these experiments.",
+      "development_summary": "AWS exposes PostgreSQL 19 in the Aurora RDS Database Preview Environment.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:healthomics:flexible-accelerator-selection:2026-12-08",
+      "status": "new",
+      "topic": "Compute scheduling",
+      "title": "HealthOmics expands accelerator placement options",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced flexible accelerator selection for HealthOmics private workflows on December 8. Instead of specifying a single accelerator configuration, workflow authors can supply compatible accelerator types and ranges for CPU, memory and storage. The service searches matching configurations concurrently and selects the first available match. The feature supports WDL and Nextflow workflows in regions where HealthOmics is available.",
+      "implications": "Analysis: Allowing several configurations can improve scheduling flexibility when a particular instance family is scarce. However, faster placement is not the same as faster execution or lower total cost. Different accelerators may have different numerical behavior, memory capacity and software compatibility, which matter for reproducible scientific pipelines.",
+      "takeaway": "Takeaway: Benchmark the permitted accelerator set, record the selected hardware alongside run outputs, and compare total time and cost against a fixed configuration before adopting the feature widely.",
+      "development_summary": "HealthOmics adds resource ranges and parallel matching for compatible accelerators.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-flexible-accelerator-selection/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "aws:sts:oidc-federation-claim-controls:2026-12-08",
+      "status": "new",
+      "topic": "Federated identity",
+      "title": "AWS STS adds identity-provider controls for federated sessions",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "AWS introduced optional OIDC token claims for AssumeRoleWithWebIdentity on December 8. The identity provider can specify which IAM roles a principal may assume, as well as the session name and maximum session lifetime. STS checks those restrictions when it evaluates the request. Integrations that do not use the new claims continue to operate without modification.",
+      "implications": "Analysis: The controls give identity administrators another place to enforce constraints on workload sessions. They complement rather than replace role trust policies and permissions. The identity provider becomes an important dependency because errors in claim issuance can affect both access and availability. Existing deployments will not automatically receive the added restrictions.",
+      "takeaway": "Takeaway: Test permitted and rejected role assumptions, confirm audit identity and expiration behavior, and document how the identity provider's constraints interact with AWS-side authorization.",
+      "development_summary": "STS adds optional identity-provider claims governing role selection and session properties.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sts-oidc-federation-controls/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "canada-cyber-centre:ivanti:av26-1242:2026-12-08",
+      "status": "new",
+      "topic": "Enterprise vulnerabilities",
+      "title": "Canadian Cyber Centre flags Ivanti ITSM and traffic manager updates",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "Advisory AV26-1242 covers vulnerabilities in Ivanti IT Service Management and Virtual Traffic Manager. The Cyber Centre lists affected ITSM versions, including several on-premises release lines requiring November security patches, and Virtual Traffic Manager releases before 22.9R7. Its advisory directs administrators to vendor security guidance for the appropriate updates.",
+      "implications": "Analysis: Service management software and traffic management infrastructure can have different maintenance schedules and operational dependencies. A single consolidated advisory is a useful notification but does not mean the same remediation applies to every installation. The publication does not establish exploitation of the listed issues in a particular environment.",
+      "takeaway": "Takeaway: Inventory the exact installed versions, consult the linked vendor advisories, schedule the applicable updates with service owners, and retain evidence of remediation or approved exceptions.",
+      "development_summary": "Canadian Cyber Centre publishes Ivanti ITSM and Virtual Traffic Manager advisory AV26-1242.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/ivanti-security-advisory-av26-1242"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "diu:project-hydra:prototype-awards:2026-12-03",
+      "status": "new",
+      "topic": "Defense data architecture",
+      "title": "Project Hydra awards move Space Force data integration toward prototypes",
+      "publisher": "Anduril and Leonardo DRS",
+      "publication_date": "2026-12-04",
+      "event_date": "2026-12-03",
+      "freshness": "This week • 5 days",
+      "highlights": "Anduril and Leonardo DRS announced selections for the Defense Innovation Unit's Project Hydra on December 3 and 4 respectively. The program seeks software prototypes that connect existing Space Force ground systems through a shared data fabric. Both companies describe distributed coordination and resilience as objectives; the announcements are prototype selections, not evidence of completed operational deployment.",
+      "implications": "Analysis: Integration of existing mission systems can be more practical than wholesale replacement, but a shared architecture introduces governance and interoperability questions. Teams should distinguish data compatibility from authorization and operational acceptance. Public contractor descriptions establish the intended work, not validated performance or field readiness.",
+      "takeaway": "Takeaway: Track the prototype's publicly reported integration milestones, interoperability standards and acceptance evidence rather than treating an award announcement as a delivered capability.",
+      "development_summary": "Contractors announce selections to develop Hydra shared data integration prototypes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.leonardodrs.com/news/press-releases/leonardo-drs-selected-for-project-hydra-to-accelerate-u-s-space-force-decision-advantage/"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.anduril.com/news/anduril-to-deliver-mesh-network-for-space-c2"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-bls:productivity-costs:2026q3-revised-4p9:2026-12-08",
+      "status": "material-update",
+      "topic": "Labor productivity",
+      "title": "Revised U.S. productivity growth reaches 4.9% annualized",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "publication_date": "2026-12-08",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "BLS revised third-quarter nonfarm business labor productivity growth to 4.9% at a seasonally adjusted annual rate on December 8. Output rose at the same annualized rate while hours worked were unchanged. Compared with the corresponding quarter of 2025, productivity grew 2.4%. BLS described the quarterly annualized increase as the largest since the third quarter of 2020.",
+      "implications": "Analysis: Productivity measures output per hour, not an individual worker's pay or the output attributable to a specific technology. A quarter with rising output and flat hours can produce strong measured productivity even without a change in how each workplace operates. The annualized quarterly rate is not the actual percentage increase over three months.",
+      "takeaway": "Takeaway: Compare subsequent revisions, hours and compensation measures before concluding that the improvement represents a sustained structural change.",
+      "development_summary": "BLS revises third-quarter nonfarm business productivity growth to 4.9% annualized.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
+        }
+      ],
+      "updates_event_key": "us-bls:productivity-costs:2026q3-preliminary-3p6-annualized:2026-11-05",
+      "change_summary": "The December 8 revision raises Q3 annualized productivity growth from the previously reported preliminary 3.6% to 4.9%."
+    },
+    {
+      "category": "money",
+      "event_key": "us-bea:international-trade:2026-10:release-2026-12-08",
+      "status": "new",
+      "topic": "Trade balance",
+      "title": "October U.S. trade deficit widens to $120.3 billion",
+      "publisher": "U.S. Bureau of Economic Analysis and Census Bureau",
+      "publication_date": "2026-12-08",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The December 8 release reports an October goods and services deficit of $120.3 billion, compared with a revised $104.5 billion in September. October exports reached $331.4 billion while imports reached $451.6 billion. The agencies report the goods deficit grew and the services surplus narrowed. The figures are seasonally adjusted but do not remove price changes.",
+      "implications": "Analysis: The monthly trade balance is a difference between large flows and can move substantially as shipments and prices change. The widening deficit does not establish that domestic demand strengthened uniformly or that a particular trade policy caused the movement. The year-to-date deficit was still 1.3% lower than in the comparable period of 2025.",
+      "takeaway": "Takeaway: Review the commodity breakdown and inflation-adjusted measures before making conclusions about trade volumes or the contribution of net exports to economic growth.",
+      "development_summary": "BEA and Census publish the October 2026 international trade report.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://bea.gov/news/2026/us-international-trade-goods-and-services-october-2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "irs:savers-match:2027-implementation-reminder:2026-12-03",
+      "status": "new",
+      "topic": "Retirement policy",
+      "title": "IRS outlines preparations for the 2027 Saver's Match",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-03",
+      "event_date": null,
+      "freshness": "This week • 6 days",
+      "highlights": "The IRS issued a December 3 reminder about the Saver's Match, scheduled to apply to eligible retirement contributions beginning in tax year 2027. Created under SECURE 2.0, it provides a matching contribution of up to $1,000 per eligible person, subject to income and other eligibility criteria. Qualifying taxpayers will claim the contribution on their 2027 tax returns filed in 2028. Contributions made in 2026 are not eligible for this match.",
+      "implications": "Analysis: The mechanism differs from the existing Saver's Credit because eligible funds go into a designated retirement account. This may affect how households and workplace plans prepare for the transition. The announcement is implementation guidance for an existing law rather than a newly enacted benefit.",
+      "takeaway": "Takeaway: Review the official eligibility rules and forthcoming filing instructions; distinguish 2027 contributions from 2026 contributions and verify whether a designated plan accepts the match.",
+      "development_summary": "IRS publishes implementation reminder for the 2027 Saver's Match.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/newsroom/irs-reminder-savers-match-begins-in-2027"
+        }
+      ]
+    }
+  ]
+}
