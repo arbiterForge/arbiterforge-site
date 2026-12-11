@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-11",
+  "title": "Arbiter News",
+  "intro": "Today's briefing examines persistent agent context, infrastructure recovery and hybrid connectivity, new security patches and defense acquisition, and household economic conditions.",
+  "overview": "Twelve developments published December 9–10 across four categories. Product availability, vendor claims, procurement competitions, published economic measurements and regulatory projections are distinguished from independently demonstrated outcomes.",
+  "history_note": "Compared underlying developments, event keys and available canonical URLs against all 871 records in the complete successful site-preview coverage index for main 70b0d61, including December 10 (319 legacy records and 552 edition records across 46 editions). Direct public coverage retrieval was unavailable. Known gaps include September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "anthropic:claude-duet:research-preview-exit:2026-12-10",
+      "status": "material-update",
+      "topic": "Proactive agents",
+      "title": "Claude Duet leaves research preview and removes its waitlist",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "Anthropic announced that Duet is no longer in research preview. Eligible Pro, Max, Ultra and Team subscribers can access the proactive assistant on web, Mac, iOS and Android without a waitlist. The company says the rollout covers more than 150 countries, excluding the EEA, United Kingdom and Switzerland for now. It describes improvements to task completion, interruption frequency, integrations and visibility into the agent's work.",
+      "implications": "Analysis: A proactive assistant changes the user's exposure from explicit requests to recurring access to connected services. Review what the agent can read, what it can change and what its approval behavior looks like when a scheduled task runs. Broader availability is not proof of reliable performance or suitability for every organizational workflow.",
+      "takeaway": "Takeaway: Start with a low-risk routine, review the activity trail and test approval boundaries before connecting sensitive business systems.",
+      "development_summary": "Anthropic removes the Duet waitlist and ends research-preview status for supported plans and countries.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      ],
+      "updates_event_key": "anthropic:claude-duet:proactive-agent-research-preview-waitlist:2026-10-21",
+      "change_summary": "The October 21 announcement opened a limited U.S. research-preview waitlist; on December 10 Anthropic ended research preview and removed the waitlist for eligible plans in supported countries."
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:neptunememory:open-source-graph-memory-release:2026-12-10",
+      "status": "new",
+      "topic": "Agent memory",
+      "title": "AWS releases NeptuneMemory for shared agent context",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "AWS introduced NeptuneMemory, an Apache 2.0-licensed MCP server that stores persistent agent context in Amazon Neptune Analytics. The design links decisions, supporting evidence, project rules and reusable procedures, and is intended to work across MCP-compatible coding assistants. AWS describes both provisioned graphs and on-demand Graph Sessions, with customers paying for the underlying Neptune Analytics resources. Its reported token savings come from internal tests, not independent evaluations.",
+      "implications": "Analysis: Shared memory can reduce repeated investigation, but it also creates a durable trust boundary. An agent's access to a project should not automatically mean every prior conversation is appropriate to retrieve. Incorrect decisions or obsolete instructions may propagate unless memory is reviewed, scoped and retired as the project changes.",
+      "takeaway": "Takeaway: Test retrieval quality, permissions, correction and deletion behavior with a small project before using persistent memory across multiple teams.",
+      "development_summary": "AWS releases an open-source MCP memory server backed by Neptune Analytics.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:bedrock-agentcore:continuous-insights:2026-12-10",
+      "status": "new",
+      "topic": "Agent evaluation",
+      "title": "AgentCore adds persistent failure groupings across evaluations",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced continuous insights in Bedrock AgentCore optimization. Instead of independently regrouping failures for each evaluation batch, the new capability maintains named groups with stable identifiers and assigns matching failures from later sessions to them. Sufficiently similar failures that do not match existing groups can form new ones. AWS positions the capability as a way to follow recurring problems through changes to prompts, tools and models.",
+      "implications": "Analysis: A stable failure identifier is useful for tracking regressions and linking an engineering fix to subsequent observations. It does not guarantee that the grouping represents the true underlying cause. Changes in traffic mix, evaluation criteria or sample size can alter failure frequency even when the implementation is unchanged.",
+      "takeaway": "Takeaway: Track comparable cohorts across a controlled release and manually inspect representative failures before treating a change in frequency as evidence of improvement.",
+      "development_summary": "AgentCore optimization adds continuous insights with stable groups for recurring failures.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:route53:resolver-endpoints-outposts-gen2:2026-12-10",
+      "status": "new",
+      "topic": "Hybrid networking",
+      "title": "Route 53 adds local Resolver endpoints to second-generation Outposts",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced inbound and outbound IPv4 Route 53 Resolver endpoints for multi-rack second-generation Outposts. These endpoints enable DNS resolution in both directions between on-premises networks and workloads on the racks. The company says the managed resolver operates locally, including during loss of connectivity to the parent AWS Region. The endpoint capability was previously supported on first-generation Outposts.",
+      "implications": "Analysis: Local resolution is an important dependency for applications expected to continue during a WAN interruption. However, a locally running resolver cannot make an unreachable external authoritative server or a remote application available. DNS resilience depends on which records, forwarding paths and services remain accessible during the outage.",
+      "takeaway": "Takeaway: Test representative internal and external name-resolution paths during a controlled disconnection and verify behavior after connectivity returns.",
+      "development_summary": "AWS expands local inbound and outbound DNS Resolver endpoint support to multi-rack second-generation Outposts.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:cloudfront:vpc-origins-nlb-tls-listeners:2026-12-10",
+      "status": "new",
+      "topic": "Application delivery",
+      "title": "CloudFront supports private NLB origins that terminate TLS",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "CloudFront VPC origins can now use Network Load Balancers with TLS listeners, according to AWS. Previously these private origins supported NLB TCP listeners only. The new option permits the load balancer to perform certificate handling and decryption while residing in a private subnet. AWS lists availability in commercial Regions supporting VPC origins and says there is no incremental feature charge.",
+      "implications": "Analysis: This removes a reason some architectures used a public load balancer despite intending CloudFront to be the public entry point. The change does not automatically secure traffic after TLS termination or eliminate the need for origin access controls. Teams must distinguish the viewer connection, the origin connection and traffic between the load balancer and its targets.",
+      "takeaway": "Takeaway: Review certificate ownership and backend transport requirements, then validate direct-origin access restrictions and health checks in staging.",
+      "development_summary": "CloudFront VPC origins add support for NLB TLS listeners in private subnets.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:aurora-dsql:point-in-time-recovery:2026-12-10",
+      "status": "new",
+      "topic": "Database resilience",
+      "title": "Aurora DSQL adds continuous backups and point-in-time recovery",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced point-in-time recovery for its distributed Aurora DSQL database. Customers can configure a retention interval between one and 35 days and request restoration to a selected timestamp within that interval. The service creates a separate restored cluster rather than overwriting the source. AWS says the feature is offered in every Region where Aurora DSQL operates, with charges for backup storage and restore operations.",
+      "implications": "Analysis: Recovery from accidental logical changes differs from maintaining service availability during infrastructure failures. A precise restore timestamp is valuable, but recovery duration, application reconnection and reconciliation of dependent systems still need testing. A restored cluster also needs appropriate access controls and an explicit decision about which cluster becomes authoritative.",
+      "takeaway": "Takeaway: Exercise a restore from a controlled data-change incident and measure the end-to-end recovery time, not just the precision of the requested timestamp.",
+      "development_summary": "Aurora DSQL adds configurable continuous backup retention and point-in-time restoration to a new cluster.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "gitlab:ce-ee:dec09-security-patch-release-19p6p3:2026-12-09",
+      "status": "material-update",
+      "topic": "Software supply chain",
+      "title": "GitLab publishes a new patch set for self-managed installations",
+      "publisher": "GitLab",
+      "publication_date": "2026-12-09",
+      "event_date": "2026-12-09",
+      "freshness": "New • 2 days",
+      "highlights": "GitLab released CE and EE versions 19.6.3, 19.5.10 and 19.4.12 on December 9 and recommends prompt installation by self-managed customers. The company says GitLab.com already runs the patched release and GitLab Dedicated customers need not act. The vendor states that the releases contain security and bug fixes without new migrations. Canada's Cyber Centre issued a corresponding advisory on December 10.",
+      "implications": "Analysis: GitLab's security release policy delays detailed public vulnerability issue records, so an operator may need to act without complete technical information about the affected code. The absence of new migrations may simplify rollout, but it is not a universal guarantee of uninterrupted availability, particularly for installations with local customization.",
+      "takeaway": "Takeaway: Check the installed release, rehearse the documented upgrade path and confirm repository, runner and authentication health after updating.",
+      "development_summary": "GitLab issues a distinct December 9 security and bug-fix patch set.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1254"
+        }
+      ],
+      "updates_event_key": "gitlab:ce-ee:nov25-security-patch-release-19p6p2:2026-11-25",
+      "change_summary": "The November 25 patch set included 19.6.2, 19.5.9 and 19.4.11; the December 9 release advances those lines to 19.6.3, 19.5.10 and 19.4.12 with additional security and bug fixes."
+    },
+    {
+      "category": "security",
+      "event_key": "citrix:netscaler-secure-access:av26-1257:2026-12-10",
+      "status": "new",
+      "topic": "Enterprise access security",
+      "title": "Citrix advisory covers NetScaler and endpoint access software",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "The Cyber Centre published advisory AV26-1257, covering several Citrix products, including NetScaler ADC, Gateway, Console and Secure Access clients for Linux and Windows. It links to multiple vendor security bulletins and lists product-specific fixed-version thresholds. For example, the listed NetScaler Console threshold is 14.1-74.36 and the Windows Secure Access client threshold is 26.12.1.5. The notice does not state that all listed vulnerabilities have been exploited.",
+      "implications": "Analysis: The scope spans infrastructure appliances, management software and endpoint components. Those assets often have different owners and maintenance cycles, so an appliance-only inventory could miss affected clients. The advisory's version boundaries should be checked against the exact product and release family rather than generalized to all Citrix installations.",
+      "takeaway": "Takeaway: Assign ownership for each affected product family, follow the corresponding vendor bulletin and verify the deployed version after remediation.",
+      "development_summary": "Canadian Cyber Centre publishes a distinct December 10 Citrix advisory with multiple product-specific version thresholds.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1257"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:xtech:dismounted-intercept-competition:2026-12-08",
+      "status": "new",
+      "topic": "Defense acquisition",
+      "title": "Army announces new competition for portable counter-drone capabilities",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-08",
+      "freshness": "New • 1 day",
+      "highlights": "The Army reported that its FUZE xTech program and XVIII Airborne Corps innovation partners opened a competition seeking mature commercially developed protection technologies suitable for personnel operating away from traditional air defense coverage. The program offers up to $600,000 in prizes. Submissions opened December 8 and close December 28, with selected companies expected to participate in further evaluation in 2027. The announcement describes a competitive assessment pathway, not a contract award or a fielding decision.",
+      "implications": "Analysis: Competitive demonstrations can expose gaps between a supplier's claims and the experience of intended users. They can also inform future acquisition choices without establishing that any offered technology has met operational requirements. Evaluation outcomes, sustainment costs and subsequent procurement decisions will matter more than the number of submissions.",
+      "takeaway": "Takeaway: Track the competition outcomes and subsequent formal acquisition decisions separately from the initial announcement and prize funding.",
+      "development_summary": "Army announces xTech Dismounted Intercept competition for commercially developed defensive technologies.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article/297391/army_seeks_field_ready_counter_uas_solutions_through_xtechdismounted_intercept"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bls:november-2026-cpi-monthly-minus0p1-core0p2:2026-12-10",
+      "status": "material-update",
+      "topic": "Inflation",
+      "title": "November CPI falls monthly while food prices continue rising",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "publication_date": "2026-12-10",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "BLS reported that the November CPI-U declined 0.1% from October after seasonal adjustment, following a 0.4% October increase. The headline index stood 3.7% above its year-earlier level before seasonal adjustment. Gasoline prices declined 8.6% during November, contributing substantially to the headline decline, while food prices rose 0.5%. Excluding food and energy, the index increased 0.2% over the month.",
+      "implications": "Analysis: A declining headline index can coexist with higher costs for households whose budgets are concentrated in categories still rising. The monthly and annual figures describe different comparison periods, and a single month's energy-driven decline does not establish a broad reversal in inflation. Monetary policy decisions also depend on other indicators.",
+      "takeaway": "Takeaway: Compare several months of headline and core inflation alongside household-relevant categories rather than assuming the latest headline change applies uniformly.",
+      "development_summary": "BLS reports November CPI with a negative headline monthly reading and a positive core reading.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+        }
+      ],
+      "updates_event_key": "bls:october-2026-cpi-monthly-0p4-core0p3-missing-annual-comparisons:2026-11-10",
+      "change_summary": "The December 10 release adds November data: monthly headline CPI changes from October's +0.4% to -0.1%, core from +0.3% to +0.2%, and the November headline annual rate is 3.7%."
+    },
+    {
+      "category": "money",
+      "event_key": "us-bea:state-real-pce-income-rpp:2025-release:2026-12-10",
+      "status": "new",
+      "topic": "Regional purchasing power",
+      "title": "BEA publishes 2025 state spending and purchasing-power estimates",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-12-10",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "BEA released annual statistics covering real personal consumption expenditures, real personal income and regional price parities for 2025. Real spending increased in 47 states and the District of Columbia. Florida recorded 5.6% growth, Nebraska and Utah recorded declines of 0.1%, and South Dakota was unchanged. The national real PCE figure increased 2.6%. BEA adjusts state spending estimates using regional price measures to account for differences in purchasing power.",
+      "implications": "Analysis: Regional price adjustments help distinguish differences in expenditure levels from differences in what those expenditures buy. Statewide averages still obscure variations between cities, neighborhoods and households, and higher total spending can reflect population growth rather than an improvement for every resident. These estimates describe 2025 rather than current conditions.",
+      "takeaway": "Takeaway: Use the real-income and regional-price tables alongside local wages and housing costs when comparing regions; avoid relying on a single growth ranking.",
+      "development_summary": "BEA publishes 2025 real state PCE, real personal income and regional price parity estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "cfpb:regulation-x:loss-mitigation-final-rule:2026-12-10",
+      "status": "new",
+      "topic": "Household financial policy",
+      "title": "CFPB finalizes changes to mortgage loss-mitigation procedures",
+      "publisher": "Consumer Financial Protection Bureau",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "New • 1 day",
+      "highlights": "The CFPB announced a final rule amending Regulation X on December 10. It expands the circumstances in which mortgage servicers can evaluate incomplete requests for assistance and extends procedural safeguards for options offered through that process. The rule also changes early-intervention notices during forbearance, clarifies compliance recordkeeping and removes outdated provisions. The Bureau says it finalized only portions of the 2024 proposal and projects roughly $2.3 billion in annual savings across borrowers and servicers.",
+      "implications": "Analysis: Earlier evaluation may reduce documentation delays for some borrowers experiencing payment difficulties. The projected savings are an agency estimate, not observed outcomes. The announcement does not mean every borrower will qualify for a modification, that obligations are forgiven or that the revised procedures apply immediately.",
+      "takeaway": "Takeaway: Borrowers facing difficulty should contact their servicer promptly, keep written records of available options and confirm which requirements apply at the time of their request.",
+      "development_summary": "CFPB announces a final Regulation X amendment expanding review of incomplete loss-mitigation applications and revising safeguards and notices.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-announces-finalization-of-rule-to-streamline-mortgage-servicing-for-borrowers-experiencing-payment-difficulties/"
+        }
+      ]
+    }
+  ]
+}
