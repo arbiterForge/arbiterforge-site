@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-13",
+  "title": "Arbiter News",
+  "intro": "A Sunday briefing on AI reliability and evaluation, cloud recovery and observability, security advisories, defense education and household financing.",
+  "overview": "Twelve distinct developments across four categories, with original announcements dated December 8–11. The weekend edition widens the research window for consequential uncovered news and distinguishes previews, proposals, security advisories and measured survey results.",
+  "history_note": "Compared underlying developments, event keys and canonical URLs with all 895 records in the complete unexpired site-preview artifact matching main ba16ba366ab477f175bf466de8f1d40158273e7c, including December 12 (319 legacy records and 576 edition records across 48 editions). Direct public coverage retrieval was unavailable. Known gaps include September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "anthropic:claude-status:request-based-uptime:2026-12-11",
+      "status": "new",
+      "topic": "AI service reliability",
+      "title": "Anthropic changes how Claude status uptime is calculated",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 2 days",
+      "highlights": "Anthropic announced a change to its public reliability measurements. The status page now calculates availability using successful requests in five-minute intervals, with separate reporting for API model classes, claude.ai and Claude Code. Server-side failures count against the measure; client errors, including rate limits, do not. Incident-based reporting remains accessible, and contractual service levels are unchanged.",
+      "implications": "Analysis: An incident-duration measure and a request-success measure answer different questions. A workload experiencing throttling may have a worse user experience than the public uptime number suggests. Separating model classes can make service health more informative, but teams still need their own end-to-end observations and a consistent denominator when comparing providers or historical periods.",
+      "takeaway": "Takeaway: Track successful business tasks, throttling and latency alongside provider uptime. Document the measurement change before comparing new public figures with older ones.",
+      "development_summary": "Anthropic changes the Claude status page from incident-based headline uptime to request-success reporting.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://claude.com/changelog/status-page-uptime-from-requests"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "google:gemini-transcribe-1-live-and-batch:2026-12-10",
+      "status": "new",
+      "topic": "Speech recognition",
+      "title": "Google introduces separate live and batch Gemini transcription models",
+      "publisher": "Google",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 3 days",
+      "highlights": "Google announced Gemini Transcribe Live 1 for streaming speech and Gemini Transcribe 1 for recorded audio. Its launch announcement lists support for 88 languages on the live model and 93 on the batch model, with batch recordings up to eight hours. Both accept custom vocabulary lists. Google reports improved recognition in its benchmark comparisons and says developers can access the models through its Gemini API and AI Studio.",
+      "implications": "Analysis: The most useful measures for voice applications include latency, accurate recognition of names and identifiers, and resilience to interruptions. For batch processing, timestamp alignment and speaker attribution matter as much as aggregate word accuracy. Performance on a published test does not establish accuracy for a particular call center or language mix.",
+      "takeaway": "Takeaway: Benchmark both versions against representative, authorized recordings, including noisy speech and specialized terminology, before switching production pipelines.",
+      "development_summary": "Google launches Gemini Transcribe Live 1 and Gemini Transcribe 1 for streaming and batch speech recognition.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "grafana:gavel-1:agent-evaluation-private-preview:2026-12-10",
+      "status": "new",
+      "topic": "Agent evaluation",
+      "title": "Grafana introduces Gavel-1 models to evaluate agent behavior",
+      "publisher": "Grafana Labs",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 3 days",
+      "highlights": "Grafana Labs introduced Gavel-1, a family of models for evaluating whether an agent fulfilled a user's request. The hosted model is in private preview in Grafana Cloud. Its evaluations assign probabilities to pass, partial completion and failure after examining the conversation and tool results. Grafana also offers Flash and Nano weights under Apache 2.0 for self-hosted evaluation, with the option to submit custom scores.",
+      "implications": "Analysis: Successful tool execution does not guarantee a successful task. A judgment model can help prioritize problematic sessions that ordinary error counters miss. However, its verdict is itself an inference and may reflect incomplete traces, ambiguous instructions or systematic evaluator bias. Evaluation should therefore be calibrated against human-reviewed examples rather than treated as unquestionable ground truth.",
+      "takeaway": "Takeaway: Compare the judge against labeled production-like traces, including partial success and unauthorized actions, before incorporating its scores into release gates.",
+      "development_summary": "Grafana introduces a private-preview hosted agent judge and open-weight Flash and Nano evaluation models.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://grafana.com/whats-new/2026-12-10-introducing-gavel-1--a-judge-for-your-ai-agents/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:aurora-dsql:cloudformation-cdc-streams:2026-12-11",
+      "status": "new",
+      "topic": "Infrastructure as code",
+      "title": "Aurora DSQL adds CloudFormation management for change streams",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-09",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced CloudFormation support for Aurora DSQL change data capture streams on December 11, following documentation dated December 9. The new stream resource lets engineers declare the stream along with its database and Kinesis destination. Stream identifiers can be exposed to other stack resources, and tag changes can be made without replacing the resource. AWS says one stream in a multi-Region cluster captures committed changes from across that cluster.",
+      "implications": "Analysis: Infrastructure-as-code support can reduce discrepancies between database environments and make change-stream dependencies visible during review. Teams still need to plan how consumers recover after interrupted delivery and how changes to the stream or target affect downstream processing. Declarative creation is not evidence that every application has a complete or reliable replication pipeline.",
+      "takeaway": "Takeaway: Test lifecycle changes in a disposable stack and confirm consumer recovery, access permissions and monitoring before migrating existing streams.",
+      "development_summary": "AWS announces CloudFormation resource support for Aurora DSQL CDC streams.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:rds:additional-volumes-cross-region-backups:2026-12-11",
+      "status": "new",
+      "topic": "Database resilience",
+      "title": "RDS expands cross-Region automated backups to additional storage volumes",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 2 days",
+      "highlights": "AWS extended cross-Region automated backups for RDS for Oracle and SQL Server to instances using additional storage volumes. The service copies automated snapshots and transaction logs to the configured destination Region. AWS says the replication can support a recovery point within minutes and a point-in-time restoration in the destination. Availability follows supported Region pairs, including eligible GovCloud Regions.",
+      "implications": "Analysis: The change closes a backup-configuration gap for larger database instances using multiple volumes. A replicated backup is useful only if the receiving environment has the network, identity, licensing and capacity required to restore service. A vendor recovery-point estimate should not be interpreted as a guaranteed recovery time for an entire application.",
+      "takeaway": "Takeaway: Review affected instances and rehearse a destination-Region restore, measuring both actual data loss and the time needed to return dependent applications to service.",
+      "development_summary": "AWS extends cross-Region automated backup support to RDS SQL Server and Oracle instances using additional storage volumes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-additional-storage-volumes-cross-region-automated-backup/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:s3-vectors:server-access-logging:2026-12-11",
+      "status": "new",
+      "topic": "Storage observability",
+      "title": "S3 Vectors gains server access logs for queries and writes",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-10",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced that S3 Vectors can deliver server access logs to an ordinary S3 bucket in the same Region and account. Records identify the requester, operation, index, response status and timing; query records also indicate which kinds of query parameters were supplied. Delivery is free, with charges for stored logs. The launch excludes GovCloud. AWS documentation dates the feature to December 10.",
+      "implications": "Analysis: Vector stores are becoming important components of retrieval systems, and access logs help teams investigate how those stores are used. Logging at the storage layer does not establish whether the retrieved content was appropriate for the user's task. Retention policies and controls on log access remain necessary, particularly when logs reveal workload or identity patterns.",
+      "takeaway": "Takeaway: Enable logging in a test environment, validate the records against known requests, and set retention and access policies before enabling it broadly.",
+      "development_summary": "AWS adds server access logging for S3 vector buckets and indexes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "microsoft:iis:cve-2026-105519:out-of-band-patches:2026-12-10",
+      "status": "new",
+      "topic": "Exploited vulnerability",
+      "title": "Microsoft issues emergency IIS patches after reported exploitation",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 3 days",
+      "highlights": "Canada's Cyber Centre published an alert on December 10, updated December 11, concerning CVE-2026-105519. The agency says Microsoft released emergency security updates on December 10 and reports exploitation in the wild. The issue concerns access restrictions in affected IIS applications; consequences depend on configuration. The alert identifies public-facing servers as a priority and recommends applicable updates, investigation and temporary access restrictions where immediate patching is not possible.",
+      "implications": "Analysis: This is distinct from a routine monthly patch cycle. Teams should account for application owners, external exposure and the possibility that a server was compromised before an update was applied. A successful installation alone is not a complete incident-response outcome. Preserve relevant logs and assess the scope of any suspicious activity.",
+      "takeaway": "Takeaway: Identify affected IIS systems, follow the vendor and Cyber Centre mitigation guidance, and verify remediation with the responsible application owners.",
+      "development_summary": "Microsoft releases out-of-band fixes for IIS CVE-2026-105519; Canada issues an alert citing active exploitation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/al26-031-vulnerability-impacting-microsoft-internet-information-services-iis-cve-2026-105519"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "mongodb:pymongo:av26-1261:2026-12-11",
+      "status": "new",
+      "topic": "Software supply chain",
+      "title": "Canadian advisory identifies affected MongoDB Python driver versions",
+      "publisher": "Canadian Centre for Cyber Security",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-10",
+      "freshness": "New • 2 days",
+      "highlights": "Canada's Cyber Centre issued advisory AV26-1261 on December 11, identifying MongoDB Python Driver versions through 4.20.2 as affected as of December 10. Its notice links to vendor reports involving BSON array decoding and GridFS filename-handling operations. The agency recommends reviewing the advisories and installing appropriate updates. This concerns an application dependency, rather than a blanket vulnerability in all MongoDB server installations.",
+      "implications": "Analysis: Driver vulnerabilities can remain in packaged services after administrators have updated the underlying database. Dependency inventories need to include application images, vendored packages and scheduled jobs as well as server versions. Affected functionality and exploitability depend on how an application uses the library, so teams should check the vendor's scope rather than assuming every installation has identical exposure.",
+      "takeaway": "Takeaway: Inventory deployed Python driver versions, review vendor fixes, rebuild affected applications and verify regression tests around BSON and GridFS usage.",
+      "development_summary": "Canada publishes MongoDB Python Driver security advisory AV26-1261.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1261"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-service-academies:onr:inaugural-drone-competition-announcement:2026-12-08",
+      "status": "new",
+      "topic": "Defense engineering education",
+      "title": "Service academies announce a joint autonomous-drone engineering competition",
+      "publisher": "U.S. Naval Academy via DVIDS",
+      "publication_date": "2026-12-08",
+      "event_date": "2026-12-08",
+      "freshness": "This week • 5 days",
+      "highlights": "The five U.S. service academies and Office of Naval Research announced an inaugural drone competition on December 8, scheduled for December 11 in New York ahead of the Army-Navy game. The announcement describes a cross-academy engineering and autonomous-piloting contest associated with the department's Drone Dominance Program. This briefing covers the public announcement; results of the scheduled event have not been independently verified.",
+      "implications": "Analysis: Competition formats can expose future officers to integration, engineering iteration and the limitations of autonomous systems before they encounter these challenges in operational roles. A contest is not equivalent to operational qualification. The longer-term value depends on whether lessons from student projects can be captured, evaluated and transferred into training or acquisition processes.",
+      "takeaway": "Takeaway: Watch for published results and evaluation criteria, particularly evidence of repeatable engineering practices rather than claims of operational readiness.",
+      "development_summary": "Five U.S. service academies and ONR announce the inaugural joint drone competition scheduled for December 11.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dvidshub.net/news/printable/580973"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "sec:securities-loans-short-positions:reporting-proposals:2026-12-11",
+      "status": "new",
+      "topic": "Market transparency",
+      "title": "SEC proposes revised securities lending and short-position reporting",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 2 days",
+      "highlights": "The SEC announced two related reporting proposals on December 11 after a court remand. Changes to securities lending would narrow reporting to certain broker-dealers and settled equity loans, with aggregated public data. The short-position proposal would replace Form SHO with aggregated broker-dealer reporting twice monthly through a registered national securities association. Both remain proposals; comments are due 60 days after publication in the Federal Register.",
+      "implications": "Analysis: The proposal changes who reports information, how it is aggregated and how frequently the public sees it. This creates a trade-off between transparency, reporting cost and protection of trading strategies. Investors and market-data providers should distinguish the proposed reporting dataset from the existing rules and avoid assuming the same coverage or granularity.",
+      "takeaway": "Takeaway: Track the final rulemaking and compare the proposed reporting fields with existing market-data feeds before changing compliance or analytical systems.",
+      "development_summary": "SEC proposes revisions to Rule 10c-1a and Rule 13f-2 and rescission of Form SHO.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "sec:small-business-capital-formation:2026-staff-report:2026-12-11",
+      "status": "new",
+      "topic": "Capital access",
+      "title": "SEC releases its annual small-business capital formation report",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 2 days",
+      "highlights": "The SEC's Office of the Advocate for Small Business Capital Formation delivered its 2026 staff report to Congress on December 11. The report organizes capital-raising data by company stage, covering small and emerging businesses, more mature firms, and IPOs and small public companies. It also summarizes the office's outreach and the advisory committee's work during fiscal year 2026. It is a staff resource, not a new financing program or rule.",
+      "implications": "Analysis: The distinctions between company stages matter because fundraising options and constraints vary substantially. A national capital formation summary can help entrepreneurs and policymakers identify which parts of the market deserve closer examination, but it cannot establish whether financing is available for an individual business or whether a particular offering is suitable for an investor.",
+      "takeaway": "Takeaway: Use the relevant company-stage section when evaluating financing conditions, and distinguish descriptive data from regulatory obligations and individual investment outcomes.",
+      "development_summary": "SEC publishes its 2026 small-business capital formation staff report and delivers it to Congress.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "freddie-mac:pmms:dec10-2026-30yr7p23-15yr6p51:2026-12-10",
+      "status": "new",
+      "topic": "Household borrowing",
+      "title": "Freddie Mac's December 10 mortgage survey puts the 30-year average at 7.23%",
+      "publisher": "Freddie Mac",
+      "publication_date": "2026-12-10",
+      "event_date": null,
+      "freshness": "This week • 3 days",
+      "highlights": "Freddie Mac's December 10 weekly survey placed the average 30-year fixed mortgage rate at 7.23%, compared with 7.21% the prior week and 6.22% a year earlier. The 15-year average was 6.51%. Its chief economist described a fourth consecutive week within a narrow range. The survey represents conventional conforming purchase mortgages for borrowers with strong credit and a 20% down payment.",
+      "implications": "Analysis: The noteworthy household comparison is the year-over-year financing cost, not the two-basis-point weekly movement. For the same principal and repayment term, a higher rate raises the scheduled payment. Actual affordability also depends on the purchase price, down payment, insurance, taxes and lender fees. The survey is a market reference, not a guaranteed borrower quote.",
+      "takeaway": "Takeaway: Compare total monthly housing costs and lender estimates using equivalent loan terms; do not assume the national average is the rate offered on an individual application.",
+      "development_summary": "Freddie Mac publishes the December 10 weekly PMMS survey with a 7.23% thirty-year average and year-over-year comparison.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://freddiemac.gcs-web.com/news-releases/news-release-details/mortgage-rates-remain-narrow-range-723"
+        }
+      ]
+    }
+  ]
+}
