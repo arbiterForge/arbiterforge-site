@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-14",
+  "title": "Arbiter News",
+  "intro": "Monday's briefing covers agent execution and context, infrastructure operations, cloud authorization and new economic and tax releases.",
+  "overview": "Twelve distinct stories across four categories, including two material updates. Original sources were published December 7–13; vendor claims, security disclosures and statistical periods are distinguished from independent findings.",
+  "history_note": "Compared underlying developments, event keys and canonical URLs against the complete 907-record coverage index in the successful unexpired site-preview artifact matching main ff85813bbf6b42e7dc8c32cf1bd47158becbdbdf, including the December 13 edition (319 legacy records and 588 records across 49 editions). Direct public coverage retrieval was unavailable. Known gaps include September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "anthropic:claude-code:vscode-terminal-context:2026-12-13",
+      "status": "new",
+      "topic": "IDE context",
+      "title": "Claude Code can read recent VS Code terminal output and open tabs",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-13",
+      "event_date": "2026-12-13",
+      "freshness": "New • 1 day",
+      "highlights": "Anthropic announced that its VS Code extension can retrieve recent integrated-terminal commands, their output and information about open editor tabs. Developers can ask about a failed build without pasting logs into chat. The vendor says permission behavior depends on the selected mode, and the feature is unavailable in certain configurations, including some third-party provider setups and when telemetry is disabled.",
+      "implications": "Analysis: This reduces the friction of handing a compiler error to an agent, but terminal history and open files may contain information unrelated to the task. The distinction between accepting edits and granting context access matters. Teams should review what the extension can retrieve under each permitted mode instead of assuming every lookup prompts for consent.",
+      "takeaway": "Takeaway: Exercise the feature on a test project, configure approval rules for context retrieval, and check whether it works with your organization's provider and telemetry settings.",
+      "development_summary": "Claude Code adds VS Code terminal and tab context retrieval with configurable permissions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "cloudflare:clef-2:workers-ai-release:2026-12-11",
+      "status": "material-update",
+      "topic": "Decision models",
+      "title": "Cloudflare releases Clef 2 with expanded image inputs",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 3 days",
+      "highlights": "Cloudflare released its second-generation open-weight decision model on Workers AI. The provider says Clef 2 accepts as many as 32 images per request, up from four for Clef, while retaining the structured question interface and existing input-token price. Cloudflare reports shorter median response times on selected long-input benchmarks and improved results on several decision tasks. These are vendor measurements.",
+      "implications": "Analysis: Structured classification and routing models are useful where an application needs a constrained answer rather than a free-form explanation. A newer model can still change the distribution of answers, confidence levels and false positives. API compatibility alone is insufficient evidence that an existing escalation policy will behave identically after an upgrade.",
+      "takeaway": "Takeaway: Replay labeled production-like examples against both versions and recalibrate decision thresholds before changing the model identifier in automated workflows.",
+      "development_summary": "Cloudflare launches Clef 2 with larger image batches and vendor-reported benchmark improvements.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
+        }
+      ],
+      "updates_event_key": "cloudflare:clef-decision-models-and-rl-platform:2026-10-01",
+      "change_summary": "On December 11 Cloudflare introduced a second-generation model with support for 32 rather than four images and reported new benchmark results; the original October launch concerned Clef and Clef-flash."
+    },
+    {
+      "category": "ai",
+      "event_key": "pydantic-ai:v2.81.0:pax-workspace-and-supervision:2026-12-11",
+      "status": "new",
+      "topic": "Agent runtime",
+      "title": "Pydantic AI expands Pax workspace isolation and session supervision",
+      "publisher": "Pydantic AI",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 3 days",
+      "highlights": "Version 2.81.0 adds a Bedrock AgentCore Code Interpreter workspace backend for harness capabilities, a comprehensive idle-state check for supervisors, and options to deny instruction authority to selected workspace paths. The release also introduces approval controls for changes to Pax's own settings and records the identity of an approver on a resumed tool-call trace.",
+      "implications": "Analysis: Agent execution, workspace trust and session recovery are different boundaries. A remote workspace does not automatically make every file trustworthy, and a session that appears idle may still have outstanding work. The additions give framework users better primitives for expressing these boundaries, but application owners remain responsible for testing them together.",
+      "takeaway": "Takeaway: Test interruption and restart with outstanding tools, explicitly classify untrusted workspace content, and verify that approvals remain attributable in your application's tracing pipeline.",
+      "development_summary": "Pydantic AI 2.81.0 adds workspace, trust and supervision capabilities to its agent harness.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "cloudflare:artifacts:general-availability:2026-12-10",
+      "status": "material-update",
+      "topic": "Versioned storage",
+      "title": "Cloudflare Artifacts moves from beta to general availability",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 4 days",
+      "highlights": "Cloudflare made its Git-compatible Artifacts storage available to all customers, including Workers Free users. The service now offers a shallow-fork operation that copies the files from a selected commit without the previous history. Free usage includes 100 MB of total storage and 1,000 operations per day; the announcement distinguishes a future repository allowance from currently available features.",
+      "implications": "Analysis: Lightweight repositories can be useful for temporary engineering environments and generated projects. However, a shallow fork is not a complete historical copy. Systems that rely on provenance, reproducible builds, or retention requirements should deliberately distinguish a snapshot from an authoritative source repository. Usage limits also matter when agents generate many small repositories.",
+      "takeaway": "Takeaway: Benchmark repository creation and cleanup against actual workloads and retain authoritative history separately when using shallow forks.",
+      "development_summary": "Artifacts becomes generally available and adds shallow forks and a free usage tier.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/"
+        }
+      ],
+      "updates_event_key": "cloudflare:artifacts:local-repository-git-workflows-simulator:2026-11-16",
+      "change_summary": "The November update introduced local Git simulation during beta. On December 10 Cloudflare announced GA, free-tier access and shallow forks."
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:compute-guest-agent:20261204-00-domain-controller-default:2026-12-07",
+      "status": "new",
+      "topic": "Guest operations",
+      "title": "Google Compute Engine changes guest-agent behavior on domain controllers",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-07",
+      "event_date": "2026-12-07",
+      "freshness": "This week • 7 days",
+      "highlights": "Google announced guest agent version 20261204.00 on December 7. The Windows agent no longer permits account-management operations by default on Active Directory domain controllers, including read-only controllers. The setting can be changed in the local agent configuration, not through instance metadata. A December 11 correction separately clarified that a network telemetry plugin was absent from the published Linux packages.",
+      "implications": "Analysis: Automated password resets and account provisioning may be part of recovery procedures. Domain controllers differ from ordinary member servers because account operations can have directory-wide consequences. An upgrade can therefore change an established recovery path even if the virtual machine itself remains healthy. Documentation also needs to reflect what the installed package actually contains.",
+      "takeaway": "Takeaway: Review domain-controller recovery runbooks before rollout and validate installed guest-agent capabilities on a representative Linux and Windows image.",
+      "development_summary": "Google changes domain-controller guest-agent account management defaults and corrects Linux package documentation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/compute/docs/images/guest-environment/release-notes#December_07_2026"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:gemini:provisioned-throughput-context-caching-ga:2026-12-11",
+      "status": "new",
+      "topic": "Inference capacity",
+      "title": "Gemini provisioned throughput gains generally available context caching",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 3 days",
+      "highlights": "Google announced general availability of context caching for supported models under Gemini provisioned throughput. Cached requests consume the existing provisioned quota rather than a separate capacity pool. Its documentation explains that the quota consumption rate for cached input reflects the applicable model's caching discount or premium, while uncached input consumes capacity at the ordinary rate.",
+      "implications": "Analysis: A workload with highly repetitive prompts may require a different capacity reservation than one with frequently changing context. Cache hit rates are not guaranteed, and requests below the caching minimum do not deliver the same savings. Capacity planning should therefore account for both stable and cold-cache conditions rather than assuming the best observed case.",
+      "takeaway": "Takeaway: Measure cache utilization and quota consumption for representative traffic, including cold starts, before reducing an existing provisioned throughput reservation.",
+      "development_summary": "Google makes context caching generally available for supported Gemini provisioned throughput models.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes#December_11_2026"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-cloud:gke:gcp-2026-097:2026-12-11",
+      "status": "new",
+      "topic": "Cloud IAM",
+      "title": "Google discloses GKE service-account privilege escalation issue",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-11",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "Google published security bulletin GCP-2026-097 on December 11, describing a high-severity privilege escalation issue in Google Kubernetes Engine. The issue concerns authorization around the assignment of service accounts to automatically created node pools. An authenticated principal with limited permissions could obtain access associated with a more privileged service account within the same project.",
+      "implications": "Analysis: Cloud resource administration and permission to use a service identity should be independently enforced. Where a managed cluster creates infrastructure automatically, teams need visibility into the identities attached to that infrastructure as well as the people who can alter its configuration. The bulletin describes a vulnerability, not proof that a particular customer's resources were compromised.",
+      "takeaway": "Takeaway: Review the current vendor bulletin for affected configurations and remediation guidance, inventory elevated service accounts, and investigate unexpected identity assignments through normal security monitoring.",
+      "development_summary": "Google discloses a high-severity GKE service-account authorization vulnerability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/security-bulletins#GCP-2026-097"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-cloud:cloud-build:cve-2026-126056:2026-12-11",
+      "status": "new",
+      "topic": "CI/CD authorization",
+      "title": "Google patches cross-project authorization vulnerability in Cloud Build",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-11",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "Google issued bulletin GCP-2026-096 for Cloud Build on December 11. The high-severity issue, tracked as CVE-2026-126056, could allow an authenticated attacker with access in one project to modify GitHub or GitHub Enterprise installation resources in another project without the necessary permissions there. Google says the issue has been patched and customers need take no action.",
+      "implications": "Analysis: Repository connections are valuable supply-chain trust boundaries. A provider-side authorization failure can affect resources that administrators expected to be isolated by project. The vendor's statement about remediation does not establish that a particular organization suffered an incident, nor does it replace routine visibility into changes to repository integrations.",
+      "takeaway": "Takeaway: Note the provider's patched status and use existing audit processes to review unexpected repository connection changes if your organization has a reason for concern.",
+      "development_summary": "Google discloses and confirms a fix for a Cloud Build cross-project authorization vulnerability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/build/docs/security-bulletins#GCP-2026-096"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "usmc:blount-island:network-symposium:2026-12-10",
+      "status": "new",
+      "topic": "Defense logistics IT",
+      "title": "Marine Corps network symposium demonstrates digital equipment tracking",
+      "publisher": "U.S. Marine Corps via DVIDS",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-10",
+      "freshness": "New • 3 days",
+      "highlights": "Blount Island Command reported on a December 8–10 symposium for Marine Corps network personnel. Participants saw the Marine Corps Platform Integration Center used to track equipment, with records updated automatically and available on field tablets. The report also describes an earlier September contract for a hardened communications facility. That contract is background, not a new December award.",
+      "implications": "Analysis: Expeditionary logistics depends on trustworthy equipment records being available to the personnel who move and maintain assets. Modernizing a data center or deploying mobile clients is only one part of the problem; data consistency, handover between organizations and continuity of service all matter. A demonstration does not establish that the system performs equally well in every operational setting.",
+      "takeaway": "Takeaway: Evaluate logistics modernization through end-to-end record accuracy and continuity during handoffs, not merely the availability of a new user interface.",
+      "development_summary": "Marine Corps reports its December symposium demonstrating digital equipment tracking to network personnel.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dvidshub.net/news/581334/trailer-tablet-marine-corps-power-projection-spans-generations-blount-island"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "irs:digital-asset:qualified-amended-return-reminder:2026-12-11",
+      "status": "new",
+      "topic": "Tax reporting",
+      "title": "IRS reminds taxpayers about correcting digital-asset reporting errors",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "freshness": "New • 3 days",
+      "highlights": "The IRS published a reminder that taxable digital-asset income, gains and losses must be reported even if a broker has not provided an information statement. The agency explains that certain taxpayers who file a qualifying amended return before examination contact may avoid some accuracy-related penalties, but interest may still apply. Fraudulent omissions are not covered by that relief.",
+      "implications": "Analysis: Information reporting and the underlying tax obligation are separate matters. Broker records may be incomplete, especially where a taxpayer transfers assets between services. A corrected return requires reliable transaction records and a review of the applicable rules rather than simply matching the latest tax statement. The IRS reminder is not a blanket penalty waiver.",
+      "takeaway": "Takeaway: Reconcile records for affected years, review the official amended-return requirements and obtain qualified tax assistance when the facts or eligibility are uncertain.",
+      "development_summary": "IRS issues guidance reminding taxpayers of existing digital-asset reporting and qualified amended-return requirements.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-census:saipe:2025-release:2026-12-10",
+      "status": "new",
+      "topic": "Household economic conditions",
+      "title": "Census releases local poverty and income estimates for 2025",
+      "publisher": "U.S. Census Bureau",
+      "publication_date": "2026-12-10",
+      "event_date": null,
+      "freshness": "This week • 4 days",
+      "highlights": "The Census Bureau published its 2025 Small Area Income and Poverty Estimates for counties and school districts. The bureau reports a median estimated child poverty rate of 12.1% across U.S. school districts for children aged five through seventeen. The data are used in federal education funding formulas, including planned fiscal 2028 Title I allocations.",
+      "implications": "Analysis: The median school-district estimate describes the middle district, not the proportion of all children nationally who live in poverty. Local estimates are valuable for allocating resources, but year-to-year movement can reflect statistical uncertainty as well as actual changes. These figures describe 2025 conditions rather than household finances in December 2026.",
+      "takeaway": "Takeaway: Compare the relevant local estimates over multiple years and account for uncertainty before drawing conclusions about changes in community needs or funding.",
+      "development_summary": "Census releases 2025 SAIPE estimates covering local incomes and poverty.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.census.gov/newsroom/press-releases/2026/2025-saipe-states-counties-school-districts.html"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-census:bfs:2026-11-release:2026-12-11",
+      "status": "new",
+      "topic": "Business formation",
+      "title": "Census releases November business application and formation statistics",
+      "publisher": "U.S. Census Bureau",
+      "publication_date": "2026-12-11",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "The Census Bureau released November 2026 Business Formation Statistics on December 11. The monthly dataset includes four application series and eight formation series for national, regional and state geographies, with application data also available for Puerto Rico. The bureau describes the release as a statistical product and did not issue a separate narrative news release.",
+      "implications": "Analysis: Applications for employer identification numbers and subsequent business formations measure different stages of entrepreneurial activity. An application does not by itself establish that a company has hired employees, generated sales or secured financing. The granular dataset makes it possible to distinguish geographic trends and seasonal effects rather than relying on national anecdotes about business creation.",
+      "takeaway": "Takeaway: Use the published series to compare applications with later formations in the same geography. Avoid interpreting an application count as a count of successful new businesses.",
+      "development_summary": "Census publishes November 2026 business formation and application series.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.census.gov/newsroom/press-releases/2026/business-formation-statistics-dec11.html"
+        }
+      ]
+    }
+  ]
+}
