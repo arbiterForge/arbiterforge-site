@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-15",
+  "title": "Arbiter News",
+  "intro": "New agent tools, cloud execution and networking options, security automation changes, and consumer and financial oversight developments.",
+  "overview": "Three stories in each category. Most announcements are from December 13–14; two consequential procurement and consumer-protection filings from December 10 are included because the available history does not contain them. Vendor performance claims, beta releases, contract values and proposed settlement terms are distinguished from independently measured outcomes.",
+  "history_note": "Compared underlying developments, event identifiers and canonical source URLs against 919 records (319 legacy records plus 600 stories in 50 editions) in the successful, unexpired site-preview artifact matching main 525a3fe37c428a1a2ecdd1f07386b5b749aaa9ab, including December 14. Direct public index retrieval was unavailable. Known history gaps include September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "deepseek:v4.1-flash:1214-release:2026-12-14",
+      "status": "new",
+      "topic": "Agent models",
+      "title": "DeepSeek updates V4.1 Flash for longer agent tasks",
+      "publisher": "DeepSeek",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "DeepSeek introduced V4.1-Flash-1214 across its website, app and API on December 14. The existing API model identifier and price remain unchanged. The company attributes shorter task completion times partly to parallel tool execution and reports improvements in coding and computer-use evaluations. The announcement describes tests run by the vendor, including internal infrastructure and kernel-development benchmarks, rather than independently verified operating results.",
+      "implications": "Analysis: An unchanged endpoint can conceal a significant change in agent behavior. Applications that depend on particular tool ordering, latency or output characteristics may need to be evaluated again even if they require no API changes. Parallelism may improve completion time without improving every aspect of reliability, particularly when tools interact with shared state.",
+      "takeaway": "Takeaway: Replay representative tasks against the updated endpoint and compare completion, tool-call ordering, failures, elapsed time and review effort before expanding deployment.",
+      "development_summary": "DeepSeek releases the 1214 revision of V4.1 Flash with changed agent performance and unchanged API pricing.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "openai:skydive:macos-rollout:2026-12-14",
+      "status": "new",
+      "topic": "Computer-use agents",
+      "title": "OpenAI launches interactive desktop computer use with Skydive",
+      "publisher": "OpenAI",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "OpenAI announced Skydive for its macOS desktop application on December 14. Users can provide spoken or typed instructions, observe the agent operating applications, interrupt it and receive on-screen annotations. The initial rollout covers Pro subscribers outside the EEA, UK and Switzerland and Business Premium users globally. OpenAI reports substantial latency improvements compared with its previous computer-use system, based on its own evaluations; Windows support is not yet available.",
+      "implications": "Analysis: Reducing the delay between an instruction and a desktop action changes how people can supervise an agent. It also makes reliable interruption and approval behavior more consequential. Organizations should distinguish assistance on disposable tasks from actions that alter business records, send communications or expose sensitive desktop content. Vendor benchmark results do not establish suitability for a particular application.",
+      "takeaway": "Takeaway: Evaluate the feature using reversible, non-sensitive tasks and examine interruption, application compatibility and usage consumption before considering consequential workflows.",
+      "development_summary": "OpenAI starts rolling out Skydive interactive voice and text desktop control on eligible macOS plans.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://openai.com/index/meet-skydive/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "qdrant:fastembed:0.10.0-release:2026-12-14",
+      "status": "new",
+      "topic": "Embedding tooling",
+      "title": "FastEmbed 0.10 adds Apple GPU execution and more efficient batching",
+      "publisher": "Qdrant",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "Qdrant announced FastEmbed 0.10.0 on December 14. The release adds support for running embedding batches on Apple GPUs and reorganizes text batches by length under a token budget. Qdrant reports approximately fourfold acceleration relative to CPU execution for its Apple GPU test and between 1.6 and 2.2 times the batch throughput of version 0.9.1 in its tested environments, alongside reduced peak memory consumption.",
+      "implications": "Analysis: Embedding generation can be a bottleneck in indexing pipelines independently of the language model used for generation. More efficient batching could make local ingestion and retrieval experiments feasible on smaller machines. The gains are vendor measurements, however, and will depend on input lengths, the selected model and hardware. Changes in execution backend also warrant numerical and retrieval-quality checks.",
+      "takeaway": "Takeaway: Benchmark a representative corpus on both versions, measuring throughput, peak memory, retrieval results and compatibility with existing stored embeddings.",
+      "development_summary": "Qdrant announces FastEmbed 0.10.0 with Apple GPU support and length-aware token-budget batching.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://qdrant.tech/blog/fastembed-0.10.x/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "modal:windows-sandboxes:public-beta:2026-12-14",
+      "status": "new",
+      "topic": "Execution environments",
+      "title": "Modal opens Windows Server sandboxes in public beta",
+      "publisher": "Modal",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "Modal announced isolated Windows Server 2025 microVMs using its existing Sandbox API. The public beta supports Windows application execution, including PowerShell and .NET workloads, and allows users to prepare and snapshot customized environments. The company describes per-second CPU usage billing with a Windows licensing multiplier of 1.5 times its usual sandbox CPU price. Memory bursting is not currently supported for Windows environments.",
+      "implications": "Analysis: Agent execution platforms commonly concentrate on Linux, while enterprise software often depends on Windows APIs or applications. This beta creates another possible environment for automated Windows testing without maintaining a persistent test machine for every job. Organizations still need to verify application licensing, data handling, network boundaries and snapshot reproducibility independently of the platform's Windows licensing.",
+      "takeaway": "Takeaway: Start with a disposable Windows build or test job and measure startup, execution cost, snapshot recovery and isolation before migrating an existing pipeline.",
+      "development_summary": "Modal makes Windows Server 2025 sandbox microVMs available in public beta.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://modal.com/blog/windows-sandboxes-available-beta"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:transit-gateway:policy-based-routing-govcloud-ga:2026-12-14",
+      "status": "new",
+      "topic": "Network architecture",
+      "title": "AWS Transit Gateway adds policy-based routing in GovCloud",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced general availability of policy-based routing for Transit Gateway in both AWS GovCloud regions. An attachment can use an associated policy table containing ordered rules that classify traffic using network addresses, transport ports and protocol. Matching traffic is forwarded to a selected route table, using first-match precedence. AWS says there is no separate feature charge beyond standard Transit Gateway charges.",
+      "implications": "Analysis: This adds a native classification layer where a destination-only route lookup may previously have required additional infrastructure. It could simplify certain traffic-steering architectures, including inspection paths, but does not establish that a network is segmented correctly. Ordered rules introduce precedence and change-management considerations, and stateful appliances can require consistent forward and return paths.",
+      "takeaway": "Takeaway: Model a small set of traffic classes and verify routing symmetry, unmatched traffic behavior and inspection coverage before changing a production transit network.",
+      "development_summary": "AWS releases Transit Gateway policy-based routing in GovCloud US-East and US-West.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:dynamodb:mrsc-existing-data-conversion:2026-12-14",
+      "status": "new",
+      "topic": "Distributed databases",
+      "title": "DynamoDB supports in-place conversion of populated tables to MRSC",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced that existing single-region DynamoDB tables containing data can be converted into global tables using multi-region strong consistency. The original table continues accepting reads and writes while existing data is copied into replicas. AWS says that after conversion, acknowledged writes have a zero recovery point objective and reads can be strongly consistent across regions. The capability is offered in the 15 commercial regions that support MRSC.",
+      "implications": "Analysis: Removing the need for a separate replacement table can reduce migration work, but it does not remove application-level testing. AWS notes that higher latency associated with MRSC begins during conversion, before replication completes. Workloads with tight response-time requirements or dependencies on region-specific behavior should account for that change and for the cost of additional regional capacity.",
+      "takeaway": "Takeaway: Check prerequisites, measure the application under the expected multi-region latency profile and rehearse failure handling before converting a production table.",
+      "development_summary": "AWS adds conversion of populated single-region DynamoDB tables to multi-region strong consistency global tables.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-mrsc-convert-tables-data/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "aws:network-firewall:agentic-framework-threat-indicators:2026-12-14",
+      "status": "new",
+      "topic": "Managed threat defense",
+      "title": "AWS adds agentic attack-framework indicators to managed firewall rules",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced that its Network Firewall active threat defense managed rule groups now contain indicators associated with a number of agent-assisted offensive frameworks. AWS says the service updates those managed groups automatically and can block communication with infrastructure associated with the listed threats. The update applies in supported regions, including GovCloud and China, and is relevant to customers using those particular rule groups.",
+      "implications": "Analysis: Managed intelligence can reduce the effort needed to maintain certain network detections. It cannot establish that every malicious agent-assisted action is detected: an indicator-based control is limited by the infrastructure and behavior it can recognize. Traffic that does not traverse the inspection point is outside that control, and defenders still need endpoint, identity and application telemetry.",
+      "takeaway": "Takeaway: Confirm that intended network paths use the managed rule groups, monitor enforcement outcomes and retain independent detection and response coverage.",
+      "development_summary": "AWS adds threat indicators associated with agentic offensive frameworks to Network Firewall active threat defense.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-secops:soar:custom-chronicle-api-migration:2026-12-13",
+      "status": "new",
+      "topic": "Security automation",
+      "title": "Google SecOps adds self-service migration for custom SOAR API calls",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-13",
+      "event_date": "2026-12-13",
+      "freshness": "New • 2 days",
+      "highlights": "Google's December 13 SecOps release notes describe expanded migration support for custom SOAR integrations that call legacy APIs. The legacy SOAR interface and associated keys are scheduled to stop working on March 31, 2027. Google's migration guide distinguishes ordinary built-in SDK methods, which are routed automatically, from custom code that directly constructs requests, which requires migration to the Chronicle API and appropriate IAM authorization.",
+      "implications": "Analysis: This is a continuity risk for security teams whose incident response depends on bespoke integrations. Migrating authentication without checking endpoint permissions, data formats and execution context can leave an integration partially functional while silently breaking less common response paths. An inventory of custom code and actual usage provides a more useful starting point than a count of installed integration packages.",
+      "takeaway": "Takeaway: Identify affected direct API calls, stage replacements under appropriately scoped service identities, and exercise representative incident-response workflows before the legacy API cutoff.",
+      "development_summary": "Google SecOps releases enhanced self-service migration capabilities for custom SOAR calls to Chronicle API.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/chronicle/docs/secops/release-notes#December_13_2026"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://docs.cloud.google.com/chronicle/docs/soar/admin-tasks/advanced/api-migration-guide"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:atvs:carnegie-robotics-idiq-award:2026-12-10",
+      "status": "new",
+      "topic": "Defense logistics",
+      "title": "Army awards autonomous transport vehicle contract to Carnegie Robotics",
+      "publisher": "U.S. Army via SAM.gov",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 5 days",
+      "highlights": "Army Contracting Command published an award notice on December 10 for the Autonomous Transport Vehicle System, naming Carnegie Robotics as the contractor. The notice identifies contract W912CH-27-D-A001 and a total value including options of approximately $605.7 million. This is an indefinite-delivery procurement vehicle rather than evidence of immediate obligation or fielding of the entire announced amount.",
+      "implications": "Analysis: The award establishes a procurement mechanism for continued work on autonomous transport, a capability relevant to logistics modernization. Sustained usefulness depends on integration, software maintenance, testing, interoperability and support arrangements, not simply initial vehicle acquisition. Contract value should not be interpreted as an already realized revenue figure or a measure of the number of operational systems.",
+      "takeaway": "Takeaway: Track actual delivery orders, acceptance milestones and subsequent official disclosures when assessing the maturity and scale of the Army's transport modernization program.",
+      "development_summary": "Army posts a $605.7 million total-value autonomous transport vehicle contract award to Carnegie Robotics.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://sam.gov/opp/a2b569a9ffcf47ba98fdbf6b7ac2bfa8/view"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-sec:pcaob:2027-budget-approval:2026-12-14",
+      "status": "new",
+      "topic": "Market oversight",
+      "title": "SEC approves smaller 2027 audit oversight budget",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "The SEC approved the Public Company Accounting Oversight Board's 2027 budget on December 14. The approved amount is $349.9 million, a reduction of $12.2 million or 3.4 percent compared with 2026. The accounting support fee totals $333 million, of which $311.6 million is allocated to public company issuers and $21.4 million to brokers and dealers. The SEC also described investment in technology modernization as a priority.",
+      "implications": "Analysis: Audit oversight is relevant to the reliability of financial disclosures investors use. A budget reduction does not by itself establish whether audit quality will improve or deteriorate; the outcome depends on allocation, inspection coverage and operational execution. Technology improvements could change how oversight work is performed, but their effectiveness is not demonstrated by approval of funding alone.",
+      "takeaway": "Takeaway: Watch subsequent inspection findings, enforcement activity and modernization milestones to assess whether the revised resource allocation is delivering its intended results.",
+      "development_summary": "SEC approves the 2027 PCAOB budget and accounting support fee.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "irs:2642g:letter-ruling-fee-announcement-2026-21:2026-12-14",
+      "status": "new",
+      "topic": "Estate tax administration",
+      "title": "IRS bulletin gives advance notice of estate-tax ruling fee changes",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-14",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The December 14 Internal Revenue Bulletin includes Announcement 2026-21, which gives advance notice of a change to fees for certain private letter ruling requests under Internal Revenue Code section 2642(g). The change concerns relief related to generation-skipping transfer tax allocations and elections. It generally increases the applicable fee for requests received after January 29, 2027. The IRS says the revised schedule will appear in Revenue Procedure 2027-1, scheduled for publication January 4.",
+      "implications": "Analysis: The change is narrow: it affects the administrative cost of seeking specified relief, not the general estate-tax rate or exemption. For estates and trusts with potentially erroneous or omitted allocations, the timing and cost of a ruling request may matter. Eligibility for relief and the appropriate filing process remain separate legal questions.",
+      "takeaway": "Takeaway: Estate representatives with an unresolved generation-skipping transfer allocation issue can consult the announcement and the forthcoming fee schedule with their qualified tax adviser.",
+      "development_summary": "IRS publishes advance notice of a fee change for certain generation-skipping transfer tax ruling requests.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/irb/2026-51_irb"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-ftc:rocket-money:subscription-settlement-filing:2026-12-10",
+      "status": "new",
+      "topic": "Consumer protection",
+      "title": "FTC and five states file Rocket Money subscription settlement",
+      "publisher": "Federal Trade Commission",
+      "publication_date": "2026-12-10",
+      "event_date": "2026-12-10",
+      "freshness": "This week • 5 days",
+      "highlights": "The FTC announced on December 10 that it and five states had filed a complaint and stipulated order involving Rocket Money. The complaint alleges misleading savings representations, unintended paid enrollment and obstructive cancellation procedures. The settlement terms include $27.5 million in monetary relief and requirements concerning disclosure, informed consent, cancellation and recurring debits. The agency notes that stipulated orders have legal force once approved and signed by the court.",
+      "implications": "Analysis: A service intended to help consumers manage recurring expenses can itself introduce subscription costs. The allegations highlight the difference between advertised gross savings and the actual net financial benefit after fees. The filing also illustrates how enrollment and cancellation design can become a consumer-protection issue. The announced amount does not establish an individual customer's eligibility for payment.",
+      "takeaway": "Takeaway: Consumers can review their subscription charges and follow official FTC case updates for any confirmed relief process rather than relying on unsolicited refund messages.",
+      "development_summary": "FTC and five states announce a filed $27.5 million stipulated settlement concerning Rocket Money savings and subscription practices.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-take-action-against-rocket-money-over-deceptive-savings-claims-hard-cancel-subscriptions"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/232-3024-rocket-money-inc"
+        }
+      ]
+    }
+  ]
+}
