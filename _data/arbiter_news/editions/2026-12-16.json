@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-16",
+  "title": "Arbiter News",
+  "intro": "Specialized AI decisions, cloud lifecycle and runtime changes, security governance and fresh economic and consumer-protection evidence.",
+  "overview": "Twelve distinct developments across four categories, published December 14–16. One material update records the general availability of the Chile AWS region following earlier limited access. Vendor claims, phased rollouts, proposed and final orders, and measured economic data are distinguished.",
+  "history_note": "Compared event identifiers, underlying developments and canonical source URLs against 931 records (319 legacy records plus 612 stories across 51 editions) from the successful, unexpired site-preview artifact 16864602280 matching main 4450f75a9cc226d4da46cc60344dd2b54eb255e6, including December 15. Direct public coverage retrieval was unavailable. Known gaps include September 23, October 6, October 25 and December 4–5; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "google:gemini-decision-2:release:2026-12-15",
+      "status": "new",
+      "topic": "Multimodal evaluation",
+      "title": "Gemini Decision 2 expands fast multimodal scoring",
+      "publisher": "Google DeepMind",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "Google released Gemini Decision 2 through AI Studio and in public preview for business customers. It evaluates predetermined questions against shared text, images, audio, video or PDF inputs and returns scores instead of generating a narrative. Google lists a price of $0.10 per million input tokens, with no output-token charge, and reports a 79 score on the Artificial Analysis Decision Index.",
+      "implications": "Analysis: An application that repeatedly classifies the same document or conversation may benefit from batching multiple questions against it. The reported benchmark and latency are not guarantees for a particular workflow. A probability score is also not an authorization decision: consequential actions still need independent policy enforcement, particularly when an input contains ambiguous or adversarial content.",
+      "takeaway": "Takeaway: Test the model on labeled examples from a real evaluation workload and measure false positives, false negatives, throughput and total cost against the existing approach.",
+      "development_summary": "Google releases Gemini Decision 2 with multimodal scoring and unchanged stated input pricing.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "nvidia:nemotron-3.5-decision-8b:release:2026-12-15",
+      "status": "new",
+      "topic": "Local model deployment",
+      "title": "NVIDIA releases an open 8B model for bounded agent decisions",
+      "publisher": "NVIDIA",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "NVIDIA introduced Nemotron 3.5 Decision, an eight-billion-parameter model designed to evaluate choices supplied by an application. It produces a distribution over the candidate answers rather than a prose response. The company provides model access through Hugging Face and its API catalog, and publishes benchmark measurements for specific hardware and model configurations. The model is intended for customization and deployment within larger systems.",
+      "implications": "Analysis: The release provides an alternative to sending every classification or routing decision to a large hosted model. Local operation could be useful where data residency or predictable latency matters, but model size alone does not establish achievable throughput or suitability. Confidence must be calibrated using the intended task distribution rather than assumed to transfer from published benchmarks.",
+      "takeaway": "Takeaway: Evaluate the model on a small labeled routing or triage dataset, including ambiguous examples, and compare accuracy, escalation frequency and compute requirements with current methods.",
+      "development_summary": "NVIDIA makes its first dedicated Nemotron decision model available for developer evaluation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developer.nvidia.com/blog/?p=126405"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://catalog.ngc.nvidia.com/orgs/nim/nvidia/models/nemotron-3.5-decision-8b/hf-1433cf7-nvfp4"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "openai:go-sdk:4.10.0-agent-budget-warnings:2026-12-16",
+      "status": "new",
+      "topic": "Agent SDK",
+      "title": "OpenAI Go SDK adds agent session budget warnings",
+      "publisher": "OpenAI",
+      "publication_date": "2026-12-16",
+      "event_date": "2026-12-16",
+      "freshness": "New • Today",
+      "highlights": "Version 4.10.0 of the OpenAI Go library adds API support for warnings related to agent session budgets. The release also marks deprecated model constants, revises associated guidance and changes request-object encoding to reduce binary size. The maintainers published an immutable tagged release early on December 16. The notes describe changes to the client library, not a new foundation model or a new pricing plan.",
+      "implications": "Analysis: Applications that run long-lived agent sessions need to distinguish notifications about spending from actual enforcement of a spending limit. Exposing warnings in the client can help a supervising service react before a session becomes unexpectedly expensive, but it does not demonstrate that a particular application handles those events correctly.",
+      "takeaway": "Takeaway: Pin the new version in a test branch and verify how budget warnings reach operator logs and application logic. Keep independent cost limits and test cancellation behavior.",
+      "development_summary": "OpenAI publishes Go SDK v4.10.0 with agent-session budget warning support and maintenance fixes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/openai/openai-go/releases/tag/v4.10.0"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:south-america-chile-region:general-availability:2026-12-14",
+      "status": "material-update",
+      "topic": "Regional infrastructure",
+      "title": "AWS opens its Chile region for general use",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced general availability of its South America region in Chile on December 14. The region has three Availability Zones and the identifier sa-west-1. The November announcement covered earlier access for selected customers; the December launch makes the region generally available. AWS reiterates planned investment exceeding $4 billion and estimates longer-term employment and economic effects, which are projections rather than realized results.",
+      "implications": "Analysis: A region in Chile provides another option for workloads with local latency and data-location requirements. An organization still needs to check whether its particular managed services, resilience architecture and contractual obligations are supported there. Three zones within a region are not equivalent to geographic disaster recovery across regions, and neither the investment announcement nor the zone count demonstrates workload availability.",
+      "takeaway": "Takeaway: Compare service availability, network latency and regional recovery options before deciding whether to move an existing workload or establish a new deployment.",
+      "development_summary": "AWS South America (Chile) transitions from selected-customer early access to general availability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/blogs/infrastructure-sustainability/now-open-aws-south-america-chile-region/"
+        }
+      ],
+      "updates_event_key": "aws:south-america-chile-region-early-access-4b-investment:2026-11-11",
+      "change_summary": "On December 14 AWS announced general availability of sa-west-1 with three Availability Zones; the November 11 development covered early access for selected customers."
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:service-lifecycle:december-2026-sunset-notice:2026-12-15",
+      "status": "new",
+      "topic": "Service lifecycle",
+      "title": "AWS announces retirement dates for four service capabilities",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "AWS published a lifecycle notice covering Snowflake delivery through Data Firehose, AWS Data Exchange, caller-name functionality in Chime SDK Voice Connector and agentless replication in AWS Transform MGN. The first and last capabilities are scheduled to close in December 2027; Data Exchange closes in February 2028. Chime SDK Voice Analytics reached end of support on December 15, 2026. The notice distinguishes retiring features from the parent services that remain available.",
+      "implications": "Analysis: A service retirement can affect infrastructure outside the owning team's immediate visibility, including scheduled ingestion, procurement workflows and disaster-recovery processes. The deadlines differ by feature, so a single migration date may obscure the earliest constraint. Alternative products may also change data contracts, operational ownership or costs.",
+      "takeaway": "Takeaway: Inventory actual dependencies, including infrastructure templates and scheduled jobs, and assign a migration owner and acceptance criteria for each affected capability before access restrictions begin.",
+      "development_summary": "AWS publishes December service lifecycle changes, including Data Exchange and selected feature sunsets.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:cli:596.0.0-runtime-and-command-changes:2026-12-15",
+      "status": "new",
+      "topic": "Infrastructure tooling",
+      "title": "Google Cloud CLI raises Python minimum and flags runtime changes",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "Google's 596.0.0 CLI release establishes Python 3.11 as the minimum supported version. The release notes also announce an end to 32-bit platform support by late January 2027 and a transition to the bundled Python runtime in February 2027 regardless of previously configured interpreter environment variables. Several legacy BigQuery and Data Catalog commands or arguments were removed or changed in this release.",
+      "implications": "Analysis: Automated administration often depends on a CLI installed in a base image or inherited from a shared runner. A runtime change may break scripts even when the underlying cloud API is unchanged, especially when teams assume a system interpreter or deprecated option will remain available. The future deadlines are separate from changes already present in 596.0.0.",
+      "takeaway": "Takeaway: Inventory CLI versions, interpreter dependencies and legacy command usage; test the current release in a disposable runner and schedule remediation before the upcoming platform changes.",
+      "development_summary": "Google Cloud CLI 596.0.0 introduces breaking changes and publishes upcoming platform and interpreter deadlines.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/sdk/docs/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-cloud:api-gateway:backend-hybrid-pq-rollout:2026-12-14",
+      "status": "new",
+      "topic": "Cryptographic migration",
+      "title": "Google API Gateway starts hybrid post-quantum backend key exchange",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-14",
+      "event_date": "2026-12-14",
+      "freshness": "New • 2 days",
+      "highlights": "Google reports a phased rollout of hybrid post-quantum key exchange for TLS 1.3 connections between API Gateway and its backend services. New gateways receive the capability before existing deployments. Classical negotiation remains available when the backend cannot negotiate the new group. Google also adds request-log fields that identify the negotiated TLS version and key exchange group, and notes that larger handshake messages can cause compatibility issues.",
+      "implications": "Analysis: This change concerns one portion of an API request path rather than every connection involved in the transaction. Organizations cannot infer end-to-end post-quantum readiness merely because a gateway supports the new group. Observed negotiation and intermediary compatibility are useful evidence for planning a cryptographic transition.",
+      "takeaway": "Takeaway: Review negotiated groups in gateway logs and test representative backends and intermediaries. Document any classical fallback and keep the rest of the application transport path in the migration inventory.",
+      "development_summary": "Google begins phased hybrid post-quantum key exchange rollout for API Gateway backend TLS and adds negotiation telemetry.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/api-gateway/docs/release-notes#December_14_2026"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "aurascape:zero-bypass-platform:series-b-launch:2026-12-15",
+      "status": "new",
+      "topic": "AI governance",
+      "title": "Aurascape launches unified AI security platform alongside Series B",
+      "publisher": "Aurascape via PR Newswire",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "Aurascape announced its Zero Bypass AI Security Platform and a $55 million financing round on December 15. The company describes a shared policy engine spanning endpoint, proxy and API-based controls, with visibility into AI conversations and tool interactions. It reports that the new round takes cumulative funding above $100 million. Its assertion that users and agents cannot evade the controls is a vendor claim, not an independently demonstrated security property.",
+      "implications": "Analysis: Enterprise AI usage crosses managed devices, cloud workloads and third-party services. A shared policy layer could reduce inconsistent enforcement, but visibility at different interception points is not the same as universal coverage. Organizations should investigate data retention, access to sensitive prompts and behavior when inspection is unavailable as part of any evaluation.",
+      "takeaway": "Takeaway: Require evidence for the specific deployment paths in scope, including audit completeness and failure behavior, before treating a product claim as an organizational security guarantee.",
+      "development_summary": "Aurascape unveils a combined endpoint, network and API AI security platform and announces $55 million Series B funding.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.prnewswire.com/news-releases/aurascape-unveils-industrys-first-zero-bypass-ai-security-platform-and-raises-55-million-series-b-co-led-by-seligman-ventures-and-mayfield-302967461.html"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "jiatf401:directed-energy-gauntlet:phase-ii-report:2026-12-15",
+      "status": "new",
+      "topic": "Defense acquisition",
+      "title": "Defense task force reports completion of directed-energy evaluation phase",
+      "publisher": "Joint Interagency Task Force 401 via DVIDS",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-14",
+      "freshness": "New • 1 day",
+      "highlights": "A December 15 official report describes the completion of a weeklong second-phase evaluation of industry-directed-energy systems for counter-drone defense. Four participating industry teams received $1 million contracts for engineering reviews and future development roadmaps, according to the report. The awards concern further engineering work intended to inform potential prototype purchases, rather than confirmation that operational systems have been acquired or fielded.",
+      "implications": "Analysis: The significant acquisition development is the link between evaluation feedback and funded engineering deliverables. Comparative testing can help a program establish the evidence it needs for future purchasing decisions, while milestone-based awards do not establish production readiness or sustained operational availability. Program maturity should be assessed through subsequent public acquisition and acceptance records rather than inferred from the event's stated goals.",
+      "takeaway": "Takeaway: Track publicly announced acquisition milestones and the distinction between engineering agreements, prototype procurement and operational fielding.",
+      "development_summary": "JIATF 401 reports completion of Phase II directed-energy evaluations and four engineering-review contracts.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dvidshub.net/news/581524/directed-energy-gauntlet-puts-field-ready-lasers-test"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-bls:ppi:november-2026-release:2026-12-15",
+      "status": "new",
+      "topic": "Producer inflation",
+      "title": "November producer prices edge down while services rise",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "publication_date": "2026-12-15",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The December 15 BLS release reports a seasonally adjusted 0.1% decrease in the November final-demand producer price index and a 5.7% increase compared with November 2025 before seasonal adjustment. Goods prices declined 1.4% while services increased 0.5%. The index excluding food, energy and trade services increased 0.4% during November. The release also revised prior monthly figures.",
+      "implications": "Analysis: The headline decline masks diverging trends in goods and services. Producer prices measure prices received by domestic producers, so they are not a direct reading of the prices households pay. The relationship between producer costs, consumer inflation and interest rates depends on many factors, including demand, margins and the composition of purchases.",
+      "takeaway": "Takeaway: Read this release alongside consumer inflation and subsequent producer-price revisions, rather than treating the negative monthly headline as evidence that inflation has ended.",
+      "development_summary": "BLS publishes November 2026 producer price measurements, including a 0.1% monthly final-demand decline.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.bls.gov/news.release/archives/ppi_12152026.htm"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-ftc:klarna:buyer-protection-settlement-filing:2026-12-15",
+      "status": "new",
+      "topic": "Consumer finance",
+      "title": "FTC files $16 million Klarna settlement over buyer-protection claims",
+      "publisher": "Federal Trade Commission",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "The FTC published its complaint and stipulated order involving buy-now-pay-later provider Klarna on December 15. The agency alleges that the company misrepresented the scope of purchase protection and the refund experience when merchants fail to deliver. The announced settlement calls for $16 million in monetary relief. The case record lists the proceeding as pending, so the filed agreement should be distinguished from an independently confirmed completed distribution of money to consumers.",
+      "implications": "Analysis: Installment payment arrangements create a relationship with both a merchant and a finance provider. A consumer who believes the financing provider guarantees fulfillment may make a different purchase decision from one who understands that protections can be limited. The alleged conduct is specific to this proceeding and does not establish that every installment transaction is affected.",
+      "takeaway": "Takeaway: Check dispute and refund terms before using installment financing; follow official case updates for any confirmed redress process and avoid unsolicited refund solicitations.",
+      "development_summary": "FTC publishes a complaint and stipulated $16 million order concerning Klarna buyer-protection representations.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-secures-16-million-order-against-buy-now-pay-later-fintech-klarna-falsely-promising-buyer"
+        },
+        {
+          "label": "Supporting primary source",
+          "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2523123-klarna-inc"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-ftc:fleetcor:100m-final-administrative-order:2026-12-15",
+      "status": "new",
+      "topic": "Small-business finance",
+      "title": "FTC finalizes $100 million FleetCor fuel-card order",
+      "publisher": "Federal Trade Commission",
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "freshness": "New • 1 day",
+      "highlights": "The FTC announced final approval of an administrative order requiring FleetCor, now known as Corpay, and its chief executive to pay $100 million for customer redress. The case stems from a 2019 complaint over fuel-card savings claims and fees. The agency says a federal court previously ruled in its favor and an appeals court upheld the judgment against the company in 2026. The December announcement is a final administrative settlement following public comment.",
+      "implications": "Analysis: For small companies managing vehicle fleets, the relevant cost is the effective price after program fees and other charges, not an advertised per-gallon discount alone. The order establishes a monetary remedy, but it does not determine the amount a particular customer will receive. Eligibility and distribution details require separate confirmation.",
+      "takeaway": "Takeaway: Businesses can reconcile fuel-card invoices against contract terms and monitor official FTC redress information for this specific proceeding.",
+      "development_summary": "FTC finalizes a $100 million administrative redress order involving FleetCor fuel-card charges.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-gives-final-approval-order-requiring-fleetcor-pay-100-million-charging-unauthorized-fees"
+        }
+      ]
+    }
+  ]
+}
