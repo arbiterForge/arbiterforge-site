@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-24",
+  "title": "Arbiter News",
+  "intro": "Local AI capability, cloud service operations, regulated infrastructure and household economics.",
+  "overview": "Christmas Eve coverage draws on original publications dated December 22–23. Research results and vendor assertions are attributed. The Army's newly published forum report describes an older event, and the GDP third estimate explicitly updates prior coverage.",
+  "history_note": "Compared underlying developments, normalized event keys and canonical source URLs against all 991 records (319 legacy records and 672 stories from 56 editions) in successful unexpired site-preview artifact 17651615182 matching main 0a4bc6e37f7f2d544cb6149c82bb5430fa219604, including December 23. Public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19 and December 22; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "nvidia:nemotron:dory2-looped-4b-release:2026-12-22",
+      "status": "new",
+      "topic": "Inference efficiency",
+      "title": "NVIDIA releases a 4B model with adjustable reasoning compute",
+      "publisher": "NVIDIA",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 2 days",
+      "highlights": "NVIDIA published Dory2.0, a four-billion-parameter language model that can repeat a shared set of layers between one and four times per generated token. The research team reports that increasing the loop budget from one to four raises its AIME25 result from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5. Model weights are available in BF16, NVFP4 and GGUF formats, with support for context lengths up to 256,000 tokens.",
+      "implications": "Analysis: A configurable inference budget could allow deployments to use a single model for both inexpensive routine requests and more demanding reasoning. The reported scores come from NVIDIA's own evaluation harness; looping adds computation even though it does not add model parameters.",
+      "takeaway": "Takeaway: Benchmark latency, memory consumption and successful task cost at each loop setting using the intended hardware and workloads.",
+      "development_summary": "NVIDIA publishes Dory2.0 weights and evaluations for selectable inference-time layer repetition.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "mistral:discovery:scientific-research-team:2026-12-22",
+      "status": "new",
+      "topic": "AI for science",
+      "title": "Mistral announces a dedicated scientific discovery research team",
+      "publisher": "Mistral",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 2 days",
+      "highlights": "Mistral announced Discovery, a research group bringing together scientists, machine learning researchers and engineers. The company says the group has already been working for several months and will pursue both fundamental scientific investigations and improvements to open AI tools informed by those investigations. Mistral describes collaborations with researchers outside the company and ongoing work in physics, alongside plans to expand its scientific and engineering staff.",
+      "implications": "Analysis: This is an organizational investment in research rather than the release of a new general-purpose model or a demonstration of a reproducible scientific breakthrough. Open methods and accessible tooling could make results easier for external laboratories to scrutinize, but the value depends on what artifacts actually become available.",
+      "takeaway": "Takeaway: Track published papers, released tools, licensing and independently reproduced results rather than treating the announcement itself as a scientific result.",
+      "development_summary": "Mistral announces its Discovery team and its scientific research and open-tool missions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "epoch-ai:eci:laptop-open-model-frontier-lag-study:2026-12-22",
+      "status": "new",
+      "topic": "Model evaluation",
+      "title": "Epoch AI estimates the historical capability lag of laptop-sized models",
+      "publisher": "Epoch AI",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 2 days",
+      "highlights": "Epoch AI analyzed record-setting models with fewer than 40 billion parameters using its Epoch Capabilities Index. Since January 2024, it estimates an average lag of 11.2 months relative to the overall model frontier, with a 90% confidence interval of 9.8 to 12.2 months. Its fitted gap has widened over time. The researchers also tested coding tasks using three leading smaller models on a MacBook Pro with 48 GB of memory.",
+      "implications": "Analysis: The analysis offers a useful historical reference for deciding when locally hosted models might meet specific requirements. It is not a universal capability equivalence: the gap varies substantially by benchmark, and the study reports a considerably larger lag in offline factual recall than in coding.",
+      "takeaway": "Takeaway: Choose local models using workload-specific quality, latency and memory measurements, not the average historical lag alone.",
+      "development_summary": "Epoch AI publishes its empirical estimate of the time lag between smaller open-weight models and the overall capability frontier.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "cloudflare:workers:native-grpc-apis:2026-12-23",
+      "status": "new",
+      "topic": "Serverless networking",
+      "title": "Cloudflare Workers adds native gRPC service support",
+      "publisher": "Cloudflare",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "Cloudflare announced support for hosting gRPC APIs and connecting to existing gRPC services from Workers. The runtime supports bidirectional message streaming while existing clients and servers can retain their native HTTP/2 protocol. Cloudflare describes use cases ranging from mobile application backends to incremental extension of existing service architectures. Its runtime documentation explains how Workers handles gRPC responses and how applications can interact with a container-based implementation.",
+      "implications": "Analysis: This expands the set of service interfaces that can be exposed through edge-hosted application logic without introducing a separate protocol translation layer for every native client. A team still needs to assess streaming lifetimes, failure semantics, authentication, observability and runtime constraints before migrating stateful applications.",
+      "takeaway": "Takeaway: Prototype an existing RPC method and test deadlines, cancellation, reconnect behavior and streaming throughput before replacing a production service.",
+      "development_summary": "Cloudflare adds native gRPC server and client capabilities to Workers.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ssm-quick-setup:15-additional-regions:2026-12-23",
+      "status": "new",
+      "topic": "Fleet management",
+      "title": "Systems Manager Quick Setup expands into 15 AWS regions",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "AWS expanded its Systems Manager Quick Setup service into 15 regions, including Cape Town, Hong Kong, Taipei, Hyderabad, Melbourne, Calgary, Zurich, Milan and Mexico Central. Quick Setup provides predefined automation templates for configuring AWS services and resources. AWS says the expanded footprint allows organizations operating in those regions to configure capabilities such as Systems Manager, Config and Resource Explorer across multiple accounts and regions.",
+      "implications": "Analysis: The change can reduce manual setup work for globally distributed cloud estates and make it easier to establish consistent operational baselines. Regional availability alone does not demonstrate that a template satisfies enterprise controls. Existing settings, account boundaries and resource-specific dependencies still warrant review.",
+      "takeaway": "Takeaway: Review organizational permissions and test intended configurations against a representative account before rolling them out across an entire regional estate.",
+      "development_summary": "AWS adds Systems Manager Quick Setup availability in 15 regions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:workspaces:windows-11-byol-in-place-upgrade:2026-12-23",
+      "status": "new",
+      "topic": "Virtual desktops",
+      "title": "AWS introduces in-place Windows 11 upgrades for BYOL WorkSpaces",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced in-place operating system upgrades for Windows 11 WorkSpaces configured with customer-provided licenses. The company says users can move to newer Windows versions while retaining their applications, profiles and data on the D drive. AWS describes the capability as available across regions offering WorkSpaces. This is a change to the supported upgrade workflow for existing virtual desktops, rather than a change to Windows licensing terms.",
+      "implications": "Analysis: In-place upgrades can reduce the effort involved in rebuilding desktop images and migrating user state. They can also preserve incompatible applications or existing configuration problems, so organizations still need a managed change process and an independently tested recovery approach. Application owners should not infer universal compatibility from the preservation of user data.",
+      "takeaway": "Takeaway: Validate licensing, application compatibility, upgrade duration and recovery procedures on a representative pilot group before expanding deployment.",
+      "development_summary": "AWS enables in-place Windows 11 version upgrades for BYOL WorkSpaces.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "aws:ecs-service-connect:fips-mode:2026-12-23",
+      "status": "new",
+      "topic": "Cryptographic controls",
+      "title": "ECS Service Connect adds FIPS mode for service traffic",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced FIPS mode support for Amazon ECS Service Connect when TLS is enabled and the underlying compute environment is configured for FIPS. AWS says Service Connect then restricts traffic to approved AES-GCM cipher suites. Support covers EC2 wherever Service Connect is available and Fargate and ECS Managed Instances in GovCloud US regions. Existing tasks must be redeployed to pick up the configuration, and normal private certificate authority charges still apply.",
+      "implications": "Analysis: This can simplify implementation of cryptographic requirements for regulated container workloads. Using approved cipher suites is only one part of demonstrating compliance; teams must also validate cryptographic module requirements, configuration, certificate management and the boundaries of the assessed system.",
+      "takeaway": "Takeaway: Confirm the applicable compute and regional support, verify actual TLS negotiation and retain deployment evidence for the relevant assessment.",
+      "development_summary": "AWS enables FIPS mode for ECS Service Connect TLS on supported FIPS-enabled compute.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "cisa:kev:movable-type-catdv-four-additions:2026-12-23",
+      "status": "new",
+      "topic": "Exploited vulnerabilities",
+      "title": "CISA lists four exploited vulnerabilities affecting Movable Type and CatDV",
+      "publisher": "CISA",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "CISA's December 23 Known Exploited Vulnerabilities catalog revision includes four issues affecting Six Apart Movable Type and Quantum CatDV Server. The entries identify command injection and information exposure issues in Movable Type, and authentication and database security flaws in CatDV. The listed remediation deadline is December 26, 2026. The catalog distinguishes forensic triage requirements from ordinary mitigation requirements; known ransomware use is recorded as unknown.",
+      "implications": "Analysis: The timing creates a short remediation window during a holiday period. Organizations that operate affected products should treat confirmed exploitation as a higher-priority signal than severity scores alone. Patching does not establish that an already exposed system was never compromised, and an unknown ransomware association does not indicate that exploitation is harmless.",
+      "takeaway": "Takeaway: Identify affected deployments, follow vendor mitigation instructions and applicable CISA triage guidance, and verify remediation through established incident-response procedures.",
+      "development_summary": "CISA adds four Movable Type and CatDV vulnerabilities to the KEV catalog on December 23.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/CISAgov/kev-data/blob/develop/known_exploited_vulnerabilities.json"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "us-army:g6:afcea-data-forum-report:2026-12-23",
+      "status": "new",
+      "topic": "Defense data governance",
+      "title": "Army G-6 publishes account of its data-centric modernization priorities",
+      "publisher": "U.S. Army",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-11-20",
+      "freshness": "New report • November forum",
+      "highlights": "The Army published a report on December 23 about the inaugural AFCEA Annual Data Forum, held November 19–20. The account describes leadership priorities for moving from network-centric protection toward controls on the data itself, including identity management, attribute-based access and zero trust. It also describes efforts to integrate data across organizational domains, improve allied interoperability and retain human judgment in agent-supported decisions. These are reported priorities and ongoing initiatives, not newly delivered capabilities.",
+      "implications": "Analysis: The publication illustrates how coalition data sharing depends on common standards, authorization and governance as well as underlying connectivity. It also recognizes the need for resilient manual processes when digital systems are unavailable. The report concerns an older event; its publication is new, not the forum itself.",
+      "takeaway": "Takeaway: Track formal standards, implementation evidence and interoperability evaluations rather than equating the stated modernization direction with completed deployment.",
+      "development_summary": "Army G-6 publishes its December 23 report on data-centric security and interoperability discussions at the November forum.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.army.mil/article/297649/inaugural_data_forum_drives_interoperable_data_driven_lethal_army"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bea:personal-income-outlays:november-2026:2026-12-23",
+      "status": "new",
+      "topic": "Household economics",
+      "title": "November personal spending rises 0.4% as disposable income grows 0.3%",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "BEA's November release estimates that nominal personal income rose 0.3% from October and disposable personal income increased by the same percentage. Consumer expenditures rose 0.4%, or $89.2 billion. The agency reports personal saving of $1.04 trillion and a saving rate of 4.2%. Income gains primarily reflected compensation, proprietors' earnings and receipts on assets, partly offset by lower government social benefits.",
+      "implications": "Analysis: The figures describe aggregate household income and spending, not the experience of a particular family. Spending rising somewhat faster than disposable income in one month is worth monitoring, especially alongside saving rates and inflation, but does not establish a durable trend or a particular monetary policy outcome.",
+      "takeaway": "Takeaway: Compare real income growth, price changes and spending over subsequent releases to distinguish underlying purchasing power from nominal dollar growth.",
+      "development_summary": "BEA publishes November income, expenditure and saving estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-census-hud:new-home-sales:november-2026-release:2026-12-23",
+      "status": "new",
+      "topic": "Housing",
+      "title": "November new-home sales estimated at a 562,000 annual rate",
+      "publisher": "U.S. Census Bureau and HUD",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 1 day",
+      "highlights": "The Census Bureau and HUD estimate that new single-family home sales ran at a seasonally adjusted annual pace of 562,000 in November, compared with a revised 632,000 in October. The November estimate is 25.8% below the year-earlier figure; the monthly change of negative 11.1% has a margin of error of 11.5 percentage points. Estimated inventory was 471,000 houses, equivalent to 10.1 months of supply at the current sales pace.",
+      "implications": "Analysis: A slower sales pace and substantial inventory may influence builder incentives and future construction decisions, although these national figures conceal considerable differences across local markets. The monthly sales decline is not statistically significant under the agency's stated confidence interval, so it should not be interpreted as proof of a sudden collapse.",
+      "takeaway": "Takeaway: Evaluate subsequent revisions and local inventory and financing conditions before using national new-home sales to assess a particular housing market.",
+      "development_summary": "Census and HUD publish November new residential sales and inventory estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.census.gov/construction/nrs/pdf/newressales_202611.pdf"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "bea:gdp:q3-2026:third-estimate:2026-12-23",
+      "status": "material-update",
+      "topic": "Economic growth",
+      "title": "BEA holds third-quarter GDP growth estimate at 4.3%",
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "Update • 1 day",
+      "highlights": "BEA's third estimate of real GDP for July through September 2026 retains a 4.3% annualized growth rate, compared with 2.2% in the second quarter. Underlying components changed: the agency reports upward revisions to investment and exports, a downward revision to consumer spending, and a downward revision to imports. The release also provides industry and state-level estimates. The headline is unchanged from the November second estimate.",
+      "implications": "Analysis: Unchanged aggregate growth can conceal meaningful changes in the composition of activity. The revisions matter for interpreting investment and household demand, but third-quarter estimates are retrospective and cannot establish the pace of economic activity in December. Annualized growth is not the same as the percentage increase in output over three months.",
+      "takeaway": "Takeaway: Use the revised components and accompanying data alongside more recent indicators when assessing how growth is distributed across the economy.",
+      "development_summary": "BEA publishes third-quarter third estimate with component revisions and industry and state data.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
+        }
+      ],
+      "updates_event_key": "bea:gdp:q3-2026:second-estimate:2026-11-25",
+      "change_summary": "On December 23 the third estimate kept real GDP growth at 4.3% annualized but revised investment and exports upward, consumer spending and imports downward, and added industry and state estimates relative to the November 25 second estimate."
+    }
+  ]
+}
