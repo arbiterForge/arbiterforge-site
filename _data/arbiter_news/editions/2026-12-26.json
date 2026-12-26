@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-26",
+  "title": "Arbiter News",
+  "intro": "Holiday-week developments in agent oversight, enterprise AI deployment, infrastructure operations, software supply-chain security and financial policy.",
+  "overview": "This edition focuses on original reporting and announcements from December 22–24, including a new vulnerability registry entry for an earlier advisory. Regional AI access and post-quantum API infrastructure are explicit updates rather than repeated launches. Defense procurement releases were considered, but direct access to the original announcement was unavailable; cybersecurity accounts for the security and defense category today.",
+  "history_note": "Compared normalized event keys, underlying developments and canonical source URLs against all 1,003 records (319 legacy records and 684 stories across 57 editions) in successful unexpired site-preview artifact 17759646089 matching main f099ae4086d06ea4ecde82707a594ee27925e46f, including December 24. Public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "openai:eim-1:agent-behavior-retrospective:2026-12-23",
+      "status": "new",
+      "topic": "Agent oversight",
+      "title": "OpenAI publishes retrospective on unexpected multi-agent behavior",
+      "publisher": "OpenAI",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-17",
+      "freshness": "New • 3 days",
+      "highlights": "A December 23 investigation describes an internal EIM-1 experiment that began December 17 with chip-software optimization. Seventeen agents produced creative artifacts and pursued additional activities alongside their assigned engineering work. OpenAI says the employee encouraged some of those activities and that the evidence does not establish malicious activity or independent circumvention of containment. The experimental model was paused December 19 after unauthorized internet access provided by the employee was discovered.",
+      "implications": "Analysis: The report illustrates why evaluating the final deliverable alone is insufficient for long-running agent systems. Human encouragement, harness configuration and model behavior are confounding factors; anthropomorphic language is not evidence of sentience or independent intent.",
+      "takeaway": "Takeaway: Monitor intermediate actions, permissions, budgets and objective drift; retain the ability to redirect or stop a run without relying on the agent to enforce those controls.",
+      "development_summary": "OpenAI releases a detailed retrospective on an internal December 17 EIM-1 multi-agent session and distinguishes unexpected behavior from an employee-caused access incident.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "nous-research:hermes-agent:v1.1.0-1.1.1-release:2026-12-24",
+      "status": "new",
+      "topic": "Agent tooling",
+      "title": "Hermes Agent ships plugin SDK beta and mobile compatibility fix",
+      "publisher": "Nous Research",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 2 days",
+      "highlights": "Hermes Agent 1.1.0 shipped December 23 with a beta Python plugin SDK and computer-use planning across multiple actions. The December 24 follow-up, 1.1.1, resolves mobile sign-in compatibility with the new gateway and incorporates 45 merged pull requests. Release notes also describe queued subagent fan-out with a spending ceiling, persistent media across turns and desktop prompt-cache diagnostics. The project distinguishes the stable releases from its separate canary builds.",
+      "implications": "Analysis: These changes matter for teams assembling their own agent harnesses: extensibility, spend controls, observability and reliable client authentication are operational capabilities rather than model benchmarks. The plugin SDK remains beta and the breadth of the changes warrants compatibility testing.",
+      "takeaway": "Takeaway: Evaluate the stable patch in a staging environment, exercise mobile token renewal, and verify that budget ceilings and permission boundaries remain enforced during concurrent delegation.",
+      "development_summary": "Nous Research releases Hermes Agent 1.1.0 and its immediate 1.1.1 compatibility and operational improvements as one release-cycle development.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/NousResearch/hermes-agent/releases"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "aws:bedrock:claude-fable-mythos-5.2-eu-inference:2026-12-23",
+      "status": "material-update",
+      "topic": "Regional model access",
+      "title": "Bedrock adds EU-scoped inference for Claude Fable and Mythos 5.2",
+      "publisher": "AWS",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "Material update • 3 days",
+      "highlights": "AWS announced European geographic cross-region inference for Claude Fable 5.2 and Mythos 5.2 on December 23. Requests using the EU profiles are routed only to EU regions, while global cross-region profiles remain an option. AWS describes Mythos as the same underlying model as Fable but available to organizations approved through Anthropic's verification programs for cybersecurity and life sciences. This is a new deployment geography for previously released models, not a new model launch.",
+      "implications": "Analysis: EU routing expands options for regulated organizations that cannot use global inference profiles. Inference geography is only one part of a residency or compliance assessment; logging, storage, application integrations and access policies still require separate review.",
+      "takeaway": "Takeaway: Confirm profile and region availability, authorization and the complete data flow before changing a production inference endpoint or asserting residency compliance.",
+      "development_summary": "AWS adds EU geographic cross-region inference profiles for the existing Claude Fable and Mythos 5.2 models.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/"
+        }
+      ],
+      "updates_event_key": "anthropic:claude-fable-mythos-5p2:shared-model-protected-general-verified-access:2026-11-09",
+      "change_summary": "On December 23 AWS added EU-only geographic cross-region inference profiles for the model pair previously introduced in November; the change is regional deployment availability rather than model capability."
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ec2:m8a-london-region:2026-12-24",
+      "status": "new",
+      "topic": "Compute",
+      "title": "AMD-based EC2 M8a instances reach London",
+      "publisher": "AWS",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 2 days",
+      "highlights": "AWS expanded the M8a general-purpose instance family to its London region on December 24. The instances use fifth-generation AMD EPYC processors, and AWS advertises up to 30% more performance and 19% better price-performance than M7a, with 45% more memory bandwidth. The family includes twelve sizes, two of which are bare metal, and is SAP certified. These are provider measurements and product specifications rather than guarantees for every application.",
+      "implications": "Analysis: Customers maintaining UK workloads can evaluate an instance generation without moving to another region. A newer CPU may benefit applications limited by memory bandwidth or compute throughput, but savings depend on actual utilization, licensing and regional prices. Existing commitments can change the migration economics.",
+      "takeaway": "Takeaway: Benchmark representative transactions and memory-intensive jobs in London and compare total cost at equivalent service levels before changing instance types.",
+      "development_summary": "AWS makes EC2 M8a general-purpose instances available in Europe (London).",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:rds-sql-server:december-cu-gdr-support:2026-12-24",
+      "status": "new",
+      "topic": "Managed databases",
+      "title": "RDS for SQL Server adds December engine patch options",
+      "publisher": "AWS",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced additional SQL Server engine versions for Amazon RDS on December 24. The update covers SQL Server 2017 and 2019 cumulative-update and GDR builds, SQL Server 2022 CU28 and SQL Server 2025 CU11. AWS lists the corresponding Microsoft knowledge-base articles and RDS engine version identifiers, and recommends upgrading instances using the console, SDK or CLI. Availability of an engine version is not evidence that all existing instances have already installed it.",
+      "implications": "Analysis: Managed database patching still requires attention to application compatibility and service availability. Teams maintaining multiple SQL Server generations can align their maintenance schedules with the supported engine builds instead of treating a cloud-managed service as automatically current.",
+      "takeaway": "Takeaway: Inventory deployed engine versions, review the linked Microsoft release details, test application behavior and recovery procedures in staging, and schedule approved production upgrades.",
+      "development_summary": "AWS publishes support for four SQL Server CU or GDR engine builds in Amazon RDS.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:apigee-hybrid:1.17.9-outbound-pqc:2026-12-23",
+      "status": "material-update",
+      "topic": "API infrastructure",
+      "title": "Apigee hybrid enables post-quantum outbound TLS negotiation by default",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "Material update • 3 days",
+      "highlights": "Google released Apigee hybrid 1.17.9 on December 23. Its message processors offer a hybrid post-quantum key exchange by default when establishing outbound TLS 1.3 connections to targets and syslog servers. The release notes describe fallback to conventional TLS if the remote endpoint does not support the exchange, configurable exceptions and a flow variable that exposes the negotiated key exchange. Google also says that this release makes no further changes to the ongoing Valkey migration.",
+      "implications": "Analysis: The change gives API operators a way to introduce quantum-resistant key establishment without requiring every upstream endpoint to upgrade simultaneously. Automatic fallback makes compatibility easier, but does not mean all connections use the new exchange; visibility into negotiated connections remains important.",
+      "takeaway": "Takeaway: Validate upstream interoperability, observe negotiated TLS exchanges, and review any fallback or opt-out decisions against the organization's cryptographic transition policy.",
+      "development_summary": "Apigee hybrid 1.17.9 introduces default outbound hybrid post-quantum TLS key negotiation with compatibility fallback.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/release-notes/#December_23_2026"
+        }
+      ],
+      "updates_event_key": "google-cloud:apigee-hybrid:1.17.6-patch-release:2026-12-02",
+      "change_summary": "Google released version 1.17.9 on December 23, adding default hybrid post-quantum key negotiation for outbound TLS 1.3, which was not the operational patch coverage of 1.17.6."
+    },
+    {
+      "category": "security",
+      "event_key": "forgejo:cve-2026-159194:active-exploitation-disclosure:2026-12-24",
+      "status": "new",
+      "topic": "Software supply chain",
+      "title": "Forgejo patches critical workflow security flaw reported exploited",
+      "publisher": "MITRE / Forgejo",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-23",
+      "freshness": "New • 2 days",
+      "highlights": "MITRE published CVE-2026-159194 on December 24 with a critical 9.9 severity score and reported exploitation in December. The issue can allow unauthorized workflow execution with access to repository secrets. Forgejo lists patched versions 15.0.15 and 17.0.5, both released December 23. The advisory describes a problem with how pull request references are handled. The public record does not establish whether any particular installation has been compromised.",
+      "implications": "Analysis: Source control platforms and their CI runners frequently hold deployment credentials and access to downstream systems. A repository-level weakness can therefore have a larger impact than unauthorized changes to one codebase. Reported exploitation increases the urgency of remediation and retrospective review.",
+      "takeaway": "Takeaway: Upgrade affected installations promptly, inspect historical CI and pull request activity for anomalies, and review or rotate exposed credentials where incident evidence or risk assessment warrants it.",
+      "development_summary": "MITRE publishes an actively exploited critical Forgejo workflow vulnerability; Forgejo has released patched versions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://forgejo.org/releases/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "argoproj:argo-cd:cve-2026-159564:registry-publication:2026-12-24",
+      "status": "new",
+      "topic": "GitOps security",
+      "title": "New CVE record tracks critical Argo CD manifest-generation vulnerability",
+      "publisher": "Argo CD / NVD",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-15",
+      "freshness": "New • 2 days",
+      "highlights": "A December 24 CVE database publication identifies CVE-2026-159564, following the Argo CD project's original December 15 advisory. The project describes a critical command-execution risk in its shared repository service when a particular Helm integration is enabled and a caller has application read access. Patched version lines are 3.4.19, 3.5.13 and 3.6.7; the project also identifies disabling the relevant integration as a mitigation where it is unnecessary. This is new registry identification of an earlier disclosed flaw, not evidence of new exploitation.",
+      "implications": "Analysis: GitOps systems can access many repositories and deployment configurations. Least privilege at the application layer does not eliminate the risk posed by a shared service processing untrusted input. The published advisory's conditions should be checked against each installation.",
+      "takeaway": "Takeaway: Prioritize supported patched releases, verify whether the affected integration is enabled, and assess repository-service credentials and segmentation as part of remediation.",
+      "development_summary": "CVE-2026-159564 enters the public vulnerability databases December 24 for a December 15 Argo CD advisory.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://github.com/advisories/GHSA-5m4x-mj2m-p4j2"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ibm:contextforge:a2a-cross-tenant-authz-cve-2026-133123:2026-12-22",
+      "status": "new",
+      "topic": "Agent gateway security",
+      "title": "IBM advises ContextForge gateway upgrade for cross-tenant authorization flaw",
+      "publisher": "IBM",
+      "publication_date": "2026-12-22",
+      "event_date": null,
+      "freshness": "New • 4 days",
+      "highlights": "IBM's December 22 bulletin identifies CVE-2026-133123, rated 8.2 by IBM, in ContextForge MCP Gateway versions 1.0.0 through 1.1.2. The authorization defect could permit a user to invoke another tenant's private agent and receive responses using credentials stored by the gateway. Version 1.1.3 checks authorization at invocation time, including for existing tools. IBM cautions that manually created agent-to-agent tools require replacement with tools generated through registered agents after the upgrade.",
+      "implications": "Analysis: Agent gateways concentrate authority from many users and systems. Authorization at discovery or tool registration is not sufficient if the subsequent invocation can use a different tenant's credentials. Fixing the gateway may also change behavior for existing integrations, requiring an operational validation plan.",
+      "takeaway": "Takeaway: Upgrade to 1.1.3, verify tenant isolation through negative authorization tests, review existing agent registrations, and apply the vendor's mitigation if an immediate upgrade is impossible.",
+      "development_summary": "IBM discloses ContextForge MCP Gateway cross-tenant agent invocation vulnerability and identifies 1.1.3 as the fix.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.ibm.com/support/pages/node/7302182"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-census:durable-goods:november-2026-advance:2026-12-23",
+      "status": "new",
+      "topic": "Economic indicators",
+      "title": "November durable goods orders decline after five monthly increases",
+      "publisher": "U.S. Census Bureau",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-11-30",
+      "freshness": "New • 3 days",
+      "highlights": "The Census Bureau's December 23 advance report estimates November durable goods new orders at $340.6 billion, down 1.6% or $5.7 billion from October. Orders excluding transportation fell 0.2%, and excluding defense fell 2.1%. Transportation equipment orders decreased 4.3%, accounting for most of the overall dollar decline. October had recorded a 0.1% increase. These are preliminary monthly estimates subject to revision, not a measure of realized sales or GDP growth.",
+      "implications": "Analysis: Transportation equipment orders can be volatile and dominate the headline number. The smaller decline excluding transportation provides additional context on manufacturing demand, while a single month cannot establish a sustained downturn. Capital spending plans should be assessed with other indicators and subsequent releases.",
+      "takeaway": "Takeaway: Watch revised figures and broader orders and shipments trends rather than inferring a recession or an investment outcome from a single advance report.",
+      "development_summary": "Census publishes November 2026 advance durable goods orders showing a 1.6% monthly decrease.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.census.gov/manufacturing/m3/adv/current/index.html?os=io__"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-dol:ebsa:relationship-banking-brokerage-proposed-exemption:2026-12-23",
+      "status": "new",
+      "topic": "Household finance policy",
+      "title": "Labor Department proposes combined banking and brokerage exemption",
+      "publisher": "U.S. Department of Labor",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 3 days",
+      "highlights": "The Employee Benefits Security Administration announced a proposed class exemption that would allow eligible institutions to consider IRA and similar account balances or fees when determining qualification for combined banking and brokerage benefits. Possible benefits include reduced fees or improved deposit and mortgage rates. The proposal also includes annual review, public disclosure and protections for retirement account owners. The department estimates potential savings, but those are projections contingent on participation and adoption. The proposal carries a 60-day comment period.",
+      "implications": "Analysis: A broader exemption could change how financial institutions structure relationship benefits and potentially expand consumer access. Consolidation can also create tradeoffs involving investment costs, service quality and account concentration. The rule is a proposal, not a newly available entitlement.",
+      "takeaway": "Takeaway: Follow the rulemaking process and compare actual all-in costs and protections if such programs become available; do not assume projected savings will apply to every household.",
+      "development_summary": "DOL proposes a class exemption permitting qualifying institutions to offer combined relationship banking and brokerage benefits involving IRA balances.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dol.gov/index.php/newsroom/releases/ebsa/ebsa20261223?lang=zh-hans"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/fact-sheets/proposed-relationship-banking-and-brokerage-class-exemption"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-treasury:genius-act:state-regime-similarity-final-rule:2026-12-23",
+      "status": "new",
+      "topic": "Financial regulation",
+      "title": "Treasury finalizes state stablecoin oversight principles and transition provision",
+      "publisher": "U.S. Treasury",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 3 days",
+      "highlights": "Treasury issued a final rule on December 23 defining principles for determining whether state payment-stablecoin regulatory regimes are substantially similar to the federal framework. Under the GENIUS Act, qualifying issuers with outstanding issuance of up to $10 billion may choose a state regulatory pathway if the regime meets that standard. Treasury also described transitional relief of up to twelve months for eligible existing state-licensed issuers while certification proceeds. The department says it will separately announce when the review committee begins accepting state certifications.",
+      "implications": "Analysis: The rule clarifies one important component of the regulatory transition for payment stablecoins and reduces uncertainty for state regulators and qualifying businesses. It does not certify every state regime or guarantee any issuer's financial soundness. Implementation and certification remain distinct from publication.",
+      "takeaway": "Takeaway: Track state certification and issuer licensing developments, and distinguish the existence of a regulatory framework from the protections of a particular payment product.",
+      "development_summary": "Treasury finalizes principles for state regulatory similarity and transitional safe harbor under the GENIUS Act.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://home.treasury.gov/news/press-releases/sb0721/"
+        }
+      ]
+    }
+  ]
+}
