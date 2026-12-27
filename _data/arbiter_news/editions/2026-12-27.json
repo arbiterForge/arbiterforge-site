@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-27",
+  "title": "Arbiter News",
+  "intro": "Holiday-week developments in open models, AI assurance, infrastructure upgrades, software security and household financial policy.",
+  "overview": "Primary sources from December 21–25 provide three distinct stories in each category. Cloud developments are concentrated in Google Cloud's holiday release notes; the security and defense category focuses on cybersecurity after a search for newer distinct defense technology releases yielded no sufficiently verified candidate. The Dell registry publication is distinguished from its earlier vendor advisory.",
+  "history_note": "Compared event keys, underlying developments and canonical source URLs against all 1,015 coverage records (319 legacy records and 696 stories across 58 editions) in successful, unexpired site-preview artifact 17907162241 matching main 6fd0e96b53f9a5e7655e2025305a92a1606b60fc, including December 26. Public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "inclusionai:ling-3.3-flash:release:2026-12-25",
+      "status": "new",
+      "topic": "Open-weight models",
+      "title": "InclusionAI releases Ling-3.3-flash multimodal model",
+      "publisher": "InclusionAI",
+      "publication_date": "2026-12-25",
+      "event_date": "2026-12-25",
+      "freshness": "New • 2 days",
+      "highlights": "InclusionAI's model repository documents a mixture-of-experts model with 560 billion parameters, 25 billion activated per token and a context window of one million tokens. It accepts text, images and video and carries an MIT license. The developer reports an increase from 30 to 41 on version 5.1.1 of the Artificial Analysis Intelligence Index relative to Ling-3.2-flash. Repository history shows initial uploads December 24 and release-day documentation updates December 25.",
+      "implications": "Analysis: Sparse activation can reduce computation relative to a dense model of equal total size, but hosting the complete weights still requires substantial memory. The reported benchmark improvement does not establish performance on a particular organization's workloads.",
+      "takeaway": "Takeaway: Evaluate memory, throughput and task accuracy on representative workloads before committing infrastructure.",
+      "development_summary": "InclusionAI publishes Ling-3.3-flash weights and model documentation with multimodal support and a new reported benchmark result.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "nii:llm-jp-4.2:8b-thinking-release:2026-12-25",
+      "status": "new",
+      "topic": "Multilingual models",
+      "title": "Japan's NII releases LLM-jp-4.2 8B thinking model",
+      "publisher": "National Institute of Informatics",
+      "publication_date": "2026-12-25",
+      "event_date": "2026-12-25",
+      "freshness": "New • 2 days",
+      "highlights": "Japan's National Institute of Informatics released llm-jp-4.2-8b-thinking, a roughly 8.6-billion-parameter model. The research team reused its earlier pretrained 8B base and changed post-training, adding reinforcement learning and expanding datasets. It reports an aggregate evaluation score of 67.14, up from 55.45 for its earlier 8B model and above 65.16 for its earlier 33B model. The team published post-training datasets and quantized variants alongside the Apache-licensed weights.",
+      "implications": "Analysis: The release gives Japanese-language teams a smaller candidate for controlled deployment and makes parts of the training process available for examination. The comparison is specific to the institute's evaluation suite, not a universal ranking of models.",
+      "takeaway": "Takeaway: Test Japanese and English workflows, tool use and failure cases against existing models; use the released datasets to investigate reproducibility.",
+      "development_summary": "NII releases its first LLM-jp-4.2 model and supporting training artifacts.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "anthropic:alignment-training-evaluation:technical-reports:2026-12-21",
+      "status": "new",
+      "topic": "AI assurance",
+      "title": "Anthropic details its alignment training and evaluation methods",
+      "publisher": "Anthropic",
+      "publication_date": "2026-12-21",
+      "event_date": "2026-12-21",
+      "freshness": "New • 6 days",
+      "highlights": "Anthropic published two reports describing how it currently trains and assesses alignment. The company outlines interventions throughout pretraining, supervised fine-tuning and reinforcement learning, and explains how evaluation uses replayed internal interactions and model-generated tests. It also reports reducing its use of an earlier intervention after observing limited benefit in its current training process. Anthropic says stronger evaluation results have correlated with fewer flagged behaviors in deployment, while acknowledging blind spots for rare and subtle failures.",
+      "implications": "Analysis: This is useful methodological transparency, rather than a certification that the resulting models are safe. Evaluation-aware systems and unusual production contexts complicate extrapolation from a test suite.",
+      "takeaway": "Takeaway: Combine vendor evaluations with independent task-specific tests, behavioral monitoring and enforceable permissions for agent deployments.",
+      "development_summary": "Anthropic publishes technical descriptions of its December alignment training and evaluation approach.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.anthropic.com/research/aligning-claude"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:managed-spark:default-image-upgrades:2026-12-24",
+      "status": "new",
+      "topic": "Data infrastructure",
+      "title": "Google changes default Spark cluster images and pins Node.js",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 3 days",
+      "highlights": "Google published new managed Spark cluster images in the 2.3, 3.0 and 4.0 release families. Default 3.0 and 4.0 aliases now resolve to 3.0.9 and 4.0.4, respectively; the 2.3 default stays at 2.3.39. The new images pin Node.js to the 22.x line in response to CVE-2026-143945. They also address intermittent hostname-related failures affecting YARN and Tez. Google notes that image distribution to every region can take up to a week.",
+      "implications": "Analysis: Cluster creation using floating image aliases can acquire accumulated breaking changes without an explicit application deployment. Dependencies that expect newer Node.js or npm behavior deserve testing, particularly custom notebook extensions.",
+      "takeaway": "Takeaway: Verify regional availability, record resolved image versions and run representative pipeline tests before refreshing production clusters.",
+      "development_summary": "Google publishes new Spark cluster images and changes default aliases with compatibility and security consequences.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/managed-spark/docs/release-notes#December_24_2026"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:data-fusion:6.11.2-ga:2026-12-23",
+      "status": "new",
+      "topic": "Data integration",
+      "title": "Cloud Data Fusion 6.11.2 makes role-based access mandatory",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 4 days",
+      "highlights": "Google announced general availability of Cloud Data Fusion 6.11.2, including security fixes and namespace-level service accounts across editions. The release requires role-based access control and introduces restrictions on Java classes used by Wrangler expressions. It removes support for EMR and Remote Hadoop provisioners and custom dataset modules. Google explicitly instructs operators to halt active pipelines, suspend schedules and disable external triggers before upgrading, because running jobs may remain stuck and leave compute clusters operating.",
+      "implications": "Analysis: This upgrade affects authorization, data transformation compatibility and operational scheduling simultaneously. Organizations with older pipelines or externally provisioned Hadoop infrastructure may face migration work beyond installing the update.",
+      "takeaway": "Takeaway: Inventory dependencies and permissions, stage pipeline upgrades separately and verify job termination and resource cleanup after migration.",
+      "development_summary": "Google makes Cloud Data Fusion 6.11.2 generally available with mandatory RBAC and breaking integration changes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/data-fusion/docs/release-notes#December_23_2026"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:cluster-toolkit:gprov-rdma:2026-12-23",
+      "status": "new",
+      "topic": "High-performance networking",
+      "title": "Google Cluster Toolkit adds automatic RDMA transport selection",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 4 days",
+      "highlights": "Google documented a new gprov libfabric provider for Cluster Toolkit 1.111.0 on December 23. According to the release notes, the provider chooses a Cloud RDMA transport based on the workload and node count, applies validated defaults and removes the need for manually calculated queue pairs and separate RxM or PSM3 scripts. This is a specific provider addition, distinct from the broader version changes documented December 15, which include potentially disruptive defaults for infrastructure redeployment.",
+      "implications": "Analysis: Automatic selection can reduce configuration complexity for distributed computing, but it also moves important tuning decisions into provider logic. Runtime behavior and performance still depend on the actual cluster topology and application communication pattern.",
+      "takeaway": "Takeaway: Validate transport choice and collective communication performance under realistic scaling conditions before retiring custom configuration.",
+      "development_summary": "Google documents the gprov libfabric provider in Cluster Toolkit 1.111.0.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/cluster-toolkit/docs/release-notes#December_23_2026"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "vulncheck:convex-auth:account-takeover-advisories:2026-12-24",
+      "status": "new",
+      "topic": "Application authentication",
+      "title": "Convex Auth account-takeover flaws enter public advisories",
+      "publisher": "VulnCheck",
+      "publication_date": "2026-12-24",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "VulnCheck published two critical Convex Auth advisories on December 24. CVE-2026-159421 concerns insufficient verification-attempt limits in versions from 0.0.25 to before 0.0.98. CVE-2026-159417 involves improper authentication affecting versions before 0.0.99. The advisories assign CVSS v4 scores of 9.1 and 9.3 respectively and reference upstream fixes. These disclosures are grouped as one product-level development. The cited advisories do not establish that an actual customer account was compromised.",
+      "implications": "Analysis: Authentication dependencies are a security boundary even when the application uses a managed backend. A vulnerability in sign-in validation may invalidate assumptions made by downstream authorization controls.",
+      "takeaway": "Takeaway: Identify affected deployments, move to a current upstream-fixed release and examine authentication logs for anomalies; confirm all relevant advisories are addressed.",
+      "development_summary": "VulnCheck publishes critical Convex Auth authentication advisories referencing upstream fixes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.vulncheck.com/advisories/convex-auth-0.0.25-before-0.0.98-account-takeover-via-verification-code-brute-force"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.vulncheck.com/advisories/convex-auth-before-0.0.99-account-takeover-via-phone-sign-in-provider"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "google-cloud:gke:gcp-2026-102:2026-12-23",
+      "status": "new",
+      "topic": "Container isolation",
+      "title": "Google issues GKE bulletin for Linux container escape vulnerability",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 4 days",
+      "highlights": "Google's GCP-2026-102 bulletin covers CVE-2026-145930, a Linux kernel flaw that can undermine container isolation. Affected configurations include GKE Standard with Container-Optimized OS and GKE Autopilot, plus Ubuntu nodes when the relevant kernel module is loaded. Google identifies fixed Container-Optimized OS node versions and says Ubuntu fixes are in progress. Windows nodes, the GKE control plane and workloads using GKE Sandbox are outside the affected configurations described in the bulletin.",
+      "implications": "Analysis: Shared-node workloads require particular attention because a compromised workload could affect isolation from neighboring workloads or the host. Automatic upgrades may not coincide with an organization's exposure window.",
+      "takeaway": "Takeaway: Review node image and release-channel inventory, follow Google's patch guidance and use stronger workload isolation where immediate remediation is not available.",
+      "development_summary": "Google publishes GCP-2026-102, with affected configurations, fixes and interim mitigations for CVE-2026-145930.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/security-bulletins#GCP-2026-102"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "dell:dsu:cve-2026-128955-registry-publication:2026-12-24",
+      "status": "new",
+      "topic": "Infrastructure patching",
+      "title": "Critical Dell System Update flaw receives public CVE registry entry",
+      "publisher": "GitHub Advisory Database / Dell",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-16",
+      "freshness": "New • 3 days",
+      "highlights": "The public GitHub vulnerability entry for CVE-2026-128955 appeared December 24 and identifies a critical Dell System Update vulnerability with a CVSS v3.1 score of 9.8. Dell's underlying December 16 advisory DSA-2026-553 covers this and several other weaknesses, including file-access and signature-verification issues. Dell identifies System Update 2.3.0.2 or later as the remediation. The December 24 development is the registry publication, not a newly released patch or evidence of active exploitation.",
+      "implications": "Analysis: Infrastructure-management utilities can be overlooked when vulnerability programs focus primarily on operating systems and applications. Their privileged operational role makes complete software inventories important even when the utilities are not normally exposed externally.",
+      "takeaway": "Takeaway: Locate Dell System Update installations, validate their deployed version and use the vendor remediation guidance alongside exposure assessment.",
+      "development_summary": "CVE-2026-128955 appears in the public vulnerability registry on December 24 for a December 16 Dell advisory.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/advisories/GHSA-v8p8-7r4p-pr8x"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-irs:education-freedom-credit:notice-2027-3:2026-12-23",
+      "status": "new",
+      "topic": "Household tax policy",
+      "title": "IRS issues preliminary education scholarship credit guidance",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 4 days",
+      "highlights": "The IRS and Treasury released Notice 2027-3, setting out preliminary definitions of eligible education expenses and schools for a new federal scholarship tax credit beginning in 2027. The IRS describes a nonrefundable credit of up to $1,700 per individual for qualifying cash donations to eligible scholarship-granting organizations, with up to $3,400 for joint filers when each spouse makes qualifying contributions. State participation is optional. The notice addresses categories including tutoring, supplies, transportation, technology and certain alternative school arrangements. Proposed regulations are still forthcoming.",
+      "implications": "Analysis: The credit applies to eligible donations, not automatically to a family's own tuition or education spending. State participation and the recipient organization's eligibility matter when determining whether a contribution qualifies.",
+      "takeaway": "Takeaway: Distinguish the preliminary notice from final regulations and verify organization eligibility and donation records before claiming the credit.",
+      "development_summary": "IRS issues Notice 2027-3 on education-expense and school definitions for the federal scholarship credit.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us:hr11270:farm-food-national-security-act-signed:2026-12-23",
+      "status": "new",
+      "topic": "Agriculture and household policy",
+      "title": "Five-year U.S. farm bill signed into law",
+      "publisher": "White House",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 4 days",
+      "highlights": "The White House confirmed that H.R. 11270, the Farm, Food, and National Security Act of 2026, became law December 23. Its signing statement identifies extended or modified agriculture and nutrition programs through fiscal 2031, including SNAP, crop insurance, conservation, credit assistance and trade support. The administration's accompanying fact sheet describes changes to farm loans, crop insurance and eligibility for additional base acres. These are enacted policy changes rather than forecasts of near-term food prices or agricultural profitability.",
+      "implications": "Analysis: Multi-year program authority gives agricultural lenders and producers a longer policy horizon than temporary extensions. Actual household and producer effects will depend on statutory provisions, implementation schedules, commodity prices and individual eligibility.",
+      "takeaway": "Takeaway: Watch USDA implementation notices for effective dates and eligibility rules before drawing conclusions about individual benefits or farm operating costs.",
+      "development_summary": "The president signs H.R. 11270 extending and modifying agriculture and nutrition programs through FY2031.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "ncua:cdrlf:2026-expanded-grant-round:2026-12-22",
+      "status": "new",
+      "topic": "Community banking",
+      "title": "NCUA opens $3.47 million community credit union grant round",
+      "publisher": "National Credit Union Administration",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 5 days",
+      "highlights": "NCUA announced approximately $3.465 million in anticipated Community Development Revolving Loan Fund grants for low-income-designated credit unions. Applications opened December 22 and close February 26, 2027, at 11:59 p.m. Eastern. The agency reported an average grant award of $33,000 in 2025. The announced figure is total anticipated grant funding, not an award to one institution or a payment available directly to individual credit union members.",
+      "implications": "Analysis: Targeted institutional grants can support financial access in communities served by smaller credit unions. Their potential reach depends on which institutions qualify and what projects receive awards; availability of funding does not mean the money has already been distributed.",
+      "takeaway": "Takeaway: Eligible credit unions should review the agency's application requirements; members can watch their institutions for subsequent service announcements.",
+      "development_summary": "NCUA opens its expanded 2026 CDRLF grant application round.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://ncua.gov/newsroom/press-release/2026/ncua-awards-347-million-through-expanded-cdrlf-grants-december-2026"
+        }
+      ]
+    }
+  ]
+}
