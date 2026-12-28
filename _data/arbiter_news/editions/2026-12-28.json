@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-28",
+  "title": "Arbiter News",
+  "intro": "New agent tooling and evaluation, cloud infrastructure, defense modernization, and economic developments from the holiday week.",
+  "overview": "Twelve distinct stories draw on primary publications dated December 21–28. The holiday window required widening to seven days for previously uncovered developments. The defense section focuses on digital infrastructure and industrial capability; money covers monetary policy, workforce programs and industrial trade. Repository activity dates are distinguished from formal launch dates, and the Bank of Japan's newly released opinions are distinguished from the earlier policy meeting.",
+  "history_note": "Compared underlying developments, normalized event keys and canonical source URLs against all 1,027 coverage records (319 legacy records and 708 stories across 59 editions) in successful, unexpired site-preview artifact 17970186871 matching main 78bf80ff0ee7555579a4cbabbd5eaf712ede5684, including December 27. Public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "huggingface:hf-gist:public-repository:2026-12-27",
+      "status": "new",
+      "topic": "Agent reporting",
+      "title": "Hugging Face repository documents an MCP-enabled report-sharing tool",
+      "publisher": "Hugging Face",
+      "publication_date": "2026-12-27",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "The Hugging Face GitHub organization lists hf-gist as updated December 27. Its public repository describes a Docker Space for publishing Markdown reports, charts and attachments through a browser or a Model Context Protocol client. Reports have shareable URLs and revision-specific links; the documentation also provides Markdown access for automated consumers. Publishing is restricted to an allowlist, and anyone with a shared link can read the report and its revisions. This is a newly visible repository, not an announcement of unrestricted hosted availability.",
+      "implications": "Analysis: For engineering teams, the tool offers a lightweight way to distribute agent-generated research and test evidence without requiring readers to use the same agent interface. Its link-sharing model is not an authorization boundary, however, and should not be used for confidential findings.",
+      "takeaway": "Takeaway: Evaluate versioned reports with public or synthetic content first; enforce data classification before any publishing step.",
+      "development_summary": "Hugging Face's public hf-gist repository documents report publishing, revisions and MCP integration.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/huggingface/hf-gist"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://github.com/orgs/huggingface/repositories?type=all"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "apus:reflex4-10m:model-repository:2026-12-21",
+      "status": "new",
+      "topic": "Long-context models",
+      "title": "APUS publishes Reflex4-10M weights and long-context runtime",
+      "publisher": "APUS AI Lab",
+      "publication_date": "2026-12-21",
+      "event_date": "2026-12-21",
+      "freshness": "New • 7 days",
+      "highlights": "APUS AI Lab published a model repository that Hugging Face metadata dates to December 21. It contains Apache-licensed weights and serving software for multimodal inference and option scoring. The developer describes a one-million-token native context expanded through specialized sparse retrieval and tiered storage, with a claimed ten-million-token memory capacity. The model card reports a 69.9% average across six long-context benchmarks. Repository metadata lists roughly 57.2 billion stored parameters, while the vendor describes its underlying architecture as 35B-A3B. The standalone full-context serving engine is also described as an open-source roadmap item.",
+      "implications": "Analysis: The distinction between native context, retrieval-assisted memory and production serving matters for capacity estimates. A benchmark retrieval score does not establish reliable reasoning across all tokens or acceptable response latency.",
+      "takeaway": "Takeaway: Measure storage, memory, throughput and evidence recall at actual document sizes; distinguish bundled features from roadmap commitments.",
+      "development_summary": "APUS publishes Reflex4-10M model artifacts and documents sparse memory and decision capabilities.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/api/models/apus-ailab/APUS-Reflex4-10M"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "einsia:programbench-pro:preprint:2026-12-21",
+      "status": "new",
+      "topic": "Agent evaluation",
+      "title": "ProgramBench Pro tests coding agents on complete application reconstruction",
+      "publisher": "ProgramBench Pro researchers",
+      "publication_date": "2026-12-21",
+      "event_date": "2026-12-21",
+      "freshness": "New • 7 days",
+      "highlights": "A research team posted ProgramBench Pro, a preprint evaluating agents on rebuilding 37 existing applications through observation rather than access to original source code. The tasks span full-stack web applications, browser interfaces, desktop document and media software, and terminal interfaces. Agents have eight hours; successful scenarios must satisfy every behavioral checkpoint, with both interface and backend evaluation. Across 21 model and effort configurations, the authors report a highest score of 69.1, while seven of eleven models score below 35 even at their best settings.",
+      "implications": "Analysis: The benchmark exposes integration and completion failures that isolated coding exercises can miss. The results are specific to the authors' tasks and harness, not universal rankings or guarantees about production software. The paper also reports benefits from coordinated multi-agent work.",
+      "takeaway": "Takeaway: Use end-to-end acceptance criteria, independently verified workflow tests and explicit completion evidence when evaluating coding-agent output.",
+      "development_summary": "Researchers publish a 37-application black-box reconstruction benchmark and comparative agent results.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://arxiv.org/abs/2612.33947"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ec2:c9g:three-region-expansion:2026-12-23",
+      "status": "new",
+      "topic": "Compute infrastructure",
+      "title": "AWS expands Graviton5 C9g instances to three additional regions",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-23",
+      "event_date": "2026-12-23",
+      "freshness": "New • 5 days",
+      "highlights": "AWS announced availability of its compute-optimized C9g instances in Stockholm, London and Northern California. The instances use Graviton5 processors and sixth-generation Nitro infrastructure. AWS claims up to 25% higher general compute performance relative to C8g, with larger improvements for certain application benchmarks. The announcement also describes a formally verified Nitro isolation component. Customers can acquire the instances through multiple EC2 purchasing arrangements, including on-demand capacity, Spot and Savings Plans.",
+      "implications": "Analysis: Regional availability is a separate operational milestone from the initial processor introduction. Teams using Arm-compatible software now have more placement options, but vendor benchmark maximums do not establish savings for an individual application. Architecture compatibility, capacity and actual regional rates still matter.",
+      "takeaway": "Takeaway: Benchmark representative workloads against existing instances before migration, including dependencies, tail latency, throughput and total cost.",
+      "development_summary": "AWS announces C9g availability in three more regions.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:backup:chile-region-availability:2026-12-24",
+      "status": "new",
+      "topic": "Backup and recovery",
+      "title": "AWS Backup adds South America (Chile) availability",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 4 days",
+      "highlights": "AWS Backup's official documentation history records availability in the South America (Chile) Region on December 24. AWS Backup provides centralized policy-driven protection for supported resources, with regional feature availability documented separately. The announcement is a regional service expansion, not evidence that every backup resource type, vault feature or replication destination is supported in Chile. Existing recovery plans may require configuration changes to use the additional region.",
+      "implications": "Analysis: Organizations with workloads in Chile can evaluate local backup administration rather than assuming all protection must be operated from another geography. Regional availability does not establish legal compliance, independent failure domains or the ability to restore every application dependency. Teams should assess backup and recovery capabilities separately from their production workload placement.",
+      "takeaway": "Takeaway: Check the region's supported resource matrix and conduct a timed restoration test before treating the service as part of a recovery commitment.",
+      "development_summary": "AWS records regional AWS Backup availability in Chile.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/doc-history.html"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ses:hybrid-post-quantum-tls:2026-12-22",
+      "status": "new",
+      "topic": "Transport cryptography",
+      "title": "Amazon SES supports hybrid post-quantum TLS key exchange",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 6 days",
+      "highlights": "AWS announced hybrid post-quantum key negotiation for Amazon Simple Email Service TLS 1.3 connections. The service can negotiate ML-KEM with compatible clients across its API, SMTP sending, email receiving, feedback and Mail Manager ingress interfaces. Clients that do not offer the required key exchange continue using classical negotiation. AWS says the feature is available across commercial and GovCloud regions where SES is offered, including FIPS endpoints. Compatible TLS libraries can negotiate the change without an SES application configuration update.",
+      "implications": "Analysis: The change helps reduce exposure to future decryption of recorded traffic, but fallback means an enabled service alone does not guarantee that a particular connection used hybrid cryptography. It also does not establish end-to-end quantum-resistant email confidentiality across independent mail systems.",
+      "takeaway": "Takeaway: Inventory mail transport libraries and verify negotiated TLS parameters before claiming post-quantum protection in an assurance report.",
+      "development_summary": "AWS enables hybrid ML-KEM key exchange on SES endpoints.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:it-coalition:2026-assistance-report:2026-12-24",
+      "status": "new",
+      "topic": "Defense digital infrastructure",
+      "title": "Ukraine reports nearly €600 million in 2026 IT Coalition assistance",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 4 days",
+      "highlights": "Ukraine's Ministry of Defence reported that partner contributions to its IT Coalition reached nearly €600 million in financial and in-kind assistance during 2026. The ministry describes support for military communications, cloud and data-center infrastructure, digital services, and cybersecurity capacity. The figures were discussed at a coalition steering-group meeting; the ministry also reports cumulative assistance exceeding €1.87 billion over three years. The coalition is led by Estonia and Luxembourg, with Ukraine working alongside 17 partner countries.",
+      "implications": "Analysis: This illustrates the importance of sustaining digital infrastructure and cyber resilience alongside traditional defense procurement. The annual total combines funding and in-kind contributions; it is not a contract value for a particular vendor or evidence of independently measured operational effectiveness.",
+      "takeaway": "Takeaway: Track interoperable communications, infrastructure sustainment, lifecycle costs and cyber resilience as distinct investment requirements.",
+      "development_summary": "Ukraine's defense ministry publishes annual IT Coalition assistance totals and broad investment priorities.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/it-coalition-ukraine-600-million-2026"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "emerge:diu:onramp-hub-florida-selection:2026-12-22",
+      "status": "new",
+      "topic": "Defense innovation",
+      "title": "eMerge Americas selected to operate Florida defense innovation hub",
+      "publisher": "eMerge Americas",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 6 days",
+      "highlights": "eMerge Americas announced that the Defense Innovation Unit selected it to establish and operate a Defense Innovation OnRamp Hub in Florida. The organization expects the Miami hub to open in March 2027 and describes its purpose as connecting commercial technology developers, research institutions and investors with defense modernization opportunities. The selection follows a July sources-sought process. The announcement identifies Florida as an addition to a broader network of regional hubs. It does not announce a procurement award for any specific startup technology.",
+      "implications": "Analysis: Regional outreach can reduce the friction of identifying military customers and learning how dual-use technologies fit government requirements. Participation in an innovation network is not equivalent to a funded contract, accreditation or an operational deployment.",
+      "takeaway": "Takeaway: Watch for published engagement opportunities and validate procurement pathways and security requirements before committing product development resources.",
+      "development_summary": "eMerge announces selection to launch and operate a Florida defense innovation hub.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.prnewswire.com/news-releases/department-of-war-innovation-unit-selects-emerge-americas-to-launch-defense-innovation-onramp-hub-florida-302973248.html"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:defense-industry-review:expanded-assessment:2026-12-25",
+      "status": "new",
+      "topic": "Industrial resilience",
+      "title": "Ukraine broadens defense industry capability assessments",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-25",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "Ukraine's Ministry of Defence announced December 25 that the cabinet had adopted a resolution updating the mechanism for reviewing defense industry capabilities during martial law. The ministry will coordinate assessments without the previous requirement to form an interagency group in every case. Reviews will consider technical and scientific resources, workforce capacity, repair and modernization potential, and enterprise protection alongside production output. The ministry says the findings will inform a future defense industry development strategy. The announcement does not specify when the revised reviews will be completed.",
+      "implications": "Analysis: A capacity assessment that includes workforce, technology, sustainment and security can reveal industrial constraints that headline manufacturing totals hide. It remains a policy mechanism rather than evidence that those constraints have already been resolved.",
+      "takeaway": "Takeaway: For industrial readiness assessments, distinguish current throughput from repairability, technical workforce depth, resilience and potential expansion capacity.",
+      "development_summary": "Ukraine announces an expanded defense industrial capability review procedure.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/ukraine-defense-industry-review-simplified"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "boj:december-2026-policy-meeting:summary-of-opinions:2026-12-28",
+      "status": "new",
+      "topic": "Central banks",
+      "title": "Bank of Japan publishes differing views on December policy tightening",
+      "publisher": "Bank of Japan",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-17",
+      "freshness": "New • Today",
+      "highlights": "The Bank of Japan published a summary of opinions from its December 17–18 policy meeting on December 28 Japan time. The document records support for a quarter-percentage-point rate increase, citing inflation near the central bank's target and continued accommodative financial conditions. It also records arguments for waiting for stronger consumption and wage evidence and for assessing uncertainty around AI infrastructure investment and financial markets. The summary contains edited individual opinions, not an attributed roll call or a new policy decision.",
+      "implications": "Analysis: These views give investors and businesses additional context for uncertainty in the Japanese rate outlook and exchange-rate-sensitive costs. They do not establish a predetermined path for future meetings, and different participants emphasize different risks.",
+      "takeaway": "Takeaway: Distinguish the December meeting's policy action from this later publication; track subsequent decisions and economic data rather than extrapolating one participant's view.",
+      "development_summary": "BOJ releases its December meeting summary, revealing competing views on the timing of policy tightening.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "dol:registered-apprenticeship:five-industry-networks:2026-12-22",
+      "status": "new",
+      "topic": "Workforce and household income",
+      "title": "Labor Department launches five apprenticeship industry networks",
+      "publisher": "U.S. Department of Labor",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 6 days",
+      "highlights": "The Labor Department announced five industry-based Registered Apprenticeship innovation networks for advanced manufacturing, agriculture, healthcare, shipbuilding and transportation. The networks bring together employers, training providers, educational institutions and government partners to identify workforce needs and share program-development practices. The department says its Office of Apprenticeship will work with incentive-fund grantees and intermediaries to help eligible sponsors understand direct payments of up to $6,000 per apprentice. Kickoff meetings are scheduled across December through March 2027.",
+      "implications": "Analysis: Apprenticeships can provide a route into paid training and skilled employment, but the network launch itself does not guarantee a vacancy, wage level or payment to an individual applicant. The announced incentive is directed at eligible program sponsors.",
+      "takeaway": "Takeaway: Job seekers should identify registered programs and verify their hiring criteria, wage progression and credentials; employers should review sponsor eligibility before budgeting incentives.",
+      "development_summary": "Labor Department announces five sector-specific Registered Apprenticeship innovation networks.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dol.gov/index.php/newsroom/releases/eta/eta20261222"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "aisi:us-steel-imports:november-2026:2026-12-22",
+      "status": "new",
+      "topic": "Trade and manufacturing",
+      "title": "November U.S. steel imports fell 1.7% from October, AISI reports",
+      "publisher": "American Iron and Steel Institute",
+      "publication_date": "2026-12-22",
+      "event_date": "2026-12-22",
+      "freshness": "New • 6 days",
+      "highlights": "The American Iron and Steel Institute published an analysis of preliminary Census Bureau steel import data for November 2026. It reports total imports of about 2.21 million net tons, down 1.7% from October, and finished steel imports of about 1.67 million net tons, down 4.7%. Total imports were 3.4% lower year to date than in 2025, while finished imports were 6.1% lower. AISI estimates finished imports represented 18% of the U.S. market in November and 17% during the first eleven months.",
+      "implications": "Analysis: Changes in imports can reflect domestic demand, sourcing shifts, trade policy or inventories; the figures alone cannot establish which factor caused the decline. The numbers are preliminary and market share is an industry estimate.",
+      "takeaway": "Takeaway: Manufacturers should compare import volumes with domestic production, order books, lead times and quoted prices before changing purchasing assumptions.",
+      "development_summary": "AISI reports November steel import volumes and estimated finished import market share using preliminary Census data.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.steel.org/2026/12/steel-imports-down-1-7-in-november-vs-october/"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.census.gov/foreign-trade/Press-Release/steel_prelim.html"
+        }
+      ]
+    }
+  ]
+}
