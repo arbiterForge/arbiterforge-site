@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-29",
+  "title": "Arbiter News",
+  "intro": "Fresh model releases, regulated cloud services, enterprise security and year-end economic and employment policy updates.",
+  "overview": "Twelve distinct developments published December 24–28, with eleven dated December 28. The research window widened for an uncovered telemetry improvement. Vendor measurements are attributed, release dates distinguished from effective dates, and the GovCloud availability expansion is identified as a material update. Defense reporting focuses on public standards coordination.",
+  "history_note": "Compared developments, event keys and canonical source URLs against 1,039 records (319 legacy records and 720 stories across 60 editions) from successful unexpired site-preview artifact 18040479112, matching main 3602f9997d9cafe72d0ae7e28ae9a8c9230c3e43 and including December 28. Public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "ant-digital:dt-ocr-1.0:weights-code:2026-12-28",
+      "status": "new",
+      "topic": "Document intelligence",
+      "title": "Ant Digital releases DT-OCR-1.0 weights and parsing code",
+      "publisher": "Ant Digital Technologies",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "Ant Digital's repository dates the public weights and source code to December 28, following a December 21 software release. Its 0.8-billion-parameter recognition model is derived from Qwen3.5 and handles text, mathematical notation and table structure. The accompanying pipeline uses a separate page-layout detector and assembles the recognized elements into Markdown and structured JSON. The developer reports an overall 97.83 score on OmniDocBench v1.6 and 94.07 on Real5-OmniDocBench for the two-stage pipeline. The Hugging Face checkpoint carries an Apache 2.0 license.",
+      "implications": "Analysis: A small recognition model can reduce the compute needed for document ingestion, but the reported scores are for the complete pipeline rather than the checkpoint alone. Layout errors and transcription mistakes can propagate into retrieval systems even when the downstream language model is accurate.",
+      "takeaway": "Takeaway: Test representative scans, formulas and complex tables, and retain page-level provenance so extracted facts can be checked against the original document.",
+      "development_summary": "Ant Digital publishes DT-OCR-1.0 model weights and associated code.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/ant-research/DT-OCR"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "dexmal:dm1-flash:release:2026-12-28",
+      "status": "new",
+      "topic": "Embodied AI",
+      "title": "Dexmal releases DM1-Flash robot foundation model",
+      "publisher": "Dexmal",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "Dexmal announced its five-billion-parameter robot foundation model on December 28, accompanied by a public code repository and downloadable checkpoints. The company describes a single policy with explicit reasoning and a separate low-latency mode. Its documentation covers local inference on supported NVIDIA accelerators and says native vLLM-Omni integration arrived the same day. The repository distinguishes a general checkpoint from a version fine-tuned for a particular humanoid platform. The documented runtime also has dependencies beyond the model weights.",
+      "implications": "Analysis: Embodied AI is moving toward reusable model components, but laboratory capability is not proof of safe behavior in unfamiliar physical environments. Hardware compatibility, calibration, safety interlocks and task-specific validation remain separate engineering requirements. Reasoning quality also cannot be inferred from model size alone.",
+      "takeaway": "Takeaway: Evaluate the release first in simulation and supervised civilian test environments; keep physical safety limits independent of model outputs.",
+      "development_summary": "Dexmal announces DM1-Flash and publishes inference documentation and model checkpoints.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/dexmal/opendm"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "sand-ai:magi-2:weights-release:2026-12-28",
+      "status": "new",
+      "topic": "Generative media",
+      "title": "Sand AI publishes MAGI-2 audio-video model weights",
+      "publisher": "Sand AI",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "Sand AI's model repository records the weight upload on December 28. MAGI-2 generates synchronized audio and video from text and optionally other media. The model card describes 482 billion total parameters, about 27 billion active per token, and approximately 965 GB of BF16 transformer weights. The documented baseline deployment requires eight very high-memory GPUs, although alternate serving integrations describe quantization and offloading. The weight license permits noncommercial activity but requires separate written permission for commercial use, including internal evaluation by for-profit organizations.",
+      "implications": "Analysis: The release gives researchers a way to inspect a large audiovisual generation system, but downloadable weights are not synonymous with unrestricted open source. Deployment economics include supporting encoders, storage, memory bandwidth and generation latency as well as accelerator costs.",
+      "takeaway": "Takeaway: Review the license before any organizational evaluation and calculate total serving requirements rather than sizing from active parameters alone.",
+      "development_summary": "Sand AI uploads MAGI-2 weights under a restrictive community license.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/sand-ai/MAGI-2/commits/main"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:quick:flows-research-govcloud-west:2026-12-28",
+      "status": "material-update",
+      "topic": "Regulated cloud",
+      "title": "AWS brings Quick automation and research to GovCloud West",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "Update • 1 day",
+      "highlights": "AWS announced that its Quick service in GovCloud US-West now includes workflow automation, research reports and enhanced agents. The announcement builds on the region's existing dashboards and data-query capabilities. AWS says users can describe recurring processes and schedule resulting workflows, and that research outputs include citations. It also describes Microsoft 365 GCC High connectivity and regional retention of Quick data and model inference. The November commercial-service announcement covered web workspace improvements; this announcement specifically establishes additional capabilities in GovCloud West.",
+      "implications": "Analysis: Regional availability is meaningful for regulated organizations, but it does not establish authorization for every agency, data category or integration. Scheduled actions and access to collaboration content increase the importance of identity scoping, reviewable execution history and bounded automation permissions.",
+      "takeaway": "Takeaway: Verify the applicable authorization boundary and test with approved data before enabling unattended workflows or connecting collaboration systems.",
+      "development_summary": "AWS extends Quick workflow, research and agent capabilities to GovCloud US-West.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/"
+        }
+      ],
+      "updates_event_key": "aws:quick:web-agents-scheduled-browser-extension-m365-sync:2026-11-21",
+      "change_summary": "On December 28 AWS announced expanded Quick automation, research and agent features specifically in GovCloud US-West, distinct from the November 21 web workspace announcement."
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:iot-core:p384-custom-domain-certificates:2026-12-28",
+      "status": "new",
+      "topic": "IoT infrastructure",
+      "title": "AWS IoT Core adds P-384 certificates for custom domains",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "AWS added ECDSA P-384 server certificate support for customer-managed IoT Core domain names on December 28. Previously supported choices included RSA-2048 and ECDSA P-256. The provider describes the new option as offering approximately 192-bit classical security strength and says it is available in every region offering IoT Core, without an additional feature charge. AWS recommends confirming device TLS-library compatibility before changing certificates. The feature concerns server authentication for custom-domain endpoints rather than a wholesale change to device identity.",
+      "implications": "Analysis: The additional certificate option can help organizations meet specific cryptographic requirements, but P-384 is not a post-quantum algorithm. Embedded clients can have constrained cryptographic libraries, memory and certificate handling; a policy change that looks straightforward in the cloud can disrupt older devices in the field.",
+      "takeaway": "Takeaway: Inventory client compatibility and stage certificate transitions with rollback and connection monitoring before applying them across a fleet.",
+      "development_summary": "AWS enables P-384 server certificates for IoT Core custom domains.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "vercel:drains:delivery-health-observability:2026-12-24",
+      "status": "new",
+      "topic": "Observability",
+      "title": "Vercel adds delivery health monitoring for telemetry drains",
+      "publisher": "Vercel",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 5 days",
+      "highlights": "Vercel announced delivery monitoring for its Drains feature on December 24. A drain can now display health derived from its deliveries over the preceding day, while a dedicated detail view provides delivery attempts, unsuccessful attempts, success percentages and timing information for periods extending to seven days. Teams can inspect the data through the dashboard or use the provider's command-line metrics interface. Vercel says these capabilities are included for Pro and Enterprise customers without an Observability Plus subscription.",
+      "implications": "Analysis: A functioning application does not guarantee that its logs or traces are reaching an external observability destination. Delivery metrics provide a way to detect gaps between application activity and downstream visibility. They still cannot prove that the destination retained every event or that the events were indexed correctly.",
+      "takeaway": "Takeaway: Monitor both delivery and downstream ingestion, establish an alert threshold, and test how operational teams detect missing telemetry during an outage.",
+      "development_summary": "Vercel adds per-drain delivery status and historical metrics.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://vercel.com/changelog/monitor-delivery-health-for-vercel-drains"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "openssh:10.7:security-release:2026-12-28",
+      "status": "new",
+      "topic": "Secure administration",
+      "title": "OpenSSH 10.7 ships security fixes and signals faster release cadence",
+      "publisher": "OpenSSH project",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "The OpenSSH project released version 10.7 on December 28. Its release notes describe an unusually large set of changes following community and AI-assisted vulnerability reports. The maintainers say they intend to issue releases more frequently for now, noting that some findings reported through AI tools were independently rediscovered. The release also includes compatibility changes and preparations for future restrictions on older cryptographic algorithms. The portable release notes explain that the 10.7p1 and 10.7p2 tarballs are identical despite a version-identification oversight.",
+      "implications": "Analysis: Faster upstream remediation is useful only if downstream packaging and deployment can keep pace. The security impact varies by configuration, so administrators should consult distribution advisories and evaluate operational compatibility rather than assume every reported issue affects all installations. Future algorithm changes may also require modernization of legacy clients.",
+      "takeaway": "Takeaway: Prioritize supported vendor updates, test administrative access before broad deployment, and track the upstream changes that could affect older automation.",
+      "development_summary": "OpenSSH releases 10.7 and announces a temporarily faster security-fix release cadence.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.openbsd.org/openssh/releasenotes.html"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "pexip:infinity:cve-2026-138599-and-related-advisories:2026-12-28",
+      "status": "new",
+      "topic": "Conferencing security",
+      "title": "New Pexip Infinity vulnerability records include critical code execution flaw",
+      "publisher": "MITRE CVE Program",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "MITRE published several Pexip Infinity vulnerability records on December 28. CVE-2026-138599 is rated 9.8 under CVSS 3.1 and concerns remote code execution on conferencing nodes. CVE-2026-138598 concerns unauthorized access to diagnostic snapshots on management nodes; CVE-2026-138596 describes a denial-of-service condition. The records identify affected releases including 42.0, and earlier versions specified individually in each record. These are vulnerability disclosures, not evidence that the issues have been exploited in the wild or that every deployment is exposed.",
+      "implications": "Analysis: Conferencing infrastructure may connect sensitive communications across multiple organizations and therefore deserves the same patch discipline as other externally reachable enterprise systems. The presence of multiple issues in a product means administrators should review the complete advisory set, not just the highest severity score.",
+      "takeaway": "Takeaway: Consult the vendor's current bulletin and supported upgrade guidance, confirm affected nodes, and verify service availability and access controls after remediation.",
+      "development_summary": "MITRE publishes multiple new Pexip Infinity CVE records, including a critical remote code execution vulnerability.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138599"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138598"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138596"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:ground-robot-protection-standards:2026-12-28",
+      "status": "new",
+      "topic": "Defense technology",
+      "title": "Ukraine reports coordination on protective standards for ground robotics",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-28",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "Ukraine's defense ministry reported on December 28 that it is bringing together military representatives, the Brave1 innovation cluster and manufacturers to discuss protective requirements for ground robotic platforms. The ministry described a panel bringing engineering and end-user perspectives together, alongside an existing research grant program established in summer 2026. The report identifies protection and personnel safety as priorities as the use of unmanned systems grows. It describes an ongoing requirements-development effort rather than a completed common standard, a new procurement award or independently verified performance result.",
+      "implications": "Analysis: The announcement illustrates the institutional challenge of coordinating requirements across manufacturers and users while technologies are evolving. It is important to distinguish requirements discussions, funded research, formal qualification and actual adoption when evaluating the maturity of a defense technology program.",
+      "takeaway": "Takeaway: Treat this as a governance and standards-development milestone, not as evidence of validated technical performance or completed deployment.",
+      "development_summary": "Ukraine's ministry describes coordination among stakeholders on protective requirements for ground robotics.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/ugv-active-protection-fpv-molniya-drones"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "census:advance-economic-indicators:november-2026:2026-12-28",
+      "status": "new",
+      "topic": "Trade and inventories",
+      "title": "Advance November goods deficit widens to $162.7 billion",
+      "publisher": "U.S. Census Bureau",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "The Census Bureau's December 28 advance report estimates that the November 2026 goods trade deficit reached $162.7 billion, compared with a revised $149.7 billion in October. Goods exports fell by $6.6 billion to $210.9 billion, while imports increased by $6.5 billion to $373.6 billion. Estimated wholesale stocks increased 0.2% and retail stocks decreased 0.1% from October, but both monthly inventory estimates have confidence intervals that include zero. The data are seasonally adjusted, not adjusted for price changes, and the goods trade figure excludes services.",
+      "implications": "Analysis: A wider goods deficit can reflect changes in demand, pricing, supply chains or timing; this preliminary nominal release alone cannot identify the cause. Inventory movements should not be presented as established growth or contraction when the reported statistical uncertainty includes no change.",
+      "takeaway": "Takeaway: Compare the advance figures with the subsequent full trade release and price-adjusted measures before drawing conclusions about economic growth.",
+      "development_summary": "Census publishes November advance goods trade and inventory estimates.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "irs:standard-mileage-rates:2027:2026-12-28",
+      "status": "new",
+      "topic": "Household and small-business tax",
+      "title": "IRS sets 2027 business mileage rate at 76.5 cents",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "The IRS announced its optional 2027 mileage rates on December 28, effective January 1. The business rate increases by half a cent from the second half of 2026 to 76.5 cents per mile. Medical mileage and eligible moving mileage are set at 22.5 cents, and charitable mileage remains 14 cents. The rules extend to electric, hybrid and conventional vehicles. The IRS emphasizes that the rates are optional and that ordinary unreimbursed employee travel generally does not qualify for a miscellaneous itemized deduction, subject to specified exceptions.",
+      "implications": "Analysis: The change affects qualifying business mileage calculations and some employer reimbursement arrangements, not the amount every commuter can deduct. Eligibility, documentation and the choice between actual expenses and the standard method can matter much more than the half-cent adjustment.",
+      "takeaway": "Takeaway: Update mileage recordkeeping for January, separate personal and eligible trips, and check the applicable deduction rules before using the new rate in tax estimates.",
+      "development_summary": "IRS announces optional standard mileage rates effective January 1, 2027.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "dol:joint-employer:final-rule:2026-12-28",
+      "status": "new",
+      "topic": "Employment regulation",
+      "title": "Labor Department announces final joint-employer rule",
+      "publisher": "U.S. Department of Labor",
+      "publication_date": "2026-12-28",
+      "event_date": "2026-12-28",
+      "freshness": "New • 1 day",
+      "highlights": "The Wage and Hour Division announced a final rule on December 28 addressing joint employment under the Fair Labor Standards Act, Family and Medical Leave Act and Migrant and Seasonal Agricultural Worker Protection Act. The agency says the rule establishes a national standard intended to clarify when more than one employer shares obligations to a worker. The department proposed the regulation on April 23 and reports receiving 231 comments during the comment period. The release says the final rule takes effect 60 days after Federal Register publication, not immediately upon the announcement.",
+      "implications": "Analysis: For staffing, subcontracting and franchise arrangements, joint employment can affect responsibility for wages and other statutory rights. The agency's stated objective of greater certainty should not be interpreted as proof that disputes will disappear. Actual contractual arrangements and working relationships remain important.",
+      "takeaway": "Takeaway: Employers and workers should review the final text and effective date before applying any new interpretation to payroll or leave obligations.",
+      "development_summary": "Labor Department announces a final joint-employer standard under three federal employment laws.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dol.gov/index.php/newsroom/releases/whd/whd20261228?lang=zh-hans"
+        }
+      ]
+    }
+  ]
+}
