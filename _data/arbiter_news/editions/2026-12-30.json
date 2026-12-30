@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-30",
+  "title": "Arbiter News",
+  "intro": "Open-weight agents, cloud governance and database operations, mobile and software supply-chain security, defense industrial policy and year-end housing and tax developments.",
+  "overview": "Twelve distinct developments across all four categories. Most are dated December 29; the research window was extended to December 24–26 for uncovered security research and agent memory research. Vendor results remain attributed, housing measurement periods are distinguished from release dates, and the RDS Blue/Green enhancement is explicitly linked to prior coverage.",
+  "history_note": "Reviewed 1,051 historical records (319 legacy records and 732 stories across 61 editions) for underlying events and source URLs from successful, unexpired site-preview artifact 18133133254, matching main d461c497942ef806b78e6c7aca8fc309f732a7c7 and containing December 29. The public coverage endpoint could not be retrieved directly. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "openbmb:minicpm-o-5.5:weights-code-release:2026-12-29",
+      "status": "new",
+      "topic": "Multimodal agents",
+      "title": "OpenBMB releases MiniCPM-o 5.5 model weights and code",
+      "publisher": "OpenBMB",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "OpenBMB made the weights, code and deployment instructions for MiniCPM-o 5.5 public on December 29, following its API announcement on December 23. The model has approximately 35 billion parameters with three billion active per token. Its design supports continuous speech and video input while producing speech, reasoning and calling external tools. The project supplies several quantized weight formats and documents on-device inference and server deployments. The model card identifies Apache 2.0 as the license for both code and weights.",
+      "implications": "Analysis: Continuous interaction changes the security and evaluation requirements for agents. A system must handle interruption, changing context and tool authorization without confusing a partially expressed instruction with permission to act. Published vendor benchmarks do not establish reliable behavior in a production workflow.",
+      "takeaway": "Takeaway: Evaluate interruption handling, tool permission boundaries and latency on the intended hardware before allowing consequential actions.",
+      "development_summary": "OpenBMB publishes downloadable MiniCPM-o 5.5 weights and deployment resources.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/OpenBMB/MiniCPM-o"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "simeron:marlin-4b:checkpoint-release:2026-12-29",
+      "status": "new",
+      "topic": "Local inference",
+      "title": "Simeron releases Marlin-4B silent-reasoning model",
+      "publisher": "Simeron Technologies",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "Simeron's model repository includes December 29 evaluation records and downloadable Marlin-4B checkpoints. The model is derived from Qwen3.5-4B and uses bounded internal reasoning without adding model parameters. The developer reports a 66% average over six evaluation tasks for one decoding configuration, with a quantized model footprint of about 2.6 GB. The ordinary drop-in decoding configuration has a separately reported 64.8% average. An associated December 23 research preprint describes the recurrent memory approach and its experimental limitations. The model repository identifies Apache 2.0 licensing.",
+      "implications": "Analysis: This is a potentially useful direction for resource-constrained inference, but the reported disk footprint is not total runtime memory. Results vary with decoding configuration, hardware and task. A short response also does not prove that the model has reasoned correctly.",
+      "takeaway": "Takeaway: Benchmark actual workloads with the exact checkpoint, runtime configuration and memory limits used in deployment.",
+      "development_summary": "Simeron publishes Marlin-4B checkpoints and evaluation results.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/SimeronAI/Marlin-4B/blob/main/.eval_results/ifeval.yaml"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://arxiv.org/abs/2612.39723"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "filemem:multi-fidelity-file-memory:preprint:2026-12-26",
+      "status": "new",
+      "topic": "Agent memory",
+      "title": "FileMem research proposes evidence-aware personal file memory",
+      "publisher": "Hoang-Nhat Nguyen, Nguyen Bao Anh and Chen Change Loy",
+      "publication_date": "2026-12-26",
+      "event_date": "2026-12-26",
+      "freshness": "New • 4 days",
+      "highlights": "A December 26 research preprint introduces FileMem, an approach for assistants that answer questions about documents, images, audio and video. Its authors retain reusable observations at different levels of detail and revisit the relevant underlying material when a stored observation cannot support a particular claim. On their HippoCamp evaluation with a Qwen3.8-27B backbone, the authors report a file retrieval F1 score of 65.6 and answer accuracy of 61.4%. They also report a reduction in unsupported claims from 11.7% to 4.9% against a memory baseline. The work is a research result rather than evidence of production readiness.",
+      "implications": "Analysis: File assistants need to distinguish locating a relevant document from actually possessing sufficient evidence for an answer. This design could help reduce repeated media processing while preserving the ability to check detail, but retention policy and access controls remain separate concerns.",
+      "takeaway": "Takeaway: Test evidence retrieval, source-grounding and deletion behavior alongside answer accuracy when evaluating memory architectures.",
+      "development_summary": "Researchers publish FileMem and its multi-fidelity evidence retrieval evaluation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://arxiv.org/abs/2612.42665"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:ec2:allowed-amis-organization-path:2026-12-29",
+      "status": "new",
+      "topic": "Image governance",
+      "title": "EC2 Allowed AMIs supports organization and OU-based policies",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "AWS announced on December 29 that EC2 can attach the owning account's organization path to newly created machine images when the feature is enabled in a region. Allowed AMIs can then use organizational or organizational-unit membership rather than relying entirely on lists of individual publishing accounts. AWS says the recorded path remains with an image when it is shared privately or made public. The provider lists the feature as available across AWS Regions without an additional feature charge. It applies to image provenance and selection, rather than scanning the image's software contents.",
+      "implications": "Analysis: An organization-wide image policy can reduce manual allowlist maintenance as accounts are added or reorganized. However, ownership provenance is only one element of image trust; approved publishers may still distribute vulnerable or misconfigured images. Migration also needs to account for existing images that predate stamping.",
+      "takeaway": "Takeaway: Combine organization-based selection with image scanning, controlled publishing, inventory and staged enforcement of image policies.",
+      "development_summary": "AWS introduces organization path stamping and organization or OU selection in EC2 Allowed AMIs.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:rds:blue-green-encryption-key-change:2026-12-29",
+      "status": "material-update",
+      "topic": "Database operations",
+      "title": "RDS Blue/Green Deployments adds encryption changes",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "Update • 1 day",
+      "highlights": "AWS announced on December 29 that a Blue/Green Deployment can use a different KMS key for the green database environment. This includes adding encryption to a previously unencrypted database or changing its existing key. The service keeps the new environment synchronized through replication ahead of the cutover. AWS lists support for Aurora MySQL and PostgreSQL compatibility as well as RDS MySQL, PostgreSQL and MariaDB across its regions. The provider describes the switchover as involving minimal downtime rather than guaranteeing uninterrupted operation. This extends the earlier December restore and replication encryption capabilities to the Blue/Green workflow.",
+      "implications": "Analysis: This could reduce disruption during encryption migration or key rotation for supported databases. The remaining operational considerations include application connections, key permissions, replication lag and recovery options. The new workflow does not remove the need to validate the cutover.",
+      "takeaway": "Takeaway: Check engine support and KMS access; rehearse switchover and recovery with representative workloads before changing production encryption.",
+      "development_summary": "AWS enables a different encryption key for the green environment in RDS Blue/Green Deployments.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/"
+        }
+      ],
+      "updates_event_key": "aws:rds:encryption-and-cross-account-restore:2026-12-16",
+      "change_summary": "On December 29 AWS specifically added changing encryption through synchronized Blue/Green Deployments, extending the December 16 restore and replication announcement."
+    },
+    {
+      "category": "cloud",
+      "event_key": "aws:connect:individual-after-contact-work-controls:2026-12-29",
+      "status": "new",
+      "topic": "Contact center operations",
+      "title": "Amazon Connect adds per-agent after-contact-work controls",
+      "publisher": "Amazon Web Services",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "Amazon Connect Customer now allows administrators to configure after-contact work for individual agents instead of applying it to every contact. The December 29 announcement also describes an option for agents to request follow-up time manually, with a configurable timeout. Settings are channel-specific, allowing different policies for routine interactions and interactions requiring documentation. AWS lists the controls in commercial regions and GovCloud US-West where Amazon Connect Customer is offered. The change addresses contact routing and administrative workflow rather than introducing a new contact center deployment model.",
+      "implications": "Analysis: Reducing unnecessary post-contact intervals may improve queue throughput, but indiscriminate removal can create documentation gaps or shift work into untracked time. Regulated support operations may need to record specific details before closing an interaction. Operational performance should therefore be measured alongside completeness and quality.",
+      "takeaway": "Takeaway: Pilot the policy by channel and role, monitoring queue performance and documentation quality together.",
+      "development_summary": "AWS adds configurable per-agent and per-channel after-contact-work behavior.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "iverify:p7-iphone-stealer:december-campaign-report:2026-12-29",
+      "status": "new",
+      "topic": "Mobile security",
+      "title": "iVerify reports new infrastructure used by iPhone data stealers",
+      "publisher": "iVerify",
+      "publication_date": "2026-12-29",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "iVerify published research on December 29 describing changes to the infrastructure associated with the P7 iPhone data stealer. Its researchers report observing traffic associated with thousands of potentially infected phones across more than 90 countries and territories in late December. They link a second stealer targeting older devices to the Coruna exploit kit with high confidence. The researchers say AWS disabled six reported storage locations, while 19 at other providers remained accessible at publication. The report recommends supported iOS security updates and provides defensive indicators for organizations. The infection estimates are the research team's assessment, not independently confirmed victim counts.",
+      "implications": "Analysis: Mobile threats can persist across infrastructure changes, making operating-system maintenance and device-level monitoring important complements to network filtering. Organizations should distinguish an observed suspicious connection from confirmed compromise and follow their incident response procedures.",
+      "takeaway": "Takeaway: Bring managed devices onto supported patched releases and review relevant telemetry with the original research and vendor security guidance.",
+      "development_summary": "iVerify reports a new P7 campaign infrastructure pattern and associated defensive findings.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "stepsecurity:adalflow-pypi:malicious-releases:2026-12-24",
+      "status": "new",
+      "topic": "Software supply chain",
+      "title": "StepSecurity identifies compromised AdalFlow package releases",
+      "publisher": "StepSecurity",
+      "publication_date": "2026-12-24",
+      "event_date": "2026-12-24",
+      "freshness": "New • 6 days",
+      "highlights": "StepSecurity reported nine malicious releases of the AdalFlow Python framework, covering versions 1.1.5 through 1.1.13. The researchers identified the first affected version on December 24 and notified the maintainers. They compared published distributions with the preceding legitimate release and found no matching source changes in the project's repository. Their analysis found that importing affected packages could expose developer and cloud credentials and that removing the package alone would not necessarily eliminate the compromise. The report identifies 1.1.4 as the last release matching legitimate source at the time of its investigation. It does not establish the total number of affected users.",
+      "implications": "Analysis: Package availability and repository provenance are distinct trust signals. Malicious versions may survive in caches or internal mirrors after removal from public distribution. Rotating potentially exposed credentials from an affected host may be ineffective until that host is trusted again.",
+      "takeaway": "Takeaway: Identify affected dependencies and execution environments; isolate suspected compromised systems, rebuild from verified sources and rotate exposed credentials from a clean environment.",
+      "development_summary": "StepSecurity reports malicious AdalFlow distributions published to PyPI on December 24.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:eu-support-loan:2027-defense-production-allocation:2026-12-29",
+      "status": "new",
+      "topic": "Defense industrial policy",
+      "title": "Ukraine announces €1 billion defense production funding allocation",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-29",
+      "event_date": null,
+      "freshness": "New • 1 day",
+      "highlights": "Ukraine's defense ministry reported on December 29 that the government approved a draft agreement with the European Commission concerning a €1 billion contribution from 2027 Ukraine Support Loan funding. The proposed allocation is intended to expand defense industrial production through cooperation between Ukraine and the European Union. The ministry describes the Ukraine Support Instrument under the European Defence Industry Programme as the vehicle for the contribution, and identifies the implementing institutions on each side. The announcement describes planned funding and cooperation rather than a completed industrial expansion, delivered equipment or an awarded contract.",
+      "implications": "Analysis: The announcement illustrates the importance of multilateral financing arrangements in defense industrial policy. The eventual effects will depend on implementation, funding disbursement and procurement outcomes. Announced allocations should not be counted as delivered capabilities.",
+      "takeaway": "Takeaway: Track the agreement's formal implementation and subsequent public reporting, distinguishing funding commitments from completed program milestones.",
+      "development_summary": "Ukraine announces a planned €1 billion contribution to expand defense production under the Ukraine Support Loan framework.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/1-billion-from-the-eu-defence-loan-to-go-towards-weapons-for-ukraine-s-defence-forces"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us:october-2026:home-price-index-releases:2026-12-29",
+      "status": "new",
+      "topic": "Housing",
+      "title": "October U.S. home price releases show slowing annual appreciation",
+      "publisher": "Federal Housing Finance Agency and S&P Dow Jones Indices",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "FHFA's December 29 release reports a 0.6% seasonally adjusted decline in October U.S. home prices and a 1.5% increase compared with October 2025. September's monthly change was revised from flat to a 0.1% increase. A separate S&P Cotality Case-Shiller release reports October national annual appreciation of 1.9% on its unadjusted series, down from 2.1% in September. Its seasonally adjusted monthly national measure increased 0.1%. The publishers use different methodologies and underlying transaction data, so these are not interchangeable measures. Both releases describe October market conditions, not December transactions.",
+      "implications": "Analysis: Moderating national appreciation does not mean every local market is declining, and higher financing costs can offset lower purchase prices. The difference between national indexes illustrates why home affordability should be evaluated using local data, actual financing terms and transaction costs.",
+      "takeaway": "Takeaway: Separate the purchase price from the cost of financing and examine local comparable transactions rather than extrapolating a national index to an individual property.",
+      "development_summary": "FHFA and S&P publish separate October 2026 home price measures showing decelerating annual appreciation.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://press.spglobal.com/2026-12-29-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-October-2026"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "treasury-irs:fiscal-sponsor-reporting:proposed-regulations:2026-12-29",
+      "status": "new",
+      "topic": "Nonprofit financial reporting",
+      "title": "Treasury and IRS propose fiscal sponsorship reporting requirements",
+      "publisher": "U.S. Department of the Treasury",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "Treasury and the IRS announced proposed regulations on December 29 that would require public charities serving as fiscal sponsors to disclose information about certain sponsored arrangements through annual information returns. Under the proposal, a limited reporting requirement would apply to tax years beginning in 2026, with a streamlined reporting format to be described later. More comprehensive reporting on a new Schedule P would apply to tax years starting in 2027 or afterward. The proposed rules define reportable arrangements, exceptions and information to disclose. These are proposed requirements, not final regulations or an announcement that a new reporting form is already in use.",
+      "implications": "Analysis: The proposal may change the administrative burden and transparency of sponsored charitable activities. A charity's ability to distinguish restricted donations, sponsored projects and its own operations will affect readiness if the rules are finalized. Donors should not infer misconduct from the existence of a fiscal sponsorship relationship.",
+      "takeaway": "Takeaway: Organizations using fiscal sponsorship should review the proposed reporting scope and follow the final rulemaking before treating its requirements as binding.",
+      "development_summary": "Treasury and IRS propose additional reporting for public charities that act as fiscal sponsors.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://m.treasury.gov/news/press-releases/sb0722/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "irs:modernized-e-file:ty2026-1040-v5.1:2026-12-29",
+      "status": "new",
+      "topic": "Tax filing infrastructure",
+      "title": "IRS releases updated electronic filing specifications for 2026 individual returns",
+      "publisher": "Internal Revenue Service",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 1 day",
+      "highlights": "The IRS issued a December 29 release memo for tax software providers announcing version 5.1 of its tax-year 2026 Form 1040 electronic filing specifications. The distribution contains XML schema differences relative to version 5.0 and updated business rules. Authorized software developers obtain the files through the IRS's Registered User Portal and secure electronic mailbox. The agency also provides the business-rule material in two file formats. The release is directed at electronic filing providers, rather than a change to tax rates, an opening date for filing season or an announcement that every household needs to alter its return.",
+      "implications": "Analysis: Updates to electronic return validation matter to filing-system reliability, particularly where providers must coordinate rule changes across federal and state workflows. The memo does not establish the substance of every rule change or whether a particular return will be accepted. Tax software providers must test their own implementation.",
+      "takeaway": "Takeaway: Tax preparers and software providers should check the current specifications and validation results; households should use supported, updated filing software when filing opens.",
+      "development_summary": "IRS makes version 5.1 of the 2026 individual return electronic filing schemas and business rules available.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.irs.gov/e-file-providers/release-memo-for-tax-year-2026-modernized-e-file-schema-and-business-rules-for-individual-tax-returns-version-51"
+        }
+      ]
+    }
+  ]
+}
