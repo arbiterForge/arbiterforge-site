@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "edition_date": "2027-01-01",
+  "title": "Arbiter News",
+  "intro": "New managed inference and agent tooling, infrastructure upgrades and observability, identity and automation security, defense acquisition reform, and year-end household economic developments.",
+  "overview": "Twelve developments across all four categories. The holiday research window extends to December 29 for previously uncovered Datastore observability. The Apigee migration is a documented material update; Datastore request tags remain in preview. Provider claims, plans and economic estimates are identified as such.",
+  "history_note": "Reviewed 1,075 accessible records (319 legacy records and 756 stories across 63 editions) from complete, unexpired site-preview artifact 18322575313 matching main 38aa0eb4d2576b967dc21c7608c66ce8868a5863, including December 31. Direct public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "aws-bedrock:kimi-k3.2-flash:managed-availability:2026-12-30",
+      "status": "new",
+      "topic": "Managed model inference",
+      "title": "AWS adds Kimi K3.2 Flash to Bedrock",
+      "publisher": "AWS",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-30",
+      "freshness": "New • 2 days",
+      "highlights": "AWS announced managed access to Moonshot AI's Kimi K3.2 Flash on December 30. The provider describes availability through cross-region inference in commercial regions where Bedrock is available, together with explicit prompt caching. Moonshot describes Flash as an open-weight multimodal model with a context capacity of one million tokens and support for visual inputs. AWS positions it for high-volume extraction and parallel coding tasks, while describing K3.1 Pro as better suited to demanding planning. These are provider and developer descriptions, not independently measured results for customer applications.",
+      "implications": "Analysis: A lower-latency model option can change the economics of distributing work across agents, but total cost depends on actual token usage, retries and cache effectiveness. Cross-region routing also needs to be assessed against data-location requirements.",
+      "takeaway": "Takeaway: Compare representative task accuracy, latency, cache behavior and routing constraints before replacing an existing model.",
+      "development_summary": "AWS announces managed Kimi K3.2 Flash inference and prompt caching.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "langgraph4j:1.9.17:release:2026-12-31",
+      "status": "new",
+      "topic": "Agent orchestration",
+      "title": "LangGraph4j 1.9.17 improves concurrent agent execution",
+      "publisher": "LangGraph4j maintainers",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "The LangGraph4j 1.9.17 release notes introduce a separate output representation for chunks emitted while a nested graph is streaming. Previously, consumers could have difficulty distinguishing those intermediate chunks from final node output. The maintainers also list fixes for keeping transient state isolated across concurrent executions, recovering SQLite checkpoint data for a selected release tag, and respecting interruptions after nodes that loop back to themselves. The changelog is dated December 31, although GitHub displays the release timestamp late on December 30. These are implementation changes, not a broad performance benchmark.",
+      "implications": "Analysis: State and streaming semantics matter when applications orchestrate multiple tasks simultaneously. An apparently small distinction between partial and final output can affect interfaces, logging and downstream workflow execution.",
+      "takeaway": "Takeaway: Regression-test parallel runs, interruption behavior, checkpoint recovery and streaming consumers before upgrading Java agent services.",
+      "development_summary": "LangGraph4j publishes 1.9.17 with nested streaming and concurrent-state fixes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/langgraph4j/langgraph4j/releases/tag/v1.9.17"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "claude-mem:18.4.0:access-request-routing:2026-12-31",
+      "status": "new",
+      "topic": "Agent collaboration",
+      "title": "Claude-mem adds routed access requests and persistent priorities",
+      "publisher": "Claude-mem maintainers",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "Claude-mem version 18.4.0 introduces an access-request workflow for group conversations observed by an agent. Its release notes describe forwarding limited information about the request to the appropriate teammate's agent through TeamBrain rather than forwarding the entire conversation. The maintainers explicitly say the feature does not grant access automatically: the recipient retains the decision to approve or decline. The release also adds persistent pinning of rules and jobs and changes how frequently used steps and imported priority information are ordered. These are documented project features, not an independent assessment of privacy or authorization controls.",
+      "implications": "Analysis: Agent collaboration increasingly involves requests for resources outside the initiating agent's authority. Separating request routing from actual permission changes helps maintain a human decision point, but the underlying authorization and audit mechanisms still matter.",
+      "takeaway": "Takeaway: Test recipient selection, context minimization and permission enforcement with non-sensitive sample projects.",
+      "development_summary": "Claude-mem 18.4.0 adds TeamBrain access-request routing and pinned priorities.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.4.0"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:apigee-hybrid:1.15.15-valkey-migration:2026-12-31",
+      "status": "material-update",
+      "topic": "API infrastructure",
+      "title": "Apigee hybrid 1.15.15 removes legacy Redis management",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "Update • 1 day",
+      "highlights": "Google released Apigee hybrid 1.15.15 with a breaking change in the staged migration to Valkey. The operator no longer includes the legacy Redis custom resource definition or its controller, and the old Redis Helm chart is removed. Google instructs operators to complete the earlier migration stages and verify the existing Valkey resource and runtime configuration before upgrading the operator. The release additionally includes a correction for excessive XML parser resource consumption and security fixes in several component images. Despite being a patch-number release, this upgrade has explicit prerequisites.",
+      "implications": "Analysis: Version numbering alone is not a reliable indicator of operational risk. Organizations managing hybrid API gateways need to account for data-plane dependencies, custom resources and the upgrade order, particularly when a component is being removed rather than merely updated.",
+      "takeaway": "Takeaway: Review the migration instructions against each cluster's installed version and verify the required state before scheduling the upgrade.",
+      "development_summary": "Apigee hybrid 1.15.15 removes the old Redis chart and controller as the third Valkey migration step.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/apigee/docs/release-notes#December_31_2026"
+        }
+      ],
+      "updates_event_key": "google-cloud:apigee-hybrid:v1-15-12:2026-12-04",
+      "change_summary": "Unlike 1.15.12, which left the transition unchanged, the December 31 release removes the Redis chart, custom resource definition and controller and requires completion of earlier Valkey migration steps."
+    },
+    {
+      "category": "cloud",
+      "event_key": "chaos-mesh:2.8.11:release:2026-12-31",
+      "status": "new",
+      "topic": "Resilience engineering",
+      "title": "Chaos Mesh 2.8.11 changes experiment recovery and upgrade requirements",
+      "publisher": "Chaos Mesh maintainers",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "Chaos Mesh 2.8.11 improves continuity of HTTP fault experiments when containers restart and recovery when fault injection fails. The release also changes physical-machine memory stress configuration: operators must specify a fixed total amount instead of percentages, and older incompatible experiments should be recovered before the upgrade. Maintainers instruct users to update custom resource definitions before the Helm installation and note that the initial upgrade can restart the daemon. The release also adds support for externally managed mutual TLS secrets and changes defaults for scheduled experiment concurrency.",
+      "implications": "Analysis: Reliability testing infrastructure needs its own change controls. Altered scheduling, resource consumption and recovery behavior may change the impact of existing test definitions even when application workloads have not changed. This is especially relevant for teams sharing a test cluster.",
+      "takeaway": "Takeaway: Review existing fault templates and validate cleanup behavior in a disposable environment before upgrading shared testing infrastructure.",
+      "development_summary": "Chaos Mesh releases 2.8.11 with experiment recovery changes and revised physical machine stress configuration.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.11"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:datastore:request-tags-preview:2026-12-29",
+      "status": "new",
+      "topic": "Database observability",
+      "title": "Datastore previews request tags for workload attribution",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 3 days",
+      "highlights": "Google Cloud's December 29 Datastore release notes announce a preview feature that lets callers associate their own labels with database requests. The tags can be used to examine usage trends in the usage insights dashboard. The announcement concerns Firestore operating in Datastore mode and explicitly identifies the feature as a preview. It does not promise that the same functionality is available in every database mode, nor does it establish billing isolation or a particular retention period for the resulting information.",
+      "implications": "Analysis: Request attribution can help platform teams distinguish activity generated by different applications or components without having to infer workload identity from aggregate database metrics. Useful labels require a consistent naming convention and care to avoid including sensitive information. Preview functionality may change and should not become the sole source of operational accounting.",
+      "takeaway": "Takeaway: Evaluate tagging on a limited workload and compare insights with existing telemetry before making it a production dependency.",
+      "development_summary": "Google announces preview request tags for Datastore usage insights.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/datastore/docs/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "redhat:aap-automation-hub:cve-2026-146619:2026-12-31",
+      "status": "new",
+      "topic": "Automation supply chain",
+      "title": "Red Hat mitigates Automation Hub collection-import vulnerability",
+      "publisher": "Red Hat",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "Red Hat issued RHSA-2026:123232 for its containerized Ansible Automation Platform 2.7 deployment, addressing CVE-2026-146619. The issue involves execution of untrusted collection code during import processing before the content has completed review. Red Hat classifies the issue as Important and explains that an authenticated user with collection-import privileges is required. The vendor says documentation and lint processing should remain disabled for untrusted collections, and provides deployment-specific guidance. This is a remediation announcement; it does not itself establish that a particular installation has been compromised.",
+      "implications": "Analysis: Automation content repositories deserve the same trust-boundary analysis as build systems because imported content may be processed before approval. A repository's human review workflow cannot compensate for unsafe execution during ingestion. Restricting upload permissions and protecting worker credentials remain important even after updating.",
+      "takeaway": "Takeaway: Follow Red Hat's applicable update and configuration guidance, review collection-import permissions and assess prior exposure to untrusted content.",
+      "development_summary": "Red Hat issues an Automation Platform 2.7 security update mitigating CVE-2026-146619.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://access.redhat.com/errata/RHSA-2026:123232"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://access.redhat.com/security/cve/cve-2026-146619"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "oauth2-proxy:cve-2026-162896:publication:2026-12-31",
+      "status": "new",
+      "topic": "Identity perimeter",
+      "title": "CVE record identifies authentication bypass in OAuth2 Proxy",
+      "publisher": "VulnCheck / CVE Program",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "VulnCheck published CVE-2026-162896 on December 31, identifying an authentication bypass affecting OAuth2 Proxy versions from 7.5.1 up to but not including 7.15.5. The record attributes the flaw to inconsistent interpretation of request paths between the proxy's authentication exemptions and downstream services. Its published severity scores are 9.3 under CVSS 4.0 and 9.1 under CVSS 3.1. The affected-version range is explicit, but publication of a CVE does not by itself demonstrate widespread exploitation or establish that every configuration is equally exposed.",
+      "implications": "Analysis: Authentication proxies are frequently deployed in front of applications that rely on the proxy to enforce identity checks. Differences in URL interpretation across components can undermine that boundary, especially where routes are exempt from authentication. Defense in depth matters because a downstream authorization check can limit the consequences of a proxy failure.",
+      "takeaway": "Takeaway: Inventory installations, prioritize the fixed version and verify that protected application endpoints enforce the intended access policy.",
+      "development_summary": "CVE-2026-162896 is published for OAuth2 Proxy with a fixed-version threshold of 7.15.5.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-162896"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:performance-based-drone-procurement:2027-expansion:2026-12-30",
+      "status": "new",
+      "topic": "Defense acquisition",
+      "title": "Ukraine announces expansion of performance-based procurement in 2027",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-30",
+      "event_date": null,
+      "freshness": "New • 2 days",
+      "highlights": "Ukraine's Ministry of Defence announced on December 30 that it intends to expand its performance-based procurement approach for unmanned systems in 2027. The ministry describes the 2026 trial as successful and says the model will be applied to additional product categories and acquisition types. Its specialized directorate is responsible for connecting user requirements with procurement and developing assessment and acceptance methodologies. The announcement presents the ministry's assessment and plans, rather than an independent evaluation of the trial or evidence that every planned acquisition has already occurred.",
+      "implications": "Analysis: Requirements-led acquisition can give buyers and suppliers clearer criteria for comparing products and evaluating delivery quality. The organizational challenge is maintaining consistent requirements, testing and feedback as procurement expands across categories. The announcement is an example of an institutional acquisition reform, not proof of its future operational effectiveness.",
+      "takeaway": "Takeaway: Track published procurement criteria, acceptance evidence and implementation milestones separately from statements of intent.",
+      "development_summary": "Ukraine's defense ministry announces expansion of performance-based unmanned systems procurement in 2027 following a 2026 trial.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/the-front-sets-the-requirements-ukraine-s-mo-d-to-expand-drone-procurement-in-2027"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us:tas-act:enactment:2026-12-29",
+      "status": "new",
+      "topic": "Tax administration",
+      "title": "Taxpayer Assistance and Service Act becomes law",
+      "publisher": "National Taxpayer Advocate",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-29",
+      "freshness": "New • 2 days",
+      "highlights": "The National Taxpayer Advocate reported that the Taxpayer Assistance and Service Act was signed into law on December 29. The advocate describes more than 60 measures, including improved access to tax account information, greater visibility into processing delays, and new minimum standards for some paid preparers who lack other professional credentials. The legislation also includes relief from installment agreement fees for eligible lower-income taxpayers and additional protections for some households experiencing financial hardship. The advocate cautions that implementation times differ across the provisions, with some requiring substantial systems changes.",
+      "implications": "Analysis: The law addresses administration and taxpayer protections rather than representing a uniform reduction in tax liability. Households dealing with notices, delayed refunds or payment arrangements may benefit as the relevant provisions take effect, but the announcement does not establish that all changes are immediately available.",
+      "takeaway": "Takeaway: Check the effective date and eligibility rules for the specific provision rather than assuming every new benefit applies to the upcoming filing season.",
+      "development_summary": "National Taxpayer Advocate reports enactment of the TAS Act and summarizes its taxpayer protections.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us-dol:weekly-claims:week-ended-2026-12-26:release-2026-12-31",
+      "status": "new",
+      "topic": "Labor market",
+      "title": "Weekly initial unemployment claims rise to 188,000",
+      "publisher": "U.S. Department of Labor",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-26",
+      "freshness": "New • 1 day",
+      "highlights": "The Department of Labor's December 31 release reports an advance seasonally adjusted count of 188,000 first-time unemployment insurance claims for the week ending December 26. That is 6,000 more than the revised preceding week's estimate of 182,000, which was adjusted upward by 1,000 from the initial report. The four-week moving average was 186,250, compared with the preceding unrevised average of 184,500. The figures cover applications for benefits, not the total number of unemployed people or a direct count of net job losses across the economy.",
+      "implications": "Analysis: Weekly data offer a relatively timely signal of labor-market conditions, but holiday timing, administrative processing and revisions can influence the reported changes. A single increase is not sufficient to establish a sustained deterioration in the labor market.",
+      "takeaway": "Takeaway: Compare several weeks of claims with payroll, unemployment and vacancy data when evaluating the broader employment outlook.",
+      "development_summary": "DOL publishes initial claims of 188,000 for the week ending December 26.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dol.gov/index.php/newsroom/releases?agency=39&state=All&topic=All&year=all"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "freddie-mac:pmms:week-2026-12-31:7p25",
+      "status": "new",
+      "topic": "Housing finance",
+      "title": "Freddie Mac's year-end 30-year mortgage average reaches 7.25%",
+      "publisher": "Freddie Mac",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "Freddie Mac's December 31 Primary Mortgage Market Survey reports an average 30-year fixed mortgage rate of 7.25%, up from 7.21% on December 24 and 6.15% a year earlier. Its 15-year fixed average was 6.63%, compared with 6.59% the previous week and 5.44% a year earlier. Freddie Mac calculates the survey from loan application information submitted by lenders for qualifying conventional conforming mortgages. The published values are national averages for the covered applications, not offers to any particular borrower or a prediction of where rates will go next.",
+      "implications": "Analysis: The year-over-year increase makes financing a meaningful variable in household affordability even if the target home price is unchanged. Individual quotes can differ with loan characteristics and borrower circumstances; a small change in the national average need not be reflected uniformly across lenders.",
+      "takeaway": "Takeaway: Compare loan estimates for the same term and loan amount, including points, closing expenses and the total monthly payment.",
+      "development_summary": "Freddie Mac releases December 31 PMMS figures of 7.25% and 6.63% for 30- and 15-year fixed mortgages.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.freddiemac.com/pmms/archive"
+        }
+      ]
+    }
+  ]
+}
