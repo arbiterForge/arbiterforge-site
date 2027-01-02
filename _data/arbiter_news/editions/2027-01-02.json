@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "edition_date": "2027-01-02",
+  "title": "Arbiter News",
+  "intro": "New foundation-model checkpoints and agent tooling, managed database lifecycle costs, sandbox recovery, exploited vulnerabilities, defense technology and household economic policy.",
+  "overview": "Twelve substantive developments across all four categories. Holiday research extends to December 29 for previously uncovered enterprise integration and security releases; veterans' legislation was enacted December 28 and reported December 30. Reported vendor and government results are attributed, and upcoming implementation is distinguished from enactment.",
+  "history_note": "Reviewed 1,087 accessible coverage records (319 legacy records and 768 stories across 64 editions) using complete, unexpired site-preview artifact 18393609209 matching main a4ef484b574dfbdc53b473f9e37a7e7ea9ee3424, including January 1. Direct public coverage retrieval was unavailable. Known date gaps: September 23, October 6, October 25, December 4–5, December 18–19, December 22 and December 25; 40 legacy records lack canonical URLs.",
+  "stories": [
+    {
+      "category": "ai",
+      "event_key": "arcee:neo-base-models:release:2027-01-01",
+      "status": "new",
+      "topic": "Foundation models",
+      "title": "Arcee releases two Neo base-model checkpoints",
+      "publisher": "Arcee AI",
+      "publication_date": "2027-01-01",
+      "event_date": "2027-01-01",
+      "freshness": "New • 1 day",
+      "highlights": "Arcee AI introduced its Neo generation with two pretrained mixture-of-experts checkpoints, Neo-Flash-Base and Neo-Lite-Base. The developer describes Flash as a 426-billion-parameter model trained on 18 trillion tokens, with repeated passes through shared middle layers. Lite has 206 billion parameters and reportedly activates about 4 billion per token. Both support a context capacity of 512K tokens and are distributed under OpenMDW 1.1. Neither has received instruction tuning; post-trained variants and a technical report are planned rather than available as part of this announcement.",
+      "implications": "Analysis: Sparse activation can reduce computation relative to dense models, but serving a checkpoint still requires accommodating its weight storage and runtime overhead. Base-model performance also does not establish conversational reliability, tool-use quality or enterprise readiness.",
+      "takeaway": "Takeaway: Evaluate licensing, hardware requirements and downstream fine-tuning needs before adopting these checkpoints.",
+      "development_summary": "Arcee introduces Neo-Flash-Base and Neo-Lite-Base together.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "huggingface:ard-1.0-banyan:release:2026-12-31",
+      "status": "new",
+      "topic": "Agent discovery",
+      "title": "Hugging Face introduces ARD 1.0 and Banyan data discovery",
+      "publisher": "Hugging Face",
+      "publication_date": "2026-12-31",
+      "event_date": "2026-12-31",
+      "freshness": "New • 2 days",
+      "highlights": "The December 31 announcement describes a standardized protocol for agents to discover datasets as well as tools and skills. Banyan indexes descriptions of more than 125,000 public variables from organizations such as the Census Bureau and World Bank rather than storing the underlying measurements. Agents can retrieve source descriptions and then query publishers for current figures. The authors report that their evaluation across 18 public-data questions reduced average elapsed time by 65 percent and inference cost by half while maintaining or improving accuracy on tested models. These are the project's own limited-scope results.",
+      "implications": "Analysis: Discovery separated from data retrieval may reduce repeated schema exploration and avoid putting entire catalogs into agent context. Provenance and authorization must still be validated at each boundary, especially when federating private and public catalogs.",
+      "takeaway": "Takeaway: Test discovery accuracy, source traceability and permission boundaries against representative data tasks.",
+      "development_summary": "ARD 1.0 and Banyan extend agent resource discovery to live data.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery"
+        }
+      ]
+    },
+    {
+      "category": "ai",
+      "event_key": "langchain4j:1.26:checkpoint-history-release:2026-12-30",
+      "status": "new",
+      "topic": "Agent orchestration",
+      "title": "LangChain4j 1.26 adds agent checkpoint history and approval hints",
+      "publisher": "LangChain4j maintainers",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-30",
+      "freshness": "New • 3 days",
+      "highlights": "LangChain4j's December 30 release highlights introduce a history of saved agent state, allowing an execution to return to a checkpoint or branch from an earlier one when a compatible store is used. The framework also adds tool metadata that can inform approval decisions based on the type of action rather than solely on individually named tools. The maintainers announce new Elasticsearch and Jina decision models and additional stable APIs. The agentic module itself remains on a beta release, and the project directs users to the upgrade notes for compatibility changes.",
+      "implications": "Analysis: Recoverable execution state can improve debugging and experimentation, but restoring internal state does not undo external actions already performed by a tool. Approval hints similarly need enforcement independent of model-generated descriptions.",
+      "takeaway": "Takeaway: Test replay and branching against mock side effects, verify approval policy behavior and review migration notes before upgrading production workflows.",
+      "development_summary": "LangChain4j 1.26 adds checkpoint branching and action-aware approval features.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.langchain4j.dev/blog/langchain4j-1-26/"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:cloud-sql:mysql-8-extended-support-charges:2027-01-01",
+      "status": "new",
+      "topic": "Database lifecycle",
+      "title": "Cloud SQL begins charging for MySQL 8.0 extended support",
+      "publisher": "Google Cloud",
+      "publication_date": "2027-01-01",
+      "event_date": "2027-01-01",
+      "freshness": "New • 1 day",
+      "highlights": "Google's January 1 release notes state that all Cloud SQL instances using MySQL 8.0 are now enrolled in extended support. The service carries additional charges from January 1, on top of existing instance costs. Google says customers can avoid extended-support charges by migrating to a major version that remains in regular support. The announcement concerns the managed Cloud SQL service rather than every deployment of MySQL 8.0. The release notes link separate documentation covering benefits and pricing; they do not provide a universal cost for all customers.",
+      "implications": "Analysis: Database lifecycle decisions now have a direct recurring budget consequence for affected installations. A rushed version upgrade can also introduce compatibility and availability risk, so teams need to compare migration effort against the cost of retaining the older version temporarily.",
+      "takeaway": "Takeaway: Inventory MySQL 8.0 instances, estimate their incremental charges and validate a supported-version migration in a staging environment.",
+      "development_summary": "Cloud SQL MySQL 8.0 extended support becomes chargeable January 1.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/sql/docs/mysql/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "google-cloud:bigquery-sap-connector:2.16-ga:2026-12-29",
+      "status": "new",
+      "topic": "Enterprise data integration",
+      "title": "BigQuery Connector for SAP 2.16 changes connection validation",
+      "publisher": "Google Cloud",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-29",
+      "freshness": "New • 4 days",
+      "highlights": "Google Cloud announced general availability of BigQuery Connector for SAP 2.16 on December 29. The connector now requires certificate validation for the specified HTTP RFC destinations used with BigQuery, Pub/Sub and Cloud Storage. Google asks administrators to verify the relevant SSL configuration before moving to this version. The release also handles encoding of special characters and spaces in API paths and query parameters automatically. Existing custom ABAP code calling connector client classes directly may need to remove its own encoding step to avoid conflicts with the new behavior.",
+      "implications": "Analysis: These changes improve consistency at the integration boundary but can expose previously tolerated configuration weaknesses. Enterprise data flows may depend on custom SAP code that is not exercised by ordinary connector tests. A certificate or encoding failure could interrupt an otherwise healthy pipeline.",
+      "takeaway": "Takeaway: Validate certificates, custom ABAP callers and representative data transfers before upgrading.",
+      "development_summary": "BigQuery Connector for SAP 2.16 becomes GA with stricter SSL checks and automatic URL encoding.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://docs.cloud.google.com/sap/docs/release-notes"
+        }
+      ]
+    },
+    {
+      "category": "cloud",
+      "event_key": "aerolvm:0.8.1:online-backup-release:2026-12-30",
+      "status": "new",
+      "topic": "Sandbox infrastructure",
+      "title": "AerolVM 0.8.1 adds online and scheduled cluster backups",
+      "publisher": "AerolVM maintainers",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-30",
+      "freshness": "New • 3 days",
+      "highlights": "The AerolVM changelog dates version 0.8.1 to December 30 and describes the ability to back up an active cluster server without stopping it. The project also adds scheduled backup storage in Amazon S3 for EKS deployments, a post-restore revocation mechanism and more rigorous verification of audit retention records. The maintainers warn that the updated audit check may reject a node that previously passed and that new cluster behavior activates only after all nodes are upgraded. Its managed sandbox control-plane offering remains a preview.",
+      "implications": "Analysis: Backup and recovery are important for sandbox platforms that hold orchestration and authorization state. Restoring an old snapshot can also restore obsolete privileges, so recovery needs a security reconciliation step rather than simply checking that the service starts. The project's release notes are not an independent reliability assessment.",
+      "takeaway": "Takeaway: Exercise restore, access revocation and audit validation before depending on the new backup path.",
+      "development_summary": "AerolVM 0.8.1 adds live backup, EKS scheduled S3 backup and audit verification changes.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://github.com/aerol-ai/microvm/blob/main/CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "cisa:halopsa:cve-2026-160777-kev-addition:2026-12-31",
+      "status": "new",
+      "topic": "IT service management security",
+      "title": "HaloPSA authentication bypass joins known-exploited catalog",
+      "publisher": "NIST / CISA / VulnCheck",
+      "publication_date": "2027-01-01",
+      "event_date": "2026-12-31",
+      "freshness": "New • 1 day",
+      "highlights": "NIST's vulnerability record, last modified January 1, reports that CISA added CVE-2026-160777 to its Known Exploited Vulnerabilities catalog on December 31. The issue affects HaloPSA and can permit unauthorized access with severe consequences for application data and administrative accounts. The original CVE record was published December 28 and identifies versions 2.250.115 and 2.264.9 as the relevant fixed-version boundaries for the regular and beta branches respectively. The catalog lists January 3 as the federal remediation due date. NIST reproduces the CNA's critical rating rather than assigning its own score.",
+      "implications": "Analysis: Service-management platforms often have privileged integrations and contain sensitive operational data. Confirmed exploitation raises the urgency of checking exposure, especially for organizations providing IT services to multiple customers. Installing an update does not establish that a previously exposed system is clean.",
+      "takeaway": "Takeaway: Follow vendor mitigation guidance promptly and investigate potentially affected systems under established incident-response procedures.",
+      "development_summary": "CISA adds HaloPSA CVE-2026-160777 to its known-exploited catalog on December 31.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-160777"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "papercut:ng-mf:december-29-security-release-and-kev:2026-12-30",
+      "status": "new",
+      "topic": "Enterprise print security",
+      "title": "PaperCut ships emergency fixes after reported targeted attacks",
+      "publisher": "PaperCut / NIST",
+      "publication_date": "2026-12-29",
+      "event_date": "2026-12-30",
+      "freshness": "New • 4 days",
+      "highlights": "PaperCut's December 29 bulletin, updated December 31, announces NG/MF versions 26.0.8 and 25.0.15 in response to vulnerabilities and reports of targeted attacks against publicly reachable servers. The vendor says several flaws can combine to permit remote execution and recommends upgrading even for customers who applied the earlier December security update. NIST records CISA's December 30 addition of CVE-2026-160619 to its exploited-vulnerability catalog, with a January 2 remediation deadline. The vendor reported no confirmed subsequent wave as of its December 30 update, not an assurance that all installations are safe.",
+      "implications": "Analysis: Print infrastructure should be treated as part of the enterprise security perimeter. The distinction between patching and compromise investigation is particularly important when exploitation preceded a fix. Upgrade planning must also account for changed behavior in connected components.",
+      "takeaway": "Takeaway: Prioritize exposed installations, follow the vendor upgrade and investigation checklist, and validate the resulting deployment.",
+      "development_summary": "PaperCut publishes emergency fixes and CISA lists CVE-2026-160619 as exploited.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-160619"
+        }
+      ]
+    },
+    {
+      "category": "security",
+      "event_key": "ukraine-mod:active-protection-system:reported-first-combat-test:2026-12-30",
+      "status": "new",
+      "topic": "Defense technology",
+      "title": "Ukraine reports first combat trial of domestic active protection system",
+      "publisher": "Ukraine Ministry of Defence",
+      "publication_date": "2026-12-30",
+      "event_date": null,
+      "freshness": "New • 3 days",
+      "highlights": "Ukraine's Ministry of Defence said on December 30 that an active protection system supported by the Brave1 innovation cluster had undergone its first combat test. The ministry reports that systems from a program participant have been formally approved for service and that initial interceptions were recorded. It describes the initiative as part of a domestic effort to protect vehicles and unmanned platforms from drone threats and says at least 15 teams are developing different active protection approaches. The announcement does not provide a controlled comparative evaluation, a measured success rate or an independently verified cost assessment.",
+      "implications": "Analysis: The milestone illustrates the transition from research funding toward field evaluation. Procurement decisions require evidence beyond a reported first trial, including reliability, safety, lifecycle support and performance under representative conditions. Claims of affordability or effectiveness should remain attributed to the announcing ministry.",
+      "takeaway": "Takeaway: Track independent evaluation and verified adoption milestones rather than treating an initial reported trial as proof of broad readiness.",
+      "development_summary": "Ukraine's defense ministry reports initial combat testing of a domestically developed active protection system.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://mod.gov.ua/en/news/ukrainian-active-protection-system-against-drones-tested-in-combat-for-the-first-time"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us:state-minimum-wages:2027-january-effective-rates:2027-01-01",
+      "status": "new",
+      "topic": "Household earnings",
+      "title": "New state wage floors take effect for 2027",
+      "publisher": "U.S. Department of Labor / Virginia Governor's Office",
+      "publication_date": "2026-12-30",
+      "event_date": "2027-01-01",
+      "freshness": "New • 3 days",
+      "highlights": "The Labor Department's consolidated state minimum-wage table effective January 1 lists Washington at $17.73 an hour, California at $17.40 and Virginia at $13.75, among other state rates. Virginia's governor announced December 30 that the state's new wage floor would affect more than 140,000 workers and that the exemption for farm laborers would end. Virginia's law schedules a further increase to $15 in January 2028. The federal minimum remains $7.25 for covered employees; individual state and local rules, exemptions and effective dates vary.",
+      "implications": "Analysis: Wage-floor changes can affect household earnings and employers' labor costs, but the statutory rate does not by itself determine hours worked, take-home pay or eligibility for benefits. Employers operating across jurisdictions need to apply the appropriate rule for each workplace.",
+      "takeaway": "Takeaway: Workers and payroll administrators should verify the applicable state and local rates and effective dates rather than relying on a national headline.",
+      "development_summary": "January 2027 state minimum wage rates take effect, including Virginia's $13.75 floor.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.dol.gov/agencies/whd/mw-consolidated"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131733-en.html"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "us:hr-9237:major-richard-star-act:enactment:2026-12-28",
+      "status": "new",
+      "topic": "Veterans' household benefits",
+      "title": "Major Richard Star Act changes eligible military retirement payments",
+      "publisher": "U.S. House of Representatives / Montgomery County Veterans Service Office",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-28",
+      "freshness": "New • 3 days",
+      "highlights": "H.R. 9237 was signed into law December 28, according to the House's legislative status report. A December 30 statement from Representative Diana Harshbarger describes changes to retirement and disability compensation for qualifying medically retired veterans with combat-related disabilities, as well as other veterans' health and caregiver provisions. Montgomery County's veterans service guidance identifies January 2027 as the first month covered by the relevant retirement change, while cautioning that an actual deposit date and individual eligibility depend on agency implementation. Combat service alone does not establish qualification.",
+      "implications": "Analysis: The law may materially change household income for eligible military retirees whose benefits were previously offset. Timing and qualification are distinct from enactment, however, and families should not budget on an assumed award or retroactive payment before the responsible agency confirms it.",
+      "takeaway": "Takeaway: Review official eligibility and implementation guidance and retain existing claim or appeal deadlines.",
+      "development_summary": "H.R. 9237 is enacted with concurrent compensation changes for qualifying medically retired veterans.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://harshbarger.house.gov/media/press-releases/harshbarger-celebrates-major-richard-star-take-care-americas-veterans-act"
+        },
+        {
+          "label": "Supporting source",
+          "url": "https://montgomerytn.gov/vso/major-richard-star-take-care-of-americas-veterans-act"
+        }
+      ]
+    },
+    {
+      "category": "money",
+      "event_key": "usda:2027-wool-mohair-marketing-assistance-rates:2026-12-30",
+      "status": "new",
+      "topic": "Agricultural finance",
+      "title": "USDA announces 2027 wool and mohair assistance loan rates",
+      "publisher": "USDA Farm Service Agency",
+      "publication_date": "2026-12-30",
+      "event_date": "2026-12-30",
+      "freshness": "New • 3 days",
+      "highlights": "USDA announced marketing assistance loan rates on December 30 for the 2027 wool and mohair crop. The agency says legislation raised the base graded-wool rate to $1.60 per pound on a greasy basis, ungraded wool to $0.55 per pound and mohair to $5 per pound. Its published schedule also specifies graded-wool rates on a clean-weight basis by micron class. The agency describes these programs as tools for interim financing after shearing or harvest, with eligible producers also able to choose loan deficiency payments instead of a loan under applicable conditions.",
+      "implications": "Analysis: Commodity-linked financing can reduce the need to sell immediately to meet cash obligations. The announced amounts are program rates rather than predictions of market prices or guaranteed net income. Eligibility, grading and repayment conditions remain significant to individual producers.",
+      "takeaway": "Takeaway: Agricultural businesses should compare the applicable program terms with expected marketing proceeds and working-capital requirements.",
+      "development_summary": "USDA publishes 2027 marketing assistance loan rates for wool and mohair.",
+      "sources": [
+        {
+          "label": "Original source",
+          "url": "https://www.fsa.usda.gov/news-events/news/12-30-2026/usda-announces-2027-wool-mohair-marketing-assistance-loan-rates"
+        }
+      ]
+    }
+  ]
+}
